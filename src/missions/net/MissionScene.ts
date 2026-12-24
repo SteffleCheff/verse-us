@@ -32,6 +32,8 @@ export class MissionScene extends MissionView<NetState> {
   /** Goes from 1 to 0 after each pull. */
   private pull = 0;
   private shown = 0;
+  /** 0 where the net fell, 1 behind the boat. */
+  private drift = 0;
 
   build() {
     const { add } = this.scene;
@@ -90,13 +92,15 @@ export class MissionScene extends MissionView<NetState> {
     this.open.setVisible(phase === 'sinking' && air < 1).setScale(0.6 + air * 1.6);
     this.place(this.open, HERE + 112 + (aim - HERE - 112) * air, y - 40 + (470 - y) * air - Math.sin(air * Math.PI) * 90, 700);
     this.shown += (fish / FISH - this.shown) * Math.min(1, seconds * 6);
-    const netX = phase === 'sinking' ? aim : ashore ? NET + (SHORE - 20 - NET) * this.shown : NET;
-    const netY = phase === 'sinking' ? 458 : y + 52;
+    // It drifts from where it fell to its place behind the boat.
+    this.drift = rowing ? Math.min(1, this.drift + seconds * 0.7) : ashore ? 1 : 0;
+    const netX = ashore ? NET + (SHORE - 20 - NET) * this.shown : aim + (NET - aim) * this.drift;
+    const netY = 458 + (y + 52 - 458) * Math.max(0, this.drift * 2 - 1);
     this.full.setVisible(phase !== 'cast' && (phase !== 'sinking' || air === 1));
     this.place(this.full, netX, netY + (ashore ? 40 * this.shown : 0), ashore ? 440 : boat.y + 1).setFrame(Math.floor(this.clock * 7) % 3);
     this.lines.clear().setDepth(ashore ? 439 : boat.y + 2);
     if (this.full.visible) {
-      const [x, top] = ashore ? [SHORE + 84, 392] : [HERE - 136, y - 8];
+      const [x, top] = ashore ? [SHORE + 84, 392] : this.drift < 1 ? [HERE + 116, y - 34] : [HERE - 136, y - 8];
       const from = [netX + (netX > x ? -70 : 70), this.full.y - 40];
       this.lines.lineStyle(6, 0x160906).lineBetween(from[0], from[1], x, top).lineStyle(2, 0xdcae7e).lineBetween(from[0], from[1], x, top);
     }
