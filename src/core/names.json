@@ -1,0 +1,209 @@
+{
+  "books": {
+    "Genesis": {
+      "en": "Genesis",
+      "de": "1. Mose",
+      "it": "Genesi",
+      "es": "Génesis",
+      "ru": "Бытие"
+    },
+    "Exodus": {
+      "en": "Exodus",
+      "de": "2. Mose",
+      "it": "Esodo",
+      "es": "Éxodo",
+      "ru": "Исход"
+    },
+    "Joshua": {
+      "en": "Joshua",
+      "de": "Josua",
+      "it": "Giosuè",
+      "es": "Josué",
+      "ru": "Иисус Навин"
+    },
+    "Judges": {
+      "en": "Judges",
+      "de": "Richter",
+      "it": "Giudici",
+      "es": "Jueces",
+      "ru": "Судей"
+    },
+    "Ruth": {
+      "en": "Ruth",
+      "de": "Ruth",
+      "it": "Rut",
+      "es": "Rut",
+      "ru": "Руфь"
+    },
+    "1 Samuel": {
+      "en": "1 Samuel",
+      "de": "1. Samuel",
+      "it": "1 Samuele",
+      "es": "1 Samuel",
+      "ru": "1 Самуила"
+    },
+    "1 Kings": {
+      "en": "1 Kings",
+      "de": "1. Könige",
+      "it": "1 Re",
+      "es": "1 Reyes",
+      "ru": "1 Царей"
+    },
+    "2 Kings": {
+      "en": "2 Kings",
+      "de": "2. Könige",
+      "it": "2 Re",
+      "es": "2 Reyes",
+      "ru": "2 Царей"
+    },
+    "Nehemiah": {
+      "en": "Nehemiah",
+      "de": "Nehemia",
+      "it": "Neemia",
+      "es": "Nehemías",
+      "ru": "Неемия"
+    },
+    "Luke": {
+      "en": "Luke",
+      "de": "Lukas",
+      "it": "Luca",
+      "es": "Lucas",
+      "ru": "Луки"
+    },
+    "John": {
+      "en": "John",
+      "de": "Johannes",
+      "it": "Giovanni",
+      "es": "Juan",
+      "ru": "Иоанна"
+    },
+    "Acts": {
+      "en": "Acts",
+      "de": "Apostelgeschichte",
+      "it": "Atti",
+      "es": "Hechos",
+      "ru": "Деяния"
+    }
+  },
+  "people": {
+    "Jehovah": {
+      "en": "Jehovah",
+      "de": "Jehova",
+      "it": "Geova",
+      "es": "Jehová",
+      "ru": "Иегова"
+    },
+    "Noah": {
+      "en": "Noah",
+      "de": "Noah",
+      "it": "Noè",
+      "es": "Noé",
+      "ru": "Ной"
+    },
+    "Moses": {
+      "en": "Moses",
+      "de": "Moses",
+      "it": "Mosè",
+      "es": "Moisés",
+      "ru": "Моисей"
+    },
+    "Joshua": {
+      "en": "Joshua",
+      "de": "Josua",
+      "it": "Giosuè",
+      "es": "Josué",
+      "ru": "Иисус Навин"
+    },
+    "Gideon": {
+      "en": "Gideon",
+      "de": "Gideon",
+      "it": "Gedeone",
+      "es": "Gedeón",
+      "ru": "Гедеон"
+    },
+    "Ruth": {
+      "en": "Ruth",
+      "de": "Ruth",
+      "it": "Rut",
+      "es": "Rut",
+      "ru": "Руфь"
+    },
+    "Naomi": {
+      "en": "Naomi",
+      "de": "Noomi",
+      "it": "Naomi",
+      "es": "Noemí",
+      "ru": "Ноеминь"
+    },
+    "Boaz": {
+      "en": "Boaz",
+      "de": "Boas",
+      "it": "Boaz",
+      "es": "Boaz",
+      "ru": "Боаз"
+    },
+    "David": {
+      "en": "David",
+      "de": "David",
+      "it": "Davide",
+      "es": "David",
+      "ru": "Давид"
+    },
+    "Elijah": {
+      "en": "Elijah",
+      "de": "Elia",
+      "it": "Elia",
+      "es": "Elías",
+      "ru": "Илья"
+    },
+    "Ahab": {
+      "en": "Ahab",
+      "de": "Ahab",
+      "it": "Acab",
+      "es": "Acab",
+      "ru": "Ахав"
+    },
+    "Nehemiah": {
+      "en": "Nehemiah",
+      "de": "Nehemia",
+      "it": "Neemia",
+      "es": "Nehemías",
+      "ru": "Неемия"
+    },
+    "Paul": {
+      "en": "Paul",
+      "de": "Paulus",
+      "it": "Paolo",
+      "es": "Pablo",
+      "ru": "Павел"
+    },
+    "Jericho": {
+      "en": "Jericho",
+      "de": "Jericho",
+      "it": "Gerico",
+      "es": "Jericó",
+      "ru": "Иерихон"
+    },
+    "Bethlehem": {
+      "en": "Bethlehem",
+      "de": "Bethlehem",
+      "it": "Betlemme",
+      "es": "Belén",
+      "ru": "Вифлеем"
+    },
+    "Jezreel": {
+      "en": "Jezreel",
+      "de": "Jesreel",
+      "it": "Izreel",
+      "es": "Jezreel",
+      "ru": "Изреель"
+    },
+    "Malta": {
+      "en": "Malta",
+      "de": "Malta",
+      "it": "Malta",
+      "es": "Malta",
+      "ru": "Мальта"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "keyboard": {
+    "left": ["ArrowLeft", "KeyA"],
+    "right": ["ArrowRight", "KeyD"],
+    "up": ["ArrowUp", "KeyW"],
+    "down": ["ArrowDown", "KeyS"],
+    "a": ["Space", "Enter"],
+    "b": ["KeyX", "Backspace"],
+    "pause": ["KeyP"]
+  },
+  "gamepad": {
+    "left": [14],
+    "right": [15],
+    "up": [12],
+    "down": [13],
+    "a": [0],
+    "b": [1],
+    "pause": [9],
+    "deadZone": 0.4
+  }
+}

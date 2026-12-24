@@ -1,0 +1,80 @@
+import Phaser from 'phaser';
+import { audio } from '../audio.ts';
+import { cardPicture } from '../card.ts';
+import { scripture, t, translate } from '../i18n.ts';
+import { input } from '../input.ts';
+import { missionById } from '../missions.ts';
+import { UI } from '../palette.ts';
+import { saved } from '../storage.ts';
+import { arrive, drawPanel, go, label, landscape, leaving, roundButton } from '../ui.ts';
+
+interface ResultData {
+  mission: string;
+  score: number;
+  stars: number;
+}
+
+/** Stars and score, then the "Wusstest du?" fact. */
+export class Result extends Phaser.Scene {
+  private result!: ResultData;
+  private showingFact = false;
+  private age = 0;
+  private static nextFact: Record<string, number> = {};
+
+  constructor() {
+    super('Result');
+  }
+
+  create(data: ResultData) {
+    arrive(this);
+    this.result = data;
+    this.showingFact = false;
+    this.age = 0;
+    landscape(this);
+    const g = this.add.graphics();
+    drawPanel(g, 480, 262, 620, 400, { cut: 20 });
+    label(this, 480, 116, t('done'), 'name', { size: 56, color: UI.gold, width: 580 });
+    for (let i = 0; i < 3; i++) {
+      const x = 480 + (i - 1) * 150;
+      this.add.image(x, 230, 'core/star', 1).setScale(8);
+      if (i >= data.stars) continue;
+      const star = this.add.image(x, 230, 'core/star', 0).setScale(0);
+      this.tweens.add({ targets: star, scale: 8, angle: { from: -90, to: 0 }, delay: 350 + i * 420, duration: 420, ease: 'Back.out', onStart: () => audio.play('star') });
+    }
+    label(this, 480, 342, `${t('points')}: ${data.score}`, 'name', { size: 42 });
+    label(this, 480, 392, t(`praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
+    roundButton(this, 480, 494, 'a', 22);
+    audio.loop('menu');
+    audio.setMusicLevel(0.7);
+  }
+
+  update(_time: number, delta: number) {
+    this.age += delta / 1000;
+    if (leaving(this) || !input.now.aHit || this.age < 0.8) return;
+    audio.play('confirm');
+    if (this.showingFact) go(this, 'Carousel');
+    else this.showFact();
+  }
+
+  private showFact() {
+    this.showingFact = true;
+    this.age = 0;
+    this.children.removeAll(true);
+    landscape(this);
+    const mission = missionById(this.result.mission);
+    const turn = Result.nextFact[mission.id] ?? 0;
+    Result.nextFact[mission.id] = turn + 1;
+    const fact = mission.facts[turn % mission.facts.length];
+
+    const g = this.add.graphics();
+    drawPanel(g, 480, 256, 720, 440, { cut: 20 });
+    label(this, 480, 66, t('didyouknow'), 'name', { color: UI.gold, size: 40 });
+    cardPicture(this, 480, 190, mission.id, 402);
+    g.lineStyle(4, UI.dark).strokeRect(278, 94, 404, 193);
+    label(this, 480, 352, translate(mission.id, fact.textKey), 'text', { width: 650, height: 96, size: 30 });
+    label(this, 480, 432, scripture(fact.scripture), 'name', { color: UI.soft });
+    if (!mission.storyChecked) label(this, 760, 458, t('draft'), 'small', { color: UI.gold });
+    roundButton(this, 480, 506, 'a', 20);
+    if (saved.voice ?? mission.difficulty === 'leicht') audio.say(mission.id, fact.textKey);
+  }
+}
