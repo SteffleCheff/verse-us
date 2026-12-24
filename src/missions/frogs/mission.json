@@ -2,13 +2,27 @@
   "id": "frogs",
   "number": 3,
   "difficulty": "mittel",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Exodus 8",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "run",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.everywhere",
+      "scripture": "Exodus 8:3"
+    },
+    {
+      "textKey": "fact.prayer",
+      "scripture": "Exodus 8:12, 13"
+    }
+  ],
+  "inventedForGameplay": [
+    "Der Diener mit dem Besen",
+    "Das Tuch zum Abdecken",
+    "Dass sich Frösche hinausscheuchen lassen",
+    "Alles geschieht in einem Raum"
+  ]
 }
