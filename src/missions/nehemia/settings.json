@@ -1,0 +1,12 @@
+{
+  "days": [5, 10, 15, 21, 26, 31, 36, 42, 47, 52],
+  "hornAfter": [3, 7],
+  "hornAt": [860, 300],
+  "speed": 250,
+  "reach": 62,
+  "stonePoints": 10,
+  "wrongCosts": 2,
+  "hornPoints": 10,
+  "threeStarsFrom": 104,
+  "twoStarsFrom": 85
+}
