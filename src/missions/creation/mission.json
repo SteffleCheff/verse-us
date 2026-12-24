@@ -2,13 +2,27 @@
   "id": "creation",
   "number": 12,
   "difficulty": "leicht",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Genesis 1",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "calm",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.good",
+      "scripture": "Genesis 1:31"
+    },
+    {
+      "textKey": "fact.made",
+      "scripture": "Genesis 1:1"
+    }
+  ],
+  "inventedForGameplay": [
+    "Das Kind mit der Lampe",
+    "Der Steinweg und die schwebenden Teile",
+    "Der Spaziergang durch das fertige Bild",
+    "Die Auswahl der Tiere"
+  ]
 }
