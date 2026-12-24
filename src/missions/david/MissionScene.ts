@@ -13,6 +13,7 @@ export class MissionScene extends MissionView<DavidState> {
   private sun!: Phaser.GameObjects.Container;
   private evening!: Phaser.GameObjects.Rectangle;
   private warning!: Phaser.GameObjects.Container;
+  private butterflies: Phaser.GameObjects.Rectangle[][] = [];
 
   build() {
     this.backdrop('pasture');
@@ -23,6 +24,7 @@ export class MissionScene extends MissionView<DavidState> {
     this.raider = this.sprite('core/lion').setVisible(false);
     this.warning = this.scene.add.container(0, 0, [this.scene.add.circle(0, 0, 26, 0xe0412f).setStrokeStyle(4, 0x160906), this.exclamation(38)]).setDepth(900).setVisible(false);
     this.evening = this.scene.add.rectangle(480, 270, 960, 540, 0xe8702a, 0).setDepth(800);
+    this.butterflies = [0xffffff, 0xf6cf55, 0x9fd0ff].map((color) => [0, 1].map(() => this.scene.add.rectangle(0, 0, 6, 8, color).setDepth(790)));
   }
 
   private exclamation(size: number) {
@@ -53,9 +55,15 @@ export class MissionScene extends MissionView<DavidState> {
       this.warning.setVisible(raider.phase !== 'fleeing').setScale(1 + this.glow * 0.15);
       this.warning.setPosition(Math.min(925, Math.max(35, raider.x)), raider.y - 92);
     }
+    this.butterflies.forEach((wings, i) => {
+      const t = this.clock * 0.5 + i * 9;
+      const [x, y] = [200 + i * 270 + Math.sin(t) * 90, 270 + i * 60 + Math.sin(t * 2.3) * 34];
+      const open = Math.floor(this.clock * 9 + i) % 2 ? 4 : 2;
+      wings.forEach((wing, side) => wing.setPosition(Math.round((x + (side ? open : -open)) / 2) * 2, Math.round(y / 2) * 2).setSize(open * 2 - 2, 8));
+    });
     // The sun shows how much of the day has passed.
     const day = Math.min(1, time / settings.seconds);
-    this.sun.setPosition(90 + day * 780, 96 - Math.sin(day * Math.PI) * 56);
+    this.sun.setPosition(90 + day * 780, 46 - Math.sin(day * Math.PI) * 20);
     this.evening.setFillStyle(0xe8702a, Math.max(0, day - 0.6) * 0.55);
   }
 
