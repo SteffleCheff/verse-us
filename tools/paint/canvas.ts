@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { PNG } from 'pngjs';
 
@@ -172,8 +172,9 @@ export function saveSheet(folder: string, name: string, frames: Canvas[]) {
   sheet.save(`${folder}/${name}.${w}x${h}.png`);
 }
 
-/** Puts card frames below each other: a card that moves. */
+/** Puts card frames below each other: a card that moves. A final card from someone else stays as it is. */
 export function saveCard(mission: string, frames: Canvas[]) {
+  if (JSON.parse(readFileSync(`src/missions/${mission}/mission.json`, 'utf8')).artStatus === 'final') return;
   const { w, h } = frames[0];
   const strip = new Canvas(w, h * frames.length);
   frames.forEach((frame, i) => strip.draw(frame, 0, i * h));
