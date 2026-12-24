@@ -14,6 +14,7 @@ const CREW = ['core/man', 'core/harvester', 'core/shepherd', 'core/servant', 'co
 const FALL = 0.7;
 
 export class MissionScene extends MissionView<NetState> {
+  readonly storyY = 116;
   private far!: Phaser.GameObjects.TileSprite;
   private sea!: Phaser.GameObjects.TileSprite;
   private beach!: Phaser.GameObjects.Image;
@@ -51,7 +52,7 @@ export class MissionScene extends MissionView<NetState> {
     this.rocks = this.state.rocks.map(() => this.sprite('core/rock'));
     this.lines = add.graphics();
     this.ring = add.graphics().setDepth(880);
-    this.counter = bigWord(this.scene, 480, 110, '', 40).setDepth(885);
+    this.counter = bigWord(this.scene, 480, 34, '', 40).setDepth(885);
   }
 
   update(seconds: number) {

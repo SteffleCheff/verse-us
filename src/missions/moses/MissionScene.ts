@@ -6,6 +6,7 @@ import { BASKET, PATH, PLACES, SHORE, isHidden, type MosesState } from './logic.
 import settings from './settings.json';
 
 export class MissionScene extends MissionView<MosesState> {
+  readonly storyY = 116;
   private sister!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
   private reeds: Sprite[] = [];

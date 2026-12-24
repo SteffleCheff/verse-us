@@ -225,7 +225,7 @@ export class Play extends Phaser.Scene {
     this.storyBox?.destroy();
     this.storyBox = undefined;
     if (!key) return audio.hush();
-    this.storyBox = this.add.container(480, 456, [
+    this.storyBox = this.add.container(480, this.view!.storyY, [
       panel(this, 0, 0, 800, 100, { cut: 14 }),
       label(this, -26, -1, translate(this.mission.id, key), 'text', { width: 660, height: 84 }),
       roundButton(this, 358, 16, 'a', 17),

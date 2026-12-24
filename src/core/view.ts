@@ -58,6 +58,8 @@ export abstract class MissionView<State extends BaseState> {
     return this.scene.add.ellipse(0, 0, width, 10, 0x1c121c, 0.28).setDepth(-500);
   }
 
+  /** Height of the story box. A game with its best moment at the bottom puts the box at the top. */
+  readonly storyY: number = 456;
   /** A time that also runs while the rules wait, for idle movement. */
   protected get clock() {
     return this.scene.time.now / 1000;
