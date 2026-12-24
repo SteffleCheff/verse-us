@@ -144,6 +144,7 @@ export class Play extends Phaser.Scene {
       if (this.demo) this.showStick(controls);
       run.step(controls, STEP);
       run.state.events.forEach((event) => this.happen(event));
+      if ((controls.aHit && run.state.hint?.button !== 'a') || (controls.bHit && run.state.hint?.button !== 'b')) this.jumpHint();
       // A press counts for one step only, also when the computer is slow.
       real = { ...real, aHit: false, bHit: false };
     }
@@ -246,6 +247,12 @@ export class Play extends Phaser.Scene {
     const parts: Phaser.GameObjects.GameObject[] = [panel(this, 0, 0, width, 42, { cut: 9, alpha: 0.92 }), words];
     if (hint.button) parts.push(roundButton(this, -width / 2 + 26, -1, hint.button, 13));
     this.hintBox = pin(this.add.container(480, 510, parts).setDepth(TOP));
+  }
+
+  /** A press that led to nothing: the help line jumps, so that the child looks at it. */
+  private jumpHint() {
+    if (!this.hintBox || this.run!.state.events.some(({ sound }) => sound !== 'no') || this.tweens.isTweening(this.hintBox)) return;
+    this.tweens.add({ targets: this.hintBox, y: 494, scale: 1.12, duration: 110, yoyo: true, ease: 'Quad.out' });
   }
 
   private openPause() {
