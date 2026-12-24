@@ -1,0 +1,21 @@
+{
+  "translationChecked": false,
+  "title": "Moses in the reeds",
+  "subtitle": "Safely watched",
+  "description": "Stay hidden in the reeds and keep an eye on the basket.",
+  "how": "Move on only when nobody is looking!",
+  "demo.stick": "Sneak",
+  "demo.a": "A: Run",
+  "demo.b": "B: Look at the basket",
+  "intro": "Baby Moses lies in the basket among the reeds of the Nile. You are his sister. Stay close, but hidden!",
+  "cry": "Waah!",
+  "hint.look": "Look at the basket",
+  "hint.run": "Quick, into the reeds!",
+  "hint.wait": "Wait, someone is looking!",
+  "hint.go": "Go now!",
+  "hint.back": "Back into the reeds!",
+  "hint.stay": "Shh! Pharaoh's daughter is coming.",
+  "ending": "Pharaoh's daughter has found the basket. When she saw the baby crying, she felt sorry for him.",
+  "fact.basket": "Moses' mother sealed the basket with pitch and put it among the reeds by the bank of the Nile.",
+  "fact.sister": "Moses' sister stood at a distance and watched to see what would happen."
+}

@@ -1,0 +1,18 @@
+{
+  "translationChecked": false,
+  "title": "Rut y Noemí",
+  "subtitle": "Recoger espigas",
+  "description": "Recoge las espigas que quedaron en un campo.",
+  "how": "¡Recoge las espigas que están en el suelo!",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Recoger espiga",
+  "demo.b": "B: Beber agua",
+  "intro": "Rut quiere recoger grano para Noemí y para ella. ¡Ayúdala!",
+  "hint.pick": "Recoger espiga",
+  "hint.drink": "Beber agua",
+  "hint.bundle": "¡Recoge solo las espigas del suelo!",
+  "extra": "¡Boaz deja más espigas para Rut!",
+  "ending": "Rut le lleva la cebada a Noemí a casa.",
+  "fact.ephah": "Rut recogió espigas hasta el anochecer. ¡Al final tenía unos 22 litros de cebada!",
+  "fact.boas": "Boaz les dijo a sus trabajadores que dejaran más espigas para Rut."
+}

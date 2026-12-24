@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Los 300 de Gedeón",
+  "subtitle": "La prueba del agua",
+  "description": "¡Fíjate bien en cómo beben los hombres!",
+  "how": "¿El hombre bebe de la mano o se arrodilla?",
+  "demo.stick": "Ir hacia él",
+  "demo.a": "A: De la mano",
+  "demo.b": "B: De rodillas",
+  "intro": "Gedeón tiene 10.000 hombres. ¡Son demasiados! Jehová dice que una prueba en el agua mostrará quién irá con él.",
+  "hint.near": "¡Ve hacia el hombre!",
+  "hint.watch": "Fíjate bien …",
+  "hint.choose": "A: de la mano    B: de rodillas",
+  "was-lapping": "Bebió de la mano.",
+  "was-kneeling": "Se arrodilló.",
+  "ending": "Quedan 300 hombres. Jehová los eligió, y él les da la victoria.",
+  "fact.water": "300 hombres se llevaron el agua a la boca con la mano. Todos los demás se arrodillaron para beber.",
+  "fact.chosen": "No fue Gedeón, sino Jehová quien decidió que fueran justo esos 300 hombres."
+}

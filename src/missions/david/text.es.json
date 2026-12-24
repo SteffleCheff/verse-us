@@ -1,0 +1,17 @@
+{
+  "translationChecked": false,
+  "title": "David",
+  "subtitle": "El pastor valiente",
+  "description": "¡Cuida de las ovejas y tráelas a todas sanas y salvas!",
+  "how": "¡Mantén juntas a las ovejas y rescátalas!",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Rescatar",
+  "demo.b": "B: Llamar",
+  "intro": "David cuida las ovejas de su padre. ¡Cuidado! Un león y un oso andan cerca.",
+  "hint.call": "Llama: ¡venid al prado!",
+  "hint.run": "¡Corre tras él!",
+  "hint.rescue": "¡Rescata a la oveja!",
+  "ending": "Todas las ovejas han vuelto. Más tarde David dijo que Jehová lo había salvado del león y del oso.",
+  "fact.rescue": "Cuando un león y un oso se llevaron una oveja cada uno, David corrió tras ellos y rescató a las ovejas.",
+  "fact.trust": "David confiaba en Jehová. Dijo que Jehová lo había salvado del león y del oso."
+}

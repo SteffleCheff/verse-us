@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Elías",
+  "subtitle": "Carrera bajo la lluvia",
+  "description": "¡Corre delante del carro de Acab hasta Jezreel!",
+  "how": "¡Salta charcos y piedras, agáchate bajo las ramas!",
+  "demo.stick": "Abajo: agacharse",
+  "demo.a": "A: Saltar",
+  "demo.b": "B: Agacharse",
+  "intro": "¡Llueve a cántaros! Jehová le da fuerzas a Elías, y él corre delante del carro de Acab.",
+  "hint.jump": "Saltar",
+  "hint.duck": "Agacharse",
+  "goal": "Jezreel",
+  "stage.1": "¡Sigue! La lluvia es cada vez más fuerte.",
+  "stage.2": "¡Ya falta poco para Jezreel!",
+  "ending": "Elías llegó a Jezreel antes que el carro de Acab. Las fuerzas se las dio Jehová.",
+  "fact.run": "Elías se sujetó la ropa a la cintura y corrió delante del carro de Acab hasta Jezreel.",
+  "fact.cloud": "El sirviente de Elías miró hacia el mar siete veces. La séptima vio una nube pequeña como una mano."
+}

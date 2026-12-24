@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Jericó",
+  "subtitle": "¡Marcha en silencio!",
+  "description": "¡Marcha al ritmo y guarda silencio hasta que Josué dé la señal!",
+  "how": "¡Pulsa al ritmo y grita solo cuando Josué dé la señal!",
+  "demo.stick": "Seguir las flechas",
+  "demo.a": "A: Paso",
+  "demo.b": "B: Gritar al final",
+  "intro": "Cada día todos dan una vuelta a Jericó, y el séptimo día siete. ¡Nadie debe gritar hasta que Josué lo diga!",
+  "day": "Día {day}",
+  "round": "Día 7: vuelta {round} de 7",
+  "hush": "¡Chis! ¡Todavía no!",
+  "hint.step": "¡Paso en el aro amarillo!",
+  "hint.turn": "¡Palanca como la flecha!",
+  "hint.quiet": "¡Chis! ¡No pulses nada!",
+  "hint.wait": "Espera la señal de Josué ...",
+  "hint.shout": "¡Ahora! ¡Mantén pulsado y grita!",
+  "ending": "¡La muralla ha caído! No fue por la fuerza del grito: Jehová les dio la ciudad.",
+  "fact.trust": "El pueblo hizo todo como Jehová había dicho. Entonces cayó la muralla de Jericó.",
+  "fact.gave": "Josué le dijo al pueblo que Jehová les había dado la ciudad."
+}

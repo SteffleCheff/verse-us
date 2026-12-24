@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Paolo",
+  "subtitle": "Tutti a terra!",
+  "description": "Porta tutti al sicuro sulla spiaggia con le tavole!",
+  "how": "Tieni dritta la tavola e guidala verso la spiaggia!",
+  "demo.stick": "Inclinati, guida",
+  "demo.a": "A: Rema",
+  "demo.b": "B: Tieniti forte",
+  "intro": "La nave è bloccata e si sta rompendo. Paolo ha detto che tutti si salveranno! 276 persone devono arrivare a terra.",
+  "counter": "A terra: {count} di 276",
+  "hint.hold": "Tieniti forte!",
+  "hint.lean": "Inclinati dall'altra parte!",
+  "hint.paddle": "Rema",
+  "hint.climb": "Risali!",
+  "ending": "Tutti e 276 sono salvi a terra! Gli abitanti di Malta sono molto gentili e accendono un fuoco.",
+  "fact.all": "La nave andò distrutta, ma tutti arrivarono sani e salvi a terra.",
+  "fact.kind": "Gli abitanti di Malta furono molto gentili. Accesero un fuoco perché pioveva e faceva freddo."
+}

@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Nehemiah",
+  "subtitle": "The wall is growing",
+  "description": "Close the gaps in the wall of Jerusalem!",
+  "how": "Turn the stone and put it into the gap that fits!",
+  "demo.stick": "Walk",
+  "demo.a": "A: Pick up, put in",
+  "demo.b": "B: Turn",
+  "intro": "The wall of Jerusalem is broken. Enemies laugh about it. Help Nehemiah and the others to build!",
+  "counter": "Day {day} of 52",
+  "hint.cart": "Get a stone from the cart!",
+  "hint.take": "Pick up the stone",
+  "hint.find": "Which gap fits?",
+  "hint.turn": "Turn",
+  "hint.put": "Put in",
+  "hint.horn": "The horn! Run there!",
+  "ending": "After 52 days the wall is finished! Even the enemies saw that God had helped.",
+  "fact.days": "The wall of Jerusalem was finished after 52 days.",
+  "fact.help": "Even the enemies saw that God had helped with the building.",
+  "fact.heart": "Everyone worked on the wall with all their heart."
+}

@@ -1,0 +1,17 @@
+{
+  "translationChecked": false,
+  "title": "Las diez plagas",
+  "subtitle": "Ranas por todas partes",
+  "description": "¡Aleja a las ranas de la cama, el horno y la artesa!",
+  "how": "¡Aleja a las ranas de la cama, la artesa y el horno!",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Barrer",
+  "demo.b": "B: Tapar",
+  "intro": "Jehová ha enviado ranas sobre Egipto. ¡Están por todas partes! Trabajas en la casa del faraón: aguanta hasta mañana.",
+  "hint.sweep": "Barrer",
+  "hint.cover": "Tapar con la tela",
+  "hint.places": "¡Rápido, a la cama, la artesa y el horno!",
+  "ending": "Ha llegado el día siguiente. Moisés le oró a Jehová, y Jehová puso fin a la plaga.",
+  "fact.everywhere": "Las ranas estaban por todas partes: en la casa del faraón, en la cama, en los hornos y en las artesas.",
+  "fact.prayer": "Moisés le oró a Jehová, y Jehová hizo lo que Moisés le había pedido."
+}
