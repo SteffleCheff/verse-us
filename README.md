@@ -1,3 +1,30 @@
 # Verse Us
 
 Ein Pixel-Art-Spiel mit kleinen Bibel-Abenteuern für Kinder. Alles lässt sich mit einem Stick und zwei Knöpfen spielen.
+
+## Starten
+
+1. [Node.js](https://nodejs.org) installieren (Version 22.18 oder neuer).
+2. In diesem Ordner: `npm install`
+3. `npm run dev` und die angezeigte Adresse im Browser öffnen.
+
+| Aktion | Tastatur | Gamepad |
+|---|---|---|
+| Stick | Pfeiltasten oder WASD | Steuerkreuz oder linker Stick |
+| A | Leertaste oder Enter | Knopf 0 |
+| B | X oder Rücktaste | Knopf 1 |
+| Pause | P, oder A und B 1,5 Sekunden halten | Start |
+
+## Mitmachen
+
+| Befehl | Was er tut |
+|---|---|
+| `npm run check` | prüft alles; vor jedem Hochladen ausführen. Beim ersten Mal vorher: `npx playwright install chromium` |
+| `npm run new-mission -- 14 jona` | legt ein neues Spiel mit Nummer und Name an |
+| `npm run story` | zeigt alle Texte und Bibelstellen auf einer Seite, zum Vergleichen mit der Bibel |
+| `npm run voice` | listet die Sätze auf, die noch jemand einsprechen kann |
+| `npm run art` | zeigt, welche Bilder fertig sind oder fehlen |
+| `npm run paint` | malt die eigenen Bilder neu |
+| `npm run build` | macht die Version für Browser oder Automat, im Ordner `dist` |
+
+Jedes Spiel liegt in einem eigenen Ordner unter `src/missions`. Solange niemand die Geschichte mit der Bibel verglichen hat, steht „Entwurf“ auf dem Bildschirm.
