@@ -30,7 +30,7 @@ export class MissionScene extends MissionView<OilState> {
   }
 
   update() {
-    const { child, brother, jars, pouring, story } = this.state;
+    const { child, brother, jars, pouring, story, done } = this.state;
     const carries = (who: Jar['at']) => jars.some(({ at }) => at === who);
     [
       { sprite: this.child, who: child, busy: carries('child') },
@@ -40,6 +40,11 @@ export class MissionScene extends MissionView<OilState> {
       this.animate(sprite, who.moving && !story, who.facing, 10);
       if (busy && !who.moving) sprite.setFrame(8);
       this.shadows[i + 1].setPosition(who.x, who.y - 2);
+      if (!done) return;
+      // Every jar is full: both sons hop for joy beside their mother.
+      const hop = Math.round(Math.abs(Math.sin(this.clock * 5 + i * 1.4)) * 7) * 2;
+      this.place(sprite, POUR.x - 10 + i * 56, POUR.y - 6 - hop).setFrame(hop > 4 ? 9 : 0).setFlipX(true);
+      this.shadows[i + 1].setPosition(sprite.x, POUR.y - 8);
     });
 
     const atMother = jars.find(({ at }) => at === 'mother');
