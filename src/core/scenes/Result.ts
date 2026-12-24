@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import { cardPicture } from '../card.ts';
-import { goOn, type GameResult } from '../extras.ts';
+import { addExtras, goOn, type GameResult } from '../extras.ts';
 import { scripture, t, translate } from '../i18n.ts';
 import { input } from '../input.ts';
 import { missionById } from '../missions.ts';
@@ -14,6 +14,7 @@ export class Result extends Phaser.Scene {
   private result!: GameResult;
   private showingFact = false;
   private age = 0;
+  private moveExtras?: (seconds: number) => void;
   private static nextFact: Record<string, number> = {};
 
   constructor() {
@@ -29,6 +30,7 @@ export class Result extends Phaser.Scene {
     audio.setMusicLevel(0.7);
     if (data.factOnly) return this.showFact();
     landscape(this);
+    this.moveExtras = addExtras('result', this);
     const g = this.add.graphics();
     drawPanel(g, 480, 262, 620, 400, { cut: 20 });
     label(this, 480, 116, t('done'), 'name', { size: 56, color: UI.gold, width: 580 });
@@ -46,6 +48,7 @@ export class Result extends Phaser.Scene {
 
   update(_time: number, delta: number) {
     this.age += delta / 1000;
+    this.moveExtras?.(delta / 1000);
     if (leaving(this) || !input.now.aHit || this.age < 0.8) return;
     audio.play('confirm');
     if (this.showingFact) goOn(this, this.result);
@@ -55,6 +58,7 @@ export class Result extends Phaser.Scene {
   private showFact() {
     this.showingFact = true;
     this.age = 0;
+    this.moveExtras = undefined;
     this.children.removeAll(true);
     landscape(this);
     const mission = missionById(this.result.mission);
