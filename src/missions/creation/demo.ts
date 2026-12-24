@@ -14,8 +14,8 @@ export const bot: DemoBot<CreationState> = (state, demo) => {
     return { ...way, a: tap(state, there), b: tap(state, !there && state.greeting > 22) };
   }
   if (state.growing !== null) return still;
-  if (held && held.day !== days) return { ...still, b: tap(state, true) };
   const testing = demo && days === 0 && state.time < 3.5;
+  if (held && held.day !== days) return testing ? { ...still, x: toward(child, { x: STAND, y: 0 }, 60).x } : { ...still, b: tap(state, true) };
   const wanted = pieces.find((piece) => (testing ? piece.day !== days : piece.day === days))!;
   const { x } = toward(child, { x: held ? STAND : wanted.x, y: 0 }, 14);
   return { x, y: 0, a: tap(state, x === 0), b: false };
