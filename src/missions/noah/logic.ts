@@ -172,7 +172,7 @@ function shutDoor(state: NoahState, seconds: number) {
   state.hint = null;
   state.doorShut += seconds;
   if (state.doorShut === seconds) emit(state, { sound: 'wood', type: 'family' });
-  if (state.doorShut < 3) return;
+  if (state.doorShut < 3.4) return;
   state.stars = state.score >= settings.threeStarsFrom ? 3 : 2;
   state.done = true;
   emit(state, { sound: 'success' });
