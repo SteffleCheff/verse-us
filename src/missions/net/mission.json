@@ -1,0 +1,24 @@
+{
+  "id": "net",
+  "number": 16,
+  "difficulty": "mittel",
+  "status": "playable",
+  "origin": "idea",
+  "scripture": "John 21",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "work",
+  "facts": [
+    { "textKey": "fact.count", "scripture": "John 21:11" },
+    { "textKey": "fact.breakfast", "scripture": "John 21:9, 12" },
+    { "textKey": "fact.peter", "scripture": "John 21:7" }
+  ],
+  "inventedForGameplay": [
+    "Der Fischschwarm, den man im Wasser sieht",
+    "Rudern und Ziehen im Takt",
+    "Die Felsen im Wasser",
+    "Dass alle zusammen beim Einholen helfen",
+    "Die Punkte"
+  ]
+}

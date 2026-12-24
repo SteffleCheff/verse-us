@@ -1,0 +1,22 @@
+{
+  "aimSpeed": 300,
+  "shoalReach": 80,
+  "shoalPoints": 30,
+  "beat": 0.95,
+  "window": 0.19,
+  "helpWindow": 0.28,
+  "push": 66,
+  "weakPush": 22,
+  "together": 4,
+  "togetherPush": 150,
+  "drag": 0.75,
+  "steer": 130,
+  "length": 3300,
+  "rocks": 9,
+  "haulGood": 13,
+  "haulWeak": 5,
+  "haulTogether": 26,
+  "points": 5,
+  "threeStars": 0.75,
+  "twoStars": 0.5
+}

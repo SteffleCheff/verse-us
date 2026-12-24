@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "The full net",
+  "subtitle": "All together!",
+  "description": "Cast the net and pull the fish to the beach!",
+  "how": "Press A when the ring closes!",
+  "demo.stick": "Aim, steer",
+  "demo.a": "A: Cast, pull",
+  "demo.b": "B: All together",
+  "intro": "Peter and his friends caught nothing all night. In the morning, Jesus stands on the beach. They are to cast the net on the right side of the boat.",
+  "full": "So many fish! The net is too heavy to lift into the boat. Peter jumps into the water, and the others drag the net to the beach.",
+  "beach": "You made it to the beach! A fire is burning there, with fish and bread. Now pull the net ashore!",
+  "counter": "{count} fish",
+  "hint.cast": "Aim at the fish and cast!",
+  "hint.row": "Row when the ring closes!",
+  "hint.haul": "Pull when the ring closes!",
+  "hint.together": "Now all together!",
+  "ending": "153 big fish, and the net did not tear! Then they have breakfast with Jesus on the beach.",
+  "fact.count": "There were 153 big fish in the net. Even so, it did not tear.",
+  "fact.breakfast": "On the beach there was a charcoal fire with fish and bread. Jesus invited his disciples to have breakfast.",
+  "fact.peter": "When Peter heard that it was Jesus, he jumped into the water. The others came in the boat."
+}

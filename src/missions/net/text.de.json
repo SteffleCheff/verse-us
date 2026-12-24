@@ -1,0 +1,22 @@
+{
+  "translationChecked": true,
+  "title": "Das volle Netz",
+  "subtitle": "Alle zusammen!",
+  "description": "Wirf das Netz aus und zieh die Fische an den Strand!",
+  "how": "Drück A, wenn der Ring sich schließt!",
+  "demo.stick": "Zielen, lenken",
+  "demo.a": "A: Werfen, ziehen",
+  "demo.b": "B: Alle zusammen",
+  "intro": "Petrus und seine Freunde haben die ganze Nacht nichts gefangen. Am Morgen steht Jesus am Strand. Sie sollen das Netz rechts vom Boot auswerfen.",
+  "full": "So viele Fische! Das Netz ist zu schwer für das Boot. Petrus springt ins Wasser, und die anderen ziehen das Netz zum Strand.",
+  "beach": "Geschafft, ihr seid am Strand! Dort brennt ein Feuer, mit Fisch und Brot. Jetzt noch das Netz an Land ziehen!",
+  "counter": "{count} Fische",
+  "hint.cast": "Ziel auf die Fische und wirf!",
+  "hint.row": "Rudern, wenn der Ring sich schließt!",
+  "hint.haul": "Ziehen, wenn der Ring sich schließt!",
+  "hint.together": "Jetzt alle zusammen!",
+  "ending": "153 große Fische, und das Netz ist nicht gerissen! Danach frühstücken sie zusammen mit Jesus am Strand.",
+  "fact.count": "Im Netz waren 153 große Fische. Trotzdem riss es nicht.",
+  "fact.breakfast": "Am Strand gab es ein Kohlenfeuer mit Fisch und Brot. Jesus lud seine Jünger zum Frühstück ein.",
+  "fact.peter": "Als Petrus hörte, dass es Jesus war, sprang er ins Wasser. Die anderen kamen mit dem Boot."
+}
