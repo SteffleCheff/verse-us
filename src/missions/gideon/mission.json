@@ -2,13 +2,27 @@
   "id": "gideon",
   "number": 5,
   "difficulty": "mittel",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Judges 7",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "calm",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.water",
+      "scripture": "Judges 7:5, 6"
+    },
+    {
+      "textKey": "fact.chosen",
+      "scripture": "Judges 7:7"
+    }
+  ],
+  "inventedForGameplay": [
+    "Gideon geht zu jedem Mann hin und entscheidet",
+    "Es sind nur 10 Männer zu sehen",
+    "Das Zögern beim Trinken",
+    "Die Punkte"
+  ]
 }

@@ -1,0 +1,12 @@
+{
+  "men": 10,
+  "laps": [true, false, true, false, false, true, false, true, true, false],
+  "clearMen": 3,
+  "hesitation": [0.3, 0.3, 0.3, 0.9, 1.1, 1.3, 1.5, 1.7, 1.9, 2.1],
+  "walkSpeed": 230,
+  "manSpeed": 210,
+  "near": 130,
+  "points": 10,
+  "threeStarsFrom": 9,
+  "twoStarsFrom": 6
+}
