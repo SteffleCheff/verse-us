@@ -194,5 +194,5 @@ export const leaving = (scene: Scene) => Boolean(scene.data.get('leaving'));
 
 /** The sunny landscape with slow clouds, behind title, language choice and carousel. */
 export function landscape(scene: Scene) {
-  scene.add.image(WIDTH / 2, HEIGHT / 2, 'core/background').setDisplaySize(WIDTH, HEIGHT);
+  scene.add.image(WIDTH / 2, HEIGHT / 2, 'core/background').setDisplaySize(WIDTH, HEIGHT).setDepth(-1000);
 }
