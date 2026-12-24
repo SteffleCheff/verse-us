@@ -3,5 +3,6 @@
   "choose": "Che animale sei?",
   "best": "Classifica",
   "place": "Posto numero {place}!",
+  "today": "Posto {place}, oggi posto {today}!",
   "empty": "Ancora nessun punto. Chi sarà il primo?"
 }
