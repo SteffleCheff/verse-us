@@ -8,7 +8,7 @@
   "meltEvery": 1.6,
   "nightSeconds": 2.2,
   "points": 10,
-  "sunPoints": 10,
+  "sunPoints": 30,
   "threeStars": 5,
   "twoStars": 3
 }

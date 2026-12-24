@@ -2,8 +2,8 @@
   "ears": 26,
   "earsAtStart": 3,
   "mealAfter": 12,
-  "walkSpeed": 145,
-  "quickSpeed": 195,
+  "walkSpeed": 175,
+  "quickSpeed": 230,
   "quickSeconds": 12,
   "reach": 46,
   "harvesterSpeed": 34,
@@ -11,7 +11,7 @@
   "dropSecondsAfterMeal": 4.2,
   "mostEarsOnGround": 6,
   "points": 10,
-  "bonus": 5,
+  "bonus": 10,
   "bonusSeconds": 5,
-  "threeStarsFrom": 310
+  "threeStarsFrom": 380
 }
