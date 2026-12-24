@@ -4,6 +4,7 @@
   "subtitle": "The wall is growing",
   "description": "Close the gaps in the wall of Jerusalem!",
   "how": "Turn the stone and put it into the gap that fits!",
+  "tip": "Find the right gap first, and only then put the stone in.",
   "demo.stick": "Walk",
   "demo.a": "A: Pick up, put in",
   "demo.b": "B: Turn",

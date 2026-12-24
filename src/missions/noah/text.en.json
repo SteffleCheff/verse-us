@@ -4,6 +4,7 @@
   "subtitle": "All aboard!",
   "description": "The animals are here! Lead them into the ark.",
   "how": "Lead the animals to the ramp!",
+  "tip": "Take a short way to the ramp, then no animal stops.",
   "demo.stick": "Walk",
   "demo.a": "A: Take along",
   "demo.b": "B: Call",

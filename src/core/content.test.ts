@@ -15,7 +15,7 @@ test('no two missions share a number', () => {
 
 test.each(allMissions)('$id has complete German texts, facts and music', (mission) => {
   const texts = textsOf(mission.id, 'de');
-  const wanted = mission.status === 'playable' ? [...everyPlayable, ...mission.facts.map((fact) => fact.textKey)] : ['title', 'subtitle', 'description'];
+  const wanted = mission.status === 'playable' ? [...everyPlayable, ...(mission.difficulty === 'leicht' ? [] : ['tip']), ...mission.facts.map((fact) => fact.textKey)] : ['title', 'subtitle', 'description'];
   const source = sourceOf(mission.id);
   for (const [, key] of source.matchAll(/(?:\bt\(|\btell\(state, |\bkey: )'([\w.-]+)'/g)) wanted.push(key);
   expect(wanted.filter((key) => !texts[key])).toEqual([]);

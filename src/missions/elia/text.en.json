@@ -4,6 +4,7 @@
   "subtitle": "Run in the rain",
   "description": "Run ahead of Ahab's chariot all the way to Jezreel!",
   "how": "Jump over puddles and stones, duck under branches!",
+  "tip": "Look ahead and jump or duck in time. Try not to stumble!",
   "demo.stick": "Down: Duck",
   "demo.a": "A: Jump",
   "demo.b": "B: Duck",

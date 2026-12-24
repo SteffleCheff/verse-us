@@ -40,7 +40,7 @@ Die Zahl ist die Nummer auf der Karte, das Wort ist der Name des Ordners. Danach
 3. Das Kind spielt.
 4. Am Ende kommt ein Text (`ending`), dann Sterne, dann ein Fakt mit Bibelstelle.
 
-Um die Texte, Sterne, Pause, Ton und Sprachen kümmert sich `src/core`. In `logic.ts` setzt du am Ende nur `state.stars` (1 bis 3), `state.done = true` und rufst `tell(state, 'ending')` auf.
+Um die Texte, Sterne, Pause, Ton und Sprachen kümmert sich `src/core`. In `logic.ts` setzt du am Ende nur `state.stars` (1 bis 3), `state.done = true` und rufst `tell(state, 'ending')` auf. Bei weniger als drei Sternen zeigt das Ergebnis den Text `tip`: Schreib dort, wie man mehr Sterne bekommt.
 
 ## 4. Regeln, die immer gelten
 

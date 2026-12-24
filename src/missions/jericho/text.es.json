@@ -4,6 +4,7 @@
   "subtitle": "¡Marcha en silencio!",
   "description": "¡Marcha al ritmo y guarda silencio hasta que Josué dé la señal!",
   "how": "¡Pulsa al ritmo y grita solo cuando Josué dé la señal!",
+  "tip": "Escucha el tambor y pulsa justo en el anillo amarillo.",
   "demo.stick": "Seguir las flechas",
   "demo.a": "A: Paso",
   "demo.b": "B: Gritar al final",

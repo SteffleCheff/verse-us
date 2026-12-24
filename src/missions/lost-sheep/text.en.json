@@ -4,6 +4,7 @@
   "subtitle": "Where are you?",
   "description": "One sheep is missing! Search until you find it.",
   "how": "One sheep is missing! Look behind bushes and rocks.",
+  "tip": "Look behind more bushes and rocks on the way.",
   "demo.stick": "Walk",
   "demo.a": "A: Look",
   "demo.b": "B: Call",

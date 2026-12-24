@@ -4,6 +4,7 @@
   "subtitle": "The brave shepherd",
   "description": "Watch over the sheep and bring each one back safely!",
   "how": "Keep the sheep together and rescue them!",
+  "tip": "Run as soon as a sheep is carried off. A quick rescue gives more points.",
   "demo.stick": "Walk",
   "demo.a": "A: Rescue",
   "demo.b": "B: Call",

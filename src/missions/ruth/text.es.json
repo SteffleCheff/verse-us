@@ -4,6 +4,7 @@
   "subtitle": "Recoger espigas",
   "description": "Recoge las espigas que quedaron en un campo.",
   "how": "¡Recoge las espigas que están en el suelo!",
+  "tip": "Recoge las espigas rápido, una tras otra.",
   "demo.stick": "Caminar",
   "demo.a": "A: Recoger espiga",
   "demo.b": "B: Beber agua",

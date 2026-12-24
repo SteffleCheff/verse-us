@@ -4,6 +4,7 @@
   "subtitle": "La muralla crece",
   "description": "¡Cierra los huecos de la muralla de Jerusalén!",
   "how": "¡Gira la piedra y ponla en el hueco correcto!",
+  "tip": "Busca primero el hueco correcto y solo entonces coloca la piedra.",
   "demo.stick": "Caminar",
   "demo.a": "A: Coger, poner",
   "demo.b": "B: Girar",
