@@ -42,6 +42,14 @@ function wreck(c: Canvas, x: number, y: number) {
   }
   c.save(`${ART}/sea.png`);
 }
+// Crests of foam that roll over the open sea: each one rises, breaks and sinks.
+saveSheet(ART, 'crest', [2, 4, 6, 5, 3].map((h, frame) => {
+  const c = new Canvas(56, 14);
+  c.poly([[2, 12], [16, 12 - h], [36, 11 - h], [54, 12]], sea[0]).poly([[8, 12], [18, 13 - h], [35, 12 - h], [48, 12]], sea[2]);
+  for (let i = 0; i < 9; i++) c.rect(15 + i * 2.6, 11 - h + (i % 3), 4, 1 + (frame > 1 && i % 2 ? 1 : 0), i % 3 ? '#FFFFFF' : sea[3]);
+  if (frame > 2) for (let i = 0; i < 8; i++) c.rect(8 + i * 5, 10 + (i % 2), 3, 1, sea[3]);
+  return c;
+}));
 {
   const c = new Canvas(110, 76);
   wreck(c, 8, 70);

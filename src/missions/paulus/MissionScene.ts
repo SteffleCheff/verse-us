@@ -21,6 +21,8 @@ export class MissionScene extends MissionView<PaulusState> {
   private landed: Sprite[] = [];
   private things = new Map<Obstacle, Sprite>();
   private waves = new Map<Wave, Sprite>();
+  private crests: Sprite[] = [];
+  private rain: Phaser.GameObjects.Rectangle[] = [];
   private wind: Phaser.GameObjects.Rectangle[] = [];
   private counter!: Phaser.GameObjects.Text;
   private shown = 0;
@@ -32,6 +34,8 @@ export class MissionScene extends MissionView<PaulusState> {
   build() {
     this.far = this.scene.add.tileSprite(480, 110, 480, 110, this.key('sky')).setScale(2).setDepth(-1000);
     this.sea = this.scene.add.tileSprite(480, 376, 480, 170, this.key('sea')).setScale(2).setDepth(-900);
+    this.crests = Array.from({ length: 18 }, () => this.sprite('crest').setDepth(-895));
+    this.rain = Array.from({ length: 70 }, () => this.scene.add.rectangle(0, 0, 2, 16, 0xdceaf4, 0.55).setAngle(12).setDepth(860));
     this.wreck = this.scene.add.image(0, 262, this.key('wreck')).setScale(2).setOrigin(0.5, 1).setDepth(-890);
     this.beach = this.scene.add.image(0, 548, this.key('beach')).setScale(2).setOrigin(0, 1).setDepth(-880);
     this.fire = this.sprite('fire');
@@ -48,6 +52,17 @@ export class MissionScene extends MissionView<PaulusState> {
     const { plank, phase, trip, safe, left, story, done } = this.state;
     this.far.tilePositionX = plank.x * 0.04;
     this.sea.tilePositionX = plank.x / 2 + this.clock * 7;
+    this.crests.forEach((crest, i) => {
+      // Each crest lives for two seconds, then it comes up somewhere else.
+      const age = this.clock / 2 + i * 0.31;
+      const born = Math.floor(age);
+      const x = (((i * 137 + born * 311 - plank.x - (age - born) * 60) % 1120) + 1120) % 1120;
+      crest.setPosition(Math.round((x - 80) / 2) * 2, 236 + ((i * 71 + born * 43) % 290)).setFrame(Math.floor((age - born) * 5));
+    });
+    this.rain.forEach((drop, i) => {
+      const fall = this.clock * (620 + (i % 5) * 60) + i * 173;
+      drop.setPosition((((i * 89 - fall * 0.2 - plank.x * 0.3) % 980) + 980) % 980, (fall % 580) - 20);
+    });
     this.wreck.x = 130 - plank.x * 0.32;
     this.beach.x = HERE + 60 + LENGTH - plank.x;
     // The counter climbs one by one.
