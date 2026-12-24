@@ -2,5 +2,18 @@
   "translationChecked": true,
   "title": "Elia",
   "subtitle": "Lauf im Regen",
-  "description": "Lauf vor Ahabs Wagen her bis nach Jesreel!"
+  "description": "Lauf vor Ahabs Wagen her bis nach Jesreel!",
+  "how": "Spring über Pfützen und Steine, duck dich unter Ästen!",
+  "demo.stick": "Runter: Ducken",
+  "demo.a": "A: Springen",
+  "demo.b": "B: Ducken",
+  "intro": "Es regnet in Strömen! Jehova gibt Elia Kraft, und er läuft vor Ahabs Wagen her.",
+  "hint.jump": "Springen",
+  "hint.duck": "Ducken",
+  "goal": "Jesreel",
+  "stage.1": "Weiter! Der Regen wird stärker.",
+  "stage.2": "Noch ein Stück bis Jesreel!",
+  "ending": "Elia ist vor Ahabs Wagen in Jesreel. Die Kraft dafür kam von Jehova.",
+  "fact.run": "Elia steckte sein Gewand in den Gürtel und lief vor Ahabs Wagen her bis nach Jesreel.",
+  "fact.cloud": "Elias Diener schaute sieben Mal zum Meer. Beim siebten Mal sah er eine Wolke, so klein wie eine Hand."
 }

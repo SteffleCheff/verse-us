@@ -2,13 +2,27 @@
   "id": "elia",
   "number": 8,
   "difficulty": "schwer",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "1 Kings 18",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "run",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.run",
+      "scripture": "1 Kings 18:46"
+    },
+    {
+      "textKey": "fact.cloud",
+      "scripture": "1 Kings 18:43, 44"
+    }
+  ],
+  "inventedForGameplay": [
+    "Pfützen, Steine und Äste",
+    "Das Stolpern",
+    "Die drei Abschnitte und die Punkte",
+    "Wie nah der Wagen ist"
+  ]
 }
