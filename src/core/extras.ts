@@ -8,8 +8,8 @@ export interface GameResult {
   mission: string;
   score: number;
   stars: number;
-  /** Two children played this together. */
-  together?: boolean;
+  /** The points of each child, when two children played this together. */
+  together?: number[];
 }
 
 /** What a folder in src/extras can add to the game. Everything is optional. */

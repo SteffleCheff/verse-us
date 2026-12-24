@@ -1,5 +1,7 @@
 {
   "translationChecked": true,
   "choose": "Welches Tier bist du?",
-  "best": "Die besten Fünf"
+  "best": "Bestenliste",
+  "place": "Platz {place}!",
+  "empty": "Noch keine Punkte. Wer ist der Erste?"
 }

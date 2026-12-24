@@ -177,12 +177,6 @@ export function difficultySheep(scene: Scene, x: number, y: number, difficulty: 
   return row;
 }
 
-export function starRow(scene: Scene, x: number, y: number, earned: number, scale = 2, gap = 30) {
-  const row = scene.add.container(x, y);
-  for (let i = 0; i < 3; i++) row.add(scene.add.image((i - 1) * gap, 0, 'core/star', i < earned ? 0 : 1).setScale(scale));
-  return row;
-}
-
 /** Fades to black, then starts the next scene. */
 export function go(scene: Scene, next: string, data: object = {}) {
   if (scene.data.get('leaving')) return;

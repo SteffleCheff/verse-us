@@ -6,5 +6,7 @@
   "baskets": 12,
   "carry": 3,
   "points": 10,
-  "basketPoints": 5
+  "basketPoints": 5,
+  "seconds": 200,
+  "timePoints": 150
 }

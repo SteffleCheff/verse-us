@@ -72,6 +72,8 @@ export class Run<State extends BaseState> {
   readonly state: State;
   private storyAge = 0;
   private furthest = 0;
+  /** Points that the helping friend made: they do not count. */
+  private friendly = 0;
 
   constructor(
     private logic: Logic<State>,
@@ -96,8 +98,13 @@ export class Run<State extends BaseState> {
     return this.furthest;
   }
 
-  step(input: Controls, seconds: number) {
+  get score() {
+    return Math.max(0, Math.round(this.state.score - this.friendly));
+  }
+
+  step(input: Controls, seconds: number, friend = false) {
     const { state } = this;
+    const before = state.score;
     state.events = [];
     if (state.story) {
       this.storyAge += seconds;
@@ -113,8 +120,12 @@ export class Run<State extends BaseState> {
     state.idle += seconds;
     state.help = state.idle > HELP_AFTER[this.difficulty];
     this.logic.step(state, input, seconds);
+    if (friend) this.friendly += state.score - before;
   }
 }
+
+/** Fewer points the longer somebody has to wait: all of them at once, none after "within" seconds. */
+export const waitPoints = (points: number, waited: number, within: number) => Math.round(points * Math.max(0, 1 - waited / within));
 
 export const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 export const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);

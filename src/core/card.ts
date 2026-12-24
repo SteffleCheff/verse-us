@@ -4,7 +4,7 @@ import type { MissionInfo } from './missions.ts';
 import { t, translate } from './i18n.ts';
 import { saved } from './storage.ts';
 import { UI } from './palette.ts';
-import { difficultySheep, drawPanel, label, starRow } from './ui.ts';
+import { difficultySheep, drawPanel, label } from './ui.ts';
 
 export const PICTURE = { width: 468, height: 222 };
 
@@ -51,7 +51,11 @@ export class Card {
       this.details.add(label(scene, 0, -78, t('soon'), 'name', { color: UI.gold }).setStroke('#0B1B4D', 8));
     } else {
       this.details.add(difficultySheep(scene, -218, 147, mission.difficulty));
-      this.details.add(starRow(scene, 206, 147, saved.best[mission.id]?.stars ?? 0, 1, 20));
+      const best = saved.scores[mission.id]?.[0];
+      if (best) {
+        const animal = scene.add.sprite(206, 148, `core/${best.animal}`, 0).setOrigin(0.5, 1);
+        this.details.add([animal, label(scene, 206, 162, String(best.score), 'text', { width: 70, color: UI.gold })]);
+      }
     }
     for (let i = 0; i < 7; i++) this.dust.push(scene.add.rectangle(0, 0, 3, 3, 0xfff3c4, 0.7));
     this.details.add(this.dust);

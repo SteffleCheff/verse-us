@@ -1,4 +1,4 @@
-import { clamp, distance, emit, nearest, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, distance, emit, nearest, tell, waitPoints, walk, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 interface Point {
@@ -186,7 +186,9 @@ function greet(state: CreationState, input: Parameters<typeof logic.step>[1], se
   state.hint = friend ? { key: 'hint.greet', button: 'a' } : { key: 'hint.call', button: 'b' };
   state.greeting -= seconds;
   if (state.greeting > 0 && state.animals.some((animal) => !animal.greeted)) return;
-  state.stars = state.score >= settings.threeStarsFrom ? 3 : 2;
+  const stars = state.score >= settings.threeStarsFrom ? 3 : 2;
+  state.stars = stars;
+  state.score += waitPoints(settings.timePoints, state.time, settings.seconds);
   state.done = true;
   state.hint = null;
   tell(state, 'ending', 10);

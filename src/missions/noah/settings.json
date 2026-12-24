@@ -16,5 +16,7 @@
     { "kind": "gazelle", "clean": true, "sound": "whoosh" },
     { "kind": "rabbit", "clean": false, "sound": "rustle" },
     { "kind": "bear", "clean": false, "sound": "bear" }
-  ]
+  ],
+  "seconds": 190,
+  "timePoints": 150
 }

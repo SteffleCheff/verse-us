@@ -1,4 +1,4 @@
-import { clamp, emit, tell, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, tell, waitPoints, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 /** The palm at the start and the five places among the reeds. */
@@ -157,6 +157,8 @@ function arrive(state: MosesState, seconds: number) {
   state.hint = state.arrival! < 5 ? { key: 'hint.stay' } : null;
   if (state.arrival! < settings.arrivalSeconds) return;
   state.stars = state.seen <= settings.threeStarsUpTo ? 3 : state.seen <= settings.twoStarsUpTo ? 2 : 1;
+  // The baby should not be alone for long.
+  state.score += waitPoints(settings.timePoints, state.time, settings.seconds);
   state.done = true;
   tell(state, 'ending', 11);
 }

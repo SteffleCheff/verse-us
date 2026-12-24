@@ -1,4 +1,4 @@
-import { clamp, distance, emit, nearest, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, distance, emit, nearest, tell, waitPoints, walk, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export interface Animal {
@@ -176,6 +176,8 @@ function shutDoor(state: NoahState, seconds: number) {
   if (state.doorShut === seconds) emit(state, { sound: 'wood', type: 'family' });
   if (state.doorShut < 3.4) return;
   state.stars = state.score >= settings.threeStarsFrom ? 3 : 2;
+  // The flood is coming.
+  state.score += waitPoints(settings.timePoints, state.time, settings.seconds);
   state.done = true;
   emit(state, { sound: 'success' });
   tell(state, 'ending', 10);

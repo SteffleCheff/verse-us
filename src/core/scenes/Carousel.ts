@@ -45,7 +45,10 @@ export class Carousel extends Phaser.Scene {
 
   update(time: number, delta: number) {
     const seconds = delta / 1000;
-    if (this.ring.update(leaving(this) ? 0 : input.now.x, seconds)) audio.play('turn');
+    if (this.ring.update(leaving(this) ? 0 : input.now.x, seconds)) {
+      audio.play('turn');
+      save({ lastMission: this.cards[this.ring.selected].mission.id });
+    }
     this.shake = Math.max(0, this.shake - seconds);
     this.cards.forEach((card, i) => {
       const offset = this.ring.offset(i);
@@ -64,7 +67,6 @@ export class Carousel extends Phaser.Scene {
     if (leaving(this)) return;
     if (input.now.aHit) {
       if (playable) {
-        save({ lastMission: mission.id });
         audio.play('confirm');
         startGame(this, mission.id);
       } else {
