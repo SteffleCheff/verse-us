@@ -59,7 +59,7 @@ export abstract class MissionView<State extends BaseState> {
   }
 
   /** Height of the story box. A game with its best moment at the bottom puts the box at the top. */
-  readonly storyY: number = 456;
+  readonly storyY: number = 482;
   /** A time that also runs while the rules wait, for idle movement. */
   protected get clock() {
     return this.scene.time.now / 1000;

@@ -6,6 +6,7 @@ import type { DavidState } from './logic.ts';
 import settings from './settings.json';
 
 export class MissionScene extends MissionView<DavidState> {
+  readonly storyY = 116;
   private david!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
   private sheep: { sprite: Sprite; mark: Phaser.GameObjects.Text }[] = [];
