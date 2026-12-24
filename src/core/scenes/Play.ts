@@ -148,7 +148,7 @@ export class Play extends Phaser.Scene {
     }
     const start = this.add.container(872, 499, [
       roundButton(this, -40, 0, 'a', 14),
-      label(this, 14, 0, t('go'), 'text', { color: UI.gold, width: 70 }),
+      label(this, 14, 0, t('go'), 'text', { color: UI.gold, width: 96 }),
     ]);
     this.overlay.add(start);
     this.lasting.add(pin(this.overlay.setDepth(TOP)));

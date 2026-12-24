@@ -11,7 +11,7 @@ import { arrive, drawPanel, label, landscape, leaving, panel, roundButton } from
 const ANIMALS = ['sheep', 'lion', 'elephant', 'frog', 'donkey', 'rabbit', 'fox', 'gazelle', 'bird', 'cow', 'bear', 'horse'];
 const PLACES = 5;
 const KEPT = 200;
-type Entry = { animal: string; score: number };
+type Entry = { animal: string; score: number; day?: string };
 
 /** The best five. Whoever is further down takes the last row, with the real place. */
 function shownPlaces(list: Entry[], mine: number) {
@@ -80,7 +80,7 @@ export class Scores extends Phaser.Scene {
 
   private choose(animal: string) {
     const { mission, score } = this.result;
-    const mine = { animal, score };
+    const mine = { animal, score, day: new Date().toDateString() };
     this.mine = mine;
     // The sort is stable: with the same points, whoever was first stays in front.
     const list = [...(saved.scores[mission] ?? []), mine].sort((a, b) => b.score - a.score).slice(0, KEPT);
@@ -99,7 +99,9 @@ export class Scores extends Phaser.Scene {
     const g = this.add.graphics();
     drawPanel(g, 480, 244, 620, 440, { cut: 20 });
     const place = this.mine ? list.indexOf(this.mine) + 1 : 0;
-    label(this, 480, 56, translate('scores', place ? 'place' : 'best', { place }), 'name', { width: 580, height: 50, color: UI.gold });
+    // Whoever is far down in the long list may still be one of the best of this day.
+    const today = this.mine ? list.filter(({ day }) => day === this.mine!.day).indexOf(this.mine) + 1 : 0;
+    label(this, 480, 56, translate('scores', !place ? 'best' : today < place ? 'today' : 'place', { place, today }), 'name', { width: 580, height: 50, color: UI.gold });
     label(this, 480, 94, translate(mission, 'title'), 'text', { width: 580, height: 34, color: UI.soft });
     if (!list.length) label(this, 480, 270, translate('scores', 'empty'), 'name', { width: 520 });
     shownPlaces(list, place - 1).forEach((at, i) => {

@@ -10,7 +10,7 @@ interface Saved {
   /** Games that the helper menu hides. */
   hidden: string[];
   /** All results of each game, the best one first. An animal stands for the child. */
-  scores: Record<string, { animal: string; score: number }[]>;
+  scores: Record<string, { animal: string; score: number; day?: string }[]>;
   bigText: boolean;
   slow: boolean;
 }
