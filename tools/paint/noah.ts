@@ -51,7 +51,7 @@ function ark(c: Canvas, x: number, y: number, w: number, h: number, doorX: numbe
   for (let i = 0; i < 7; i++) c.rect(299 - i * 2.9, 146 + i * 6, 48 + i * 5.8, 1, C.wood[1]).rect(299 - i * 2.9, 147 + i * 6, 48 + i * 5.8, 1, C.wood[4]);
   c.line(300, 144, 280, 186, C.wood[0]).line(346, 144, 366, 186, C.wood[0]);
   // Left-over beams, hay and food for the way.
-  for (let j = 0; j < 4; j++) for (let i = 0; i < 4 - j; i++) c.ellipse(26 + i * 10 + j * 5, 146 - j * 8, 5, 4, C.wood[0]).ellipse(26 + i * 10 + j * 5, 146 - j * 8, 4, 3, C.wood[4]).rect(25 + i * 10 + j * 5, 145 - j * 8, 2, 2, C.wood[2]);
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 4 - j; i++) c.ellipse(154 + i * 10 + j * 5, 121 - j * 8, 5, 4, C.wood[0]).ellipse(154 + i * 10 + j * 5, 121 - j * 8, 4, 3, C.wood[4]).rect(153 + i * 10 + j * 5, 120 - j * 8, 2, 2, C.wood[2]);
   for (const [x, y] of [[374, 148], [396, 148], [385, 138]]) {
     c.rect(x, y - 11, 22, 12, C.line).rect(x + 1, y - 10, 20, 10, C.barley[2]).rect(x + 1, y - 10, 20, 2, C.barley[4]).rect(x + 6, y - 10, 1, 10, C.wood[2]).rect(x + 15, y - 10, 1, 10, C.wood[2]);
     for (let i = 0; i < 8; i++) c.rect(x + 2 + random() * 16, y - 8 + random() * 7, 3, 1, C.barley[i % 2 ? 1 : 3]);
