@@ -31,7 +31,8 @@ test('from the title through Ruth and back to the carousel, with stick and two b
   await pressUntil(page, 'Carousel');
   await pressUntil(page, 'Play');
   await pressUntil(page, 'Result');
-  await pressUntil(page, 'Carousel');
+  await pressUntil(page, 'Album');
+  await pressUntil(page, 'Carousel', 'KeyX');
 });
 
 test('the language choice is kept', async ({ page }) => {

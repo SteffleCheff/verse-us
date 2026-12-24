@@ -14,12 +14,14 @@ interface Saved {
   volume: number;
   /** Games that the helper menu hides. */
   hidden: string[];
+  /** The games this group has finished. */
+  album: string[];
   bigText: boolean;
   slow: boolean;
 }
 
 const KEY = 'verse-us';
-const empty = (): Saved => ({ language: 'de', best: {}, lastMission: 'ruth', voice: null, volume: 0.8, hidden: [], bigText: false, slow: false });
+const empty = (): Saved => ({ language: 'de', best: {}, lastMission: 'ruth', voice: null, volume: 0.8, hidden: [], album: [], bigText: false, slow: false });
 
 function load(): Saved {
   try {

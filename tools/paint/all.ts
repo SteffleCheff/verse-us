@@ -12,4 +12,5 @@ import './jericho.ts';
 import './frogs.ts';
 import './moses.ts';
 import './who-am-i.ts';
+import './album.ts';
 console.log('All pictures are painted.');
