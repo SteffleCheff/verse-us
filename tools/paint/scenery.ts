@@ -178,3 +178,8 @@ export function water(c: Canvas, y0: number, y1: number, seed: number, ramp = C.
     c.rect(((random() * c.w + shift * (1 + deep)) % (c.w + 20)) - 10, y, 4 + random() * (5 + deep * 12), 1, ramp[random() < 0.45 ? 2 : random() < 0.75 ? 0 : 3]);
   }
 }
+
+/** A clay jar in one colour, for dark shapes. */
+export function jarOf(c: Canvas, x: number, y: number, color: string) {
+  c.ellipse(x, y, 4, 5, color).rect(x - 2, y - 7, 5, 3, color).rect(x - 3, y - 8, 7, 1, color);
+}
