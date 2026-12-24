@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*
+.DS_Store
+Thumbs.db
+
+# local notes, never part of the game
+/_handoff/
+/CLAUDE.md
+/.claude/
+/START-HERE.txt
+/VERSE-US-HANDOFF*.md
