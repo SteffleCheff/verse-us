@@ -3,6 +3,7 @@
   "number": 9,
   "difficulty": "mittel",
   "status": "playable",
+  "forTwo": true,
   "origin": "plan",
   "scripture": "Nehemiah 4",
   "storyChecked": false,

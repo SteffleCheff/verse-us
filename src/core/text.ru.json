@@ -27,5 +27,9 @@
   "pause.voice": "Чтение вслух",
   "on": "да",
   "off": "нет",
-  "language.name": "Русский"
+  "language.name": "Русский",
+  "together.two": "Вдвоём",
+  "together.one": "Один",
+  "together.child": "Игрок {number}",
+  "together.swap": "А теперь поменяйтесь!"
 }

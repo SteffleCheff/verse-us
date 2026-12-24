@@ -5,6 +5,7 @@ import { t } from '../i18n.ts';
 import { input, type Controls } from '../input.ts';
 import { arrive, buttonBar, go, label, landscape, leaving, panel, roundButton } from '../ui.ts';
 import { startLogo } from '../logo.ts';
+import { pair } from '../together.ts';
 
 export class Title extends Phaser.Scene {
   private prompt!: Phaser.GameObjects.Container;
@@ -22,6 +23,7 @@ export class Title extends Phaser.Scene {
 
   create() {
     arrive(this);
+    pair.on = false;
     this.age = this.held = 0;
     this.both = false;
     this.pressed = null;

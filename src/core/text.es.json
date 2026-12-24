@@ -27,5 +27,9 @@
   "pause.voice": "Leer en voz alta",
   "on": "sí",
   "off": "no",
-  "language.name": "Español"
+  "language.name": "Español",
+  "together.two": "Entre dos",
+  "together.one": "Uno solo",
+  "together.child": "Niño {number}",
+  "together.swap": "¡Ahora cambiad de sitio!"
 }

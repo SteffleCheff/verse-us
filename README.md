@@ -21,6 +21,8 @@ Ein Pixel-Art-Spiel mit kleinen Bibel-Abenteuern für Kinder. Alles lässt sich 
 |---|---|
 | Menü für Helfer | auf dem Titelbild A und B 5 Sekunden halten: Lautstärke, Sprache, welche Spiele zu sehen sind, größere Schrift, langsamer spielen, Bestenliste löschen |
 | Bestenliste | nach jedem Spiel. Das Kind wählt ein Tier statt eines Namens und sieht seinen Platz. In der Übersicht den Stick nach oben |
+| Zu zweit | in der Vorführung den Stick nach unten: Ein Kind hat den Stick, das andere die Knöpfe. Bei den Spielen, in denen beide immer etwas zu tun haben (`"forTwo": true` in `mission.json`) |
+| Vorführungen | wenn auf dem Titelbild 25 Sekunden niemand drückt, zeigt sich irgendein Spiel. Nach einer Minute ohne Eingabe geht jeder Bildschirm zurück zum Titel |
 | Jubel | nach einem Spiel kommen seine Figuren zu den Sternen und freuen sich mit |
 | Parade | wenn auf dem Titelbild niemand drückt, laufen nach 6 Sekunden Figuren aus den Spielen vorbei |
 | Tageszeit | die Landschaft hinter Titel und Übersicht folgt der Uhr des Computers: Morgen, Tag, Abend und Nacht |

@@ -48,7 +48,7 @@ export class Result extends Phaser.Scene {
     this.time.addEvent({ delay: 70, repeat: Math.floor(until / 70) - 1, callback: () => audio.play('tick') });
     const tip = translate(data.mission, 'tip');
     const showTip = data.stars < 3 && tip !== 'tip';
-    label(this, 480, showTip ? 378 : 392, t(`praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
+    label(this, 480, showTip ? 378 : 392, t(data.forTwo ? 'together.swap' : `praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
     if (showTip) label(this, 480, 422, `${t('tip')}: ${tip}`, 'text', { width: 540, height: 56 });
     roundButton(this, 480, 494, 'a', 22);
   }

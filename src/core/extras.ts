@@ -10,6 +10,8 @@ export interface GameResult {
   mission: string;
   score: number;
   stars: number;
+  /** Two children played this at the same time. */
+  forTwo?: boolean;
 }
 
 /** A game that is being played, for extras that only look on. */

@@ -27,5 +27,9 @@
   "pause.voice": "Vorlesen",
   "on": "an",
   "off": "aus",
-  "language.name": "Deutsch"
+  "language.name": "Deutsch",
+  "together.two": "Zu zweit",
+  "together.one": "Allein",
+  "together.child": "Kind {number}",
+  "together.swap": "Tauscht jetzt die Plätze!"
 }
