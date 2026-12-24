@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
-import { label } from '../../core/ui.ts';
+import { label, panel } from '../../core/ui.ts';
 import { MissionView, PERSON, type Sprite } from '../../core/view.ts';
 import { RUNNER_X, type EliaState, type Obstacle } from './logic.ts';
 import settings from './settings.json';
@@ -17,6 +17,7 @@ export class MissionScene extends MissionView<EliaState> {
   private obstacles = new Map<Obstacle, Sprite>();
   private rain: Phaser.GameObjects.Rectangle[] = [];
   private marker!: Sprite;
+  private gone!: Phaser.GameObjects.Rectangle;
   private town!: Phaser.GameObjects.Container;
 
   build() {
@@ -33,8 +34,10 @@ export class MissionScene extends MissionView<EliaState> {
 
   /** The way to Jezreel: a line with three stages, a small runner and houses at the end. */
   private buildProgress() {
+    panel(this.scene, 545, 98, 670, 52, { cut: 10 }).setDepth(949);
     const g = this.scene.add.graphics().setDepth(950);
-    g.fillStyle(0x060d2b, 0.7).fillRect(250, 98, 460, 12);
+    g.fillStyle(0x26407a).fillRect(250, 98, 460, 12);
+    this.gone = this.scene.add.rectangle(250, 104, 0, 12, 0xf6cf55).setOrigin(0, 0.5).setDepth(950);
     for (const stage of [1, 2]) g.fillStyle(0x9defff).fillRect(250 + (460 * stage) / 3 - 2, 94, 4, 20);
     this.scene.add.sprite(726, 116, 'core/house-lit').setScale(0.6).setOrigin(0.5, 1).setDepth(950);
     label(this.scene, 800, 104, this.t('goal'), 'small', { width: 110 }).setDepth(950).setStroke('#0B1B4D', 5);
@@ -82,6 +85,7 @@ export class MissionScene extends MissionView<EliaState> {
     });
     const whole = settings.speeds.length;
     this.marker.setPosition(250 + 460 * Math.min(1, (state.stage + state.stageTime / settings.stageSeconds) / whole), 112);
+    this.gone.width = this.marker.x - 250;
     this.marker.setFrame(this.runner.frame.name);
     if (state.done) this.town.x += (640 - this.town.x) * Math.min(1, seconds * 2.5);
   }
