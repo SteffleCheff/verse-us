@@ -1,0 +1,14 @@
+{
+  "id": "_template",
+  "number": 0,
+  "difficulty": "leicht",
+  "status": "playable",
+  "origin": "idea",
+  "scripture": "Ruth 2",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "calm",
+  "facts": [{ "textKey": "fact.one", "scripture": "Ruth 2:17" }],
+  "inventedForGameplay": ["Die Sterne"]
+}

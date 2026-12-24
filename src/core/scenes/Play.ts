@@ -1,0 +1,275 @@
+import Phaser from 'phaser';
+import { audio } from '../audio.ts';
+import type { BaseState, DemoBot, GameEvent, Logic } from '../game.ts';
+import { Run, clamp } from '../game.ts';
+import { t, translate } from '../i18n.ts';
+import { Edges, NO_INPUT, input, type Controls } from '../input.ts';
+import { botOf, logicOf, missionById, viewOf, type MissionInfo } from '../missions.ts';
+import { saveBest, saved } from '../storage.ts';
+import { UI } from '../palette.ts';
+import { arrive, drawPanel, drawnStick, go, label, leaving, panel, roundButton } from '../ui.ts';
+import type { MissionView } from '../view.ts';
+import { Pause } from '../pause.ts';
+
+const STEP = 1 / 60;
+const DEMO_SECONDS = 22;
+const DEMO_SEED = 7;
+const TOP = 10_000;
+
+/** Runs a mission: first the self-playing demo, then the game with the real stick. */
+export class Play extends Phaser.Scene {
+  private mission!: MissionInfo;
+  private logic!: Logic<BaseState>;
+  private bot!: DemoBot<BaseState>;
+  private ViewClass!: Awaited<ReturnType<typeof viewOf>>;
+  private run?: Run<BaseState>;
+  private view?: MissionView<BaseState>;
+  private world: Phaser.GameObjects.GameObject[] = [];
+  private edges = new Edges();
+  private demo = true;
+  private rest = 0;
+  private closing = 0;
+  private showStick: (controls: Controls) => void = () => {};
+  private overlay?: Phaser.GameObjects.Container;
+  private storyBox?: Phaser.GameObjects.Container;
+  private storyKey = '';
+  private hintBox?: Phaser.GameObjects.Container;
+  private hintKey = '';
+  private pause?: Pause;
+
+  constructor() {
+    super('Play');
+  }
+
+  async create(data: { mission: string; skipDemo?: boolean }) {
+    arrive(this);
+    this.mission = missionById(data.mission);
+    this.run = this.view = this.overlay = this.storyBox = this.hintBox = this.pause = undefined;
+    this.world = [];
+    this.logic = logicOf(this.mission.id);
+    this.bot = botOf(this.mission.id);
+    this.ViewClass = await viewOf(this.mission.id);
+    audio.loop(this.mission.music);
+    this.begin(!data.skipDemo);
+    if (!this.mission.storyChecked || !this.languageChecked()) {
+      const box = panel(this, 0, 0, 92, 28, { cut: 6, alpha: 0.85, shadow: false });
+      const words = label(this, 0, -1, t('draft'), 'small', { width: 84, color: UI.gold });
+      this.add.container(906, 20, [box, words]).setDepth(TOP + 5);
+    }
+  }
+
+  private languageChecked() {
+    return saved.language === 'de' || translate(this.mission.id, 'translationChecked') === 'true';
+  }
+
+  /** Starts the demo loop or the real game with a fresh state. */
+  private begin(demo: boolean) {
+    this.world.forEach((object) => object.destroy());
+    this.tweens.killAll();
+    this.hintBox?.destroy();
+    this.storyBox?.destroy();
+    this.hintBox = this.storyBox = undefined;
+    this.storyKey = this.hintKey = '';
+    this.demo = demo;
+    this.closing = 0;
+    this.rest = 0;
+    this.edges = new Edges();
+    this.run = new Run(this.logic, this.mission.difficulty, demo ? DEMO_SEED : Math.floor(Math.random() * 1e9), demo);
+    const before = new Set(this.children.list);
+    this.view = new this.ViewClass(this, this.mission.id, this.run.state);
+    this.view.build();
+    this.world = this.children.list.filter((object) => !before.has(object));
+    audio.setMusicLevel(demo ? 0.35 : 1);
+    if (demo && !this.overlay) this.buildDemoOverlay();
+    if (!demo) {
+      this.overlay?.destroy();
+      this.overlay = undefined;
+    }
+  }
+
+  private buildDemoOverlay() {
+    const text = (key: string) => translate(this.mission.id, key);
+    const g = this.add.graphics();
+    drawPanel(g, 480, 34, 720, 50, { cut: 10, alpha: 0.94 });
+    drawPanel(g, 480, 500, 940, 66, { cut: 12, alpha: 0.94 });
+    drawPanel(g, 480, 72, 170, 30, { cut: 7, shadow: false });
+    const stick = drawnStick(this, 62, 502);
+    const a = roundButton(this, 340, 499, 'a', 20);
+    const b = roundButton(this, 600, 499, 'b', 20);
+    const side = (x: number, key: string, width: number) =>
+      label(this, x, 499, text(key), 'text', { align: 'left', width, height: 54, size: 25 });
+    this.overlay = this.add.container(0, 0, [
+      g,
+      label(this, 480, 33, text('how'), 'text', { width: 690, height: 40 }),
+      label(this, 480, 71, t('demo'), 'small', { color: UI.gold, width: 156 }),
+      stick,
+      a,
+      b,
+      side(100, 'demo.stick', 200),
+      side(368, 'demo.a', 200),
+      side(628, 'demo.b', 170),
+    ]);
+    const start = this.add.container(872, 499, [
+      roundButton(this, -40, 0, 'a', 14),
+      label(this, 14, 0, t('go'), 'text', { color: UI.gold, width: 70 }),
+    ]);
+    this.overlay.add(start);
+    this.overlay.setDepth(TOP);
+    this.showStick = (controls) => {
+      stick.show(controls);
+      a.press(controls.a);
+      b.press(controls.b);
+      start.setScale(1 + 0.05 * Math.sin(this.time.now / 200));
+    };
+  }
+
+  update(_time: number, delta: number) {
+    const { run, view } = this;
+    if (!run || !view) return;
+    const seconds = Math.min(delta / 1000, 0.1);
+    if (leaving(this)) return void view.update(seconds);
+    if (this.pause) return this.updatePause();
+    if (this.demo && this.demoInput()) return;
+    if (!this.demo && input.pauseHit) return this.openPause();
+
+    const bot = import.meta.env.DEV ? new URLSearchParams(location.search).get('bot') : null;
+    const speed = this.demo ? 1 : Number(bot ?? 1);
+    this.rest += seconds * speed;
+    let real = input.now;
+    while (this.rest >= STEP) {
+      this.rest -= STEP;
+      const controls = this.demo || bot ? this.edges.next(this.bot(run.state, this.demo)) : real;
+      if (this.demo) this.showStick(controls);
+      run.step(controls, STEP);
+      run.state.events.forEach((event) => this.happen(event));
+      // A press counts for one step only, also when the computer is slow.
+      real = { ...real, aHit: false, bHit: false };
+    }
+    view.update(seconds);
+    this.showStory();
+    this.showHint();
+
+    if (this.demo && (run.state.time > DEMO_SECONDS || run.finished)) this.restartDemo();
+    if (!this.demo && run.finished) this.finish(seconds);
+  }
+
+  /** In the demo the buttons belong to the guide: A starts, B goes back, up speaks. */
+  private demoInput() {
+    if (input.now.aHit) {
+      audio.play('confirm');
+      audio.hush();
+      this.begin(false);
+      this.showGo();
+      return true;
+    }
+    if (input.now.bHit) {
+      audio.play('back');
+      audio.hush();
+      go(this, 'Carousel');
+      return true;
+    }
+    if (input.now.y === -1 && !this.spoken) audio.say(this.mission.id, 'how');
+    this.spoken = input.now.y === -1;
+    return false;
+  }
+  private spoken = false;
+
+  private restartDemo() {
+    this.begin(true);
+    this.cameras.main.fadeIn(350, 0, 0, 0);
+  }
+
+  private showGo() {
+    const words = label(this, 480, 240, t('go'), 'name', { size: 110, color: UI.gold }).setStroke('#0B1B4D', 14).setDepth(TOP);
+    this.tweens.add({ targets: words, scale: { from: 0.5, to: 1.15 }, alpha: { from: 1, to: 0 }, duration: 900, ease: 'Quad.in', onComplete: () => words.destroy() });
+  }
+
+  private happen(event: GameEvent) {
+    // The demo stays quiet, so that the guide can be heard.
+    if (event.sound && !this.demo) audio.play(event.sound);
+    if (event.type) this.view!.onEvent(event);
+    const { x = 480, y = 270 } = event;
+    if (event.effect) this.burst(event.effect, x, y);
+    if (event.text) {
+      const words = label(this, x, y - 20, event.text, 'name', { color: UI.gold }).setStroke('#0B1B4D', 6).setDepth(TOP - 1);
+      this.tweens.add({ targets: words, y: y - 66, alpha: 0, duration: 900, ease: 'Quad.in', onComplete: () => words.destroy() });
+    }
+  }
+
+  private burst(effect: NonNullable<GameEvent['effect']>, x: number, y: number) {
+    const colors = { sparkle: [0xffffff, 0xfbbd28, 0xfae881], dust: [0xdcae7e, 0xb8896f, 0xf8ddae], splash: [0xabd0f9, 0x57b9f2, 0xffffff], heart: [0xe0412f, 0xff8f80, 0xffffff] }[effect];
+    for (let i = 0; i < 10; i++) {
+      const angle = (i / 10) * Math.PI * 2;
+      const reach = 22 + ((i * 7) % 5) * 7;
+      const bit = this.add.rectangle(x, y, 6, 6, colors[i % 3]).setDepth(TOP - 2);
+      this.tweens.add({
+        targets: bit,
+        x: x + Math.cos(angle) * reach,
+        y: y + Math.sin(angle) * reach * (effect === 'dust' ? 0.4 : 1) - (effect === 'dust' ? 4 : 14),
+        scale: 0.2,
+        duration: 420 + (i % 3) * 90,
+        ease: 'Quad.out',
+        onComplete: () => bit.destroy(),
+      });
+    }
+  }
+
+  private showStory() {
+    const key = this.run!.state.story?.key ?? '';
+    if (key === this.storyKey) return;
+    this.storyKey = key;
+    this.storyBox?.destroy();
+    this.storyBox = undefined;
+    if (!key) return audio.hush();
+    this.storyBox = this.add.container(480, 456, [
+      panel(this, 0, 0, 800, 100, { cut: 14 }),
+      label(this, -26, -1, translate(this.mission.id, key), 'text', { width: 660, height: 84 }),
+      roundButton(this, 358, 16, 'a', 17),
+    ]).setDepth(TOP);
+    if (saved.voice ?? this.mission.difficulty === 'leicht') audio.say(this.mission.id, key);
+  }
+
+  private showHint() {
+    const { hint, story } = this.run!.state;
+    const key = hint && !story && !this.demo ? hint.key : '';
+    if (key === this.hintKey) return;
+    this.hintKey = key;
+    this.hintBox?.destroy();
+    this.hintBox = undefined;
+    if (!key || !hint) return;
+    const words = label(this, hint.button ? 18 : 0, -1, translate(this.mission.id, key), 'text', { width: 620, height: 36 });
+    const width = words.width + (hint.button ? 80 : 40);
+    const parts: Phaser.GameObjects.GameObject[] = [panel(this, 0, 0, width, 42, { cut: 9, alpha: 0.92 }), words];
+    if (hint.button) parts.push(roundButton(this, -width / 2 + 26, -1, hint.button, 13));
+    this.hintBox = this.add.container(480, 510, parts).setDepth(TOP);
+  }
+
+  private openPause() {
+    this.pause = new Pause(this, TOP + 10);
+    audio.play('back');
+    audio.setMusicLevel(0.3);
+  }
+
+  private updatePause() {
+    const choice = this.pause!.update(input.now);
+    if (!choice) return;
+    this.pause!.close();
+    this.pause = undefined;
+    this.edges = new Edges();
+    input.now = NO_INPUT;
+    audio.setMusicLevel(1);
+    if (choice === 'restart') this.begin(false);
+    if (choice === 'overview') go(this, 'Carousel');
+    if (choice === 'title') go(this, 'Title');
+  }
+
+  private finish(seconds: number) {
+    this.closing += seconds;
+    if (this.closing < 0.5) return;
+    const { score, stars } = this.run!.state;
+    const result = { score: Math.round(score), stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
+    saveBest(this.mission.id, result);
+    go(this, 'Result', { mission: this.mission.id, ...result });
+  }
+}
+

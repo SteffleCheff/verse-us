@@ -1,0 +1,14 @@
+{
+  "id": "nehemia",
+  "number": 9,
+  "difficulty": "mittel",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Nehemiah 4",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "work",
+  "facts": [],
+  "inventedForGameplay": []
+}

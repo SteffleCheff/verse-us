@@ -1,0 +1,14 @@
+{
+  "id": "who-am-i",
+  "number": 13,
+  "difficulty": "schwer",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Joshua 6",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "night",
+  "facts": [],
+  "inventedForGameplay": []
+}

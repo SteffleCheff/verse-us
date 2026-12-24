@@ -1,0 +1,14 @@
+{
+  "id": "noah",
+  "number": 1,
+  "difficulty": "leicht",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Genesis 7",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "calm",
+  "facts": [],
+  "inventedForGameplay": []
+}

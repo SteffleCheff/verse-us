@@ -1,0 +1,14 @@
+{
+  "id": "creation",
+  "number": 12,
+  "difficulty": "leicht",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Genesis 1",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "calm",
+  "facts": [],
+  "inventedForGameplay": []
+}

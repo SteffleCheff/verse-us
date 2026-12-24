@@ -1,0 +1,33 @@
+{
+  "name": "verse-us",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "check": "tsc && vitest run && playwright test",
+    "test": "vitest run",
+    "new-mission": "node tools/new-mission.ts",
+    "story": "node tools/story.ts",
+    "voice": "node tools/voice.ts",
+    "art": "node tools/art.ts",
+    "paint": "node tools/paint/all.ts"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/pngjs": "6.0.5",
+    "pngjs": "7.0.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

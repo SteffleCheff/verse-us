@@ -1,0 +1,14 @@
+{
+  "id": "jericho",
+  "number": 4,
+  "difficulty": "schwer",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Joshua 6",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "",
+  "facts": [],
+  "inventedForGameplay": []
+}

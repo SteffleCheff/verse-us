@@ -1,0 +1,14 @@
+{
+  "id": "david",
+  "number": 7,
+  "difficulty": "mittel",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "1 Samuel 17",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "run",
+  "facts": [],
+  "inventedForGameplay": []
+}

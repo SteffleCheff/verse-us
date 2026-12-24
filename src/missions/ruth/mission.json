@@ -1,0 +1,28 @@
+{
+  "id": "ruth",
+  "number": 6,
+  "difficulty": "leicht",
+  "status": "playable",
+  "origin": "plan",
+  "scripture": "Ruth 2",
+  "storyChecked": false,
+  "artStatus": "drawn",
+  "artChecked": false,
+  "music": "calm",
+  "facts": [
+    {
+      "textKey": "fact.ephah",
+      "scripture": "Ruth 2:17"
+    },
+    {
+      "textKey": "fact.boas",
+      "scripture": "Ruth 2:16"
+    }
+  ],
+  "inventedForGameplay": [
+    "Schnellere Schritte nach dem Trinken",
+    "Die Punkte und die Zahl der Ähren",
+    "Die Wege der Erntearbeiter",
+    "Der Korb"
+  ]
+}
