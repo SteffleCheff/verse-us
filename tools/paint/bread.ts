@@ -75,6 +75,11 @@ function basket(c: Canvas, x: number, y: number, w: number, h: number, food?: 'b
     return c;
   })));
 }
+saveSheet(ART, 'boat', [0, 1].map((i) => {
+  const c = new Canvas(30, 26);
+  c.line(14, 3, 14, 19, C.wood[1]).poly([[15, 4], [15, 16], [24 + i, 16]], C.linen[2]).line(15, 4, 24 + i, 16, C.linen[1]).poly([[13, 6], [13, 16], [6, 16]], C.linen[1]);
+  return c.poly([[3, 18], [27, 18], [23, 23], [7, 23]], C.wood[2]).rect(3, 18, 25, 1, C.wood[3]).outline();
+}));
 saveSheet(ART, 'food', (['bread', 'fish'] as const).map((food) => {
   const c = new Canvas(28, 24);
   if (food === 'bread') for (const [x, y] of [[9, 14], [19, 14], [14, 9]]) loaf(c, x, y);

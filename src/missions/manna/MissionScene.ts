@@ -20,10 +20,13 @@ export class MissionScene extends MissionView<MannaState> {
   private dayWord!: Phaser.GameObjects.Text;
   private neighbours: Sprite[] = [];
 
+  private smoke: Phaser.GameObjects.Rectangle[] = [];
+
   build() {
     const { add } = this.scene;
     this.backdrop('camp');
     this.sun = add.graphics().setDepth(-990);
+    this.smoke = Array.from({ length: 27 }, () => add.rectangle(0, 0, 8, 8, 0xe8e0e4).setDepth(-980));
     this.neighbours = NEIGHBOURS.map((key) => this.sprite(key));
     this.under = this.shadow(30);
     this.child = this.sprite('core/sister');
@@ -36,6 +39,11 @@ export class MissionScene extends MissionView<MannaState> {
   update(seconds: number) {
     const { child, patches, sun, night, day, story, help, done } = this.state;
     this.place(this.child, child.x, child.y);
+    // Thin smoke rises between the tents, except on the day of rest.
+    this.smoke.forEach((puff, i) => {
+      const age = (this.clock * 0.16 + Math.floor(i / 3) / 9) % 1;
+      puff.setPosition(Math.round((285 + (i % 3) * 265 + Math.sin(age * 5 + i) * 12 + age * 26) / 2) * 2, Math.round((192 - age * 84) / 2) * 2).setAlpha((1 - age) * 0.55).setScale(1 + age).setVisible(!done);
+    });
     this.animate(this.child, child.moving && !story, child.facing, 11);
     if (done) this.child.setFrame(SITTING);
     this.under.setPosition(child.x, child.y - 2);

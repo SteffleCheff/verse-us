@@ -20,8 +20,13 @@ export class MissionScene extends MissionView<BreadState> {
   /** Seconds in which all bubbles jump after a call. */
   private called = 0;
 
+  private boats: Sprite[] = [];
+  private birds: Sprite[] = [];
+
   build() {
     this.backdrop('meadow');
+    this.boats = [0, 1].map(() => this.sprite('boat'));
+    this.birds = [0, 1, 2].map(() => this.sprite('core/bird'));
     this.under = this.shadow(34);
     this.places = (['bread', 'fish'] as const).map((food) => this.place(this.sprite('basket', 0, 0, FOOD[food] + 1), PLACES[food].x, PLACES[food].y));
     this.groups = this.state.groups.map(({ x, y }, i) => {
@@ -41,6 +46,12 @@ export class MissionScene extends MissionView<BreadState> {
   update(seconds: number) {
     const { helper, food, groups, phase, baskets, carried, brought, story, help, done } = this.state;
     this.called = Math.max(0, this.called - seconds);
+    // Fishing boats sail on the lake, and birds fly over the hills.
+    this.boats.forEach((boat, i) => {
+      const trip = (this.clock * (0.011 + i * 0.004) + 0.2 + i * 0.75) % 2;
+      this.place(boat, 60 + (trip < 1 ? trip : 2 - trip) * 820, 182 + i * 12 + Math.round(Math.sin(this.clock * 1.6 + i)) * 2, -800 + i).setFlipX(trip >= 1).setFrame(Math.floor(this.clock * 1.5 + i) % 2);
+    });
+    this.birds.forEach((bird, i) => this.place(bird, ((this.clock * 38 + i * 44) % 1300) - 100, 96 + (i % 2) * 18 + Math.sin(this.clock * 1.5 + i) * 6, -790).setFrame(Math.floor(this.clock * 7 + i) % 3));
     this.place(this.helper, helper.x, helper.y);
     this.under.setPosition(helper.x, helper.y - 2);
     this.animate(this.helper, helper.moving && !story, helper.facing, 11);
