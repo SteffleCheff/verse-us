@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { extraScenes } from './core/extras.ts';
 import { input } from './core/input.ts';
 import { HEIGHT, WIDTH } from './core/palette.ts';
 import { Boot } from './core/scenes/Boot.ts';
@@ -19,7 +20,7 @@ const game = new Phaser.Game({
   input: { keyboard: false, mouse: false, touch: false, gamepad: false },
   audio: { noAudio: true },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [Boot, Title, Language, Carousel, Play, Result],
+  scene: [Boot, Title, Language, Carousel, Play, Result, ...extraScenes],
 });
 
 game.events.on(Phaser.Core.Events.PRE_STEP, (_time: number, delta: number) => input.update(Math.min(delta, 100) / 1000));

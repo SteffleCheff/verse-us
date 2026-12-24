@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Menú para guías",
+  "group": "Grupo nuevo",
+  "volume": "Volumen",
+  "language": "Idioma",
+  "games": "Mostrar y revisar juegos",
+  "bigText": "Texto más grande",
+  "slow": "Jugar más despacio",
+  "scores": "Borrar puntos y estrellas",
+  "hold": "Para “Grupo nuevo” y “Borrar”: mantén pulsado A",
+  "change": "Cambiar",
+  "show": "Mostrar",
+  "check.story": "Relato:",
+  "check.art": "Imagen:",
+  "check.translation": "Traducción:",
+  "checked": "revisado",
+  "unchecked": "sin revisar"
+}

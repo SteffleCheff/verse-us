@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Menu for helpers",
+  "group": "New group",
+  "volume": "Volume",
+  "language": "Language",
+  "games": "Show and check games",
+  "bigText": "Larger text",
+  "slow": "Play more slowly",
+  "scores": "Delete points and stars",
+  "hold": "For “New group” and “Delete”: hold A",
+  "change": "Change",
+  "show": "Show",
+  "check.story": "Story:",
+  "check.art": "Picture:",
+  "check.translation": "Translation:",
+  "checked": "checked",
+  "unchecked": "not checked yet"
+}

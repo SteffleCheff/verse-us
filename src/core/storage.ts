@@ -12,10 +12,14 @@ interface Saved {
   /** null: spoken in easy missions only. */
   voice: boolean | null;
   volume: number;
+  /** Games that the helper menu hides. */
+  hidden: string[];
+  bigText: boolean;
+  slow: boolean;
 }
 
 const KEY = 'verse-us';
-const empty = (): Saved => ({ language: 'de', best: {}, lastMission: 'ruth', voice: null, volume: 0.8 });
+const empty = (): Saved => ({ language: 'de', best: {}, lastMission: 'ruth', voice: null, volume: 0.8, hidden: [], bigText: false, slow: false });
 
 function load(): Saved {
   try {

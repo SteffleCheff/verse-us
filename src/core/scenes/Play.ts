@@ -134,7 +134,7 @@ export class Play extends Phaser.Scene {
     if (!this.demo && input.pauseHit) return this.openPause();
 
     const bot = import.meta.env.DEV ? new URLSearchParams(location.search).get('bot') : null;
-    const speed = this.demo ? 1 : Number(bot ?? 1);
+    const speed = (this.demo ? 1 : Number(bot ?? 1)) * (saved.slow ? 0.75 : 1);
     this.rest += seconds * speed;
     let real = input.now;
     while (this.rest >= STEP) {

@@ -46,6 +46,7 @@ export function label(scene: Scene, x: number, y: number, text: string, style: T
   const { font, size, russianSize } = styles[style];
   const russian = options.russian ?? saved.language === 'ru';
   let pixels = options.size ?? (russian ? russianSize : size);
+  if (saved.bigText && options.width) pixels = Math.round(pixels * 1.2);
   const object = scene.add.text(Math.round(x), Math.round(y), text, {
     // A family name that ends in a number is only valid in quotes.
     fontFamily: `"${russian ? 'Tiny5' : font}"`,

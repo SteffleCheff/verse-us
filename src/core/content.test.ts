@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { trackNames } from './audio.ts';
+import { extraNames } from './extras.ts';
 import { languages, scripture, textsOf } from './i18n.ts';
 import { allMissions } from './missions.ts';
 
@@ -32,7 +33,7 @@ test('missions do not import from each other', () => {
 });
 
 test('missing translations are listed', () => {
-  const owners = ['core', ...allMissions.filter((mission) => mission.status === 'playable').map((mission) => mission.id)];
+  const owners = ['core', ...extraNames.filter((name) => Object.keys(textsOf(name, 'de')).length), ...allMissions.filter((mission) => mission.status === 'playable').map((mission) => mission.id)];
   const missing: string[] = [];
   for (const owner of owners) {
     const german = textsOf(owner, 'de');
