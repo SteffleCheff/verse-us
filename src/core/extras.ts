@@ -3,11 +3,20 @@ import switches from '../extras/config.json';
 import { allMissions } from './missions.ts';
 import { saved } from './storage.ts';
 import { go } from './ui.ts';
+import type { BaseState } from './game.ts';
+import type { Sprite } from './view.ts';
 
 export interface GameResult {
   mission: string;
   score: number;
   stars: number;
+}
+
+/** A game that is being played, for extras that only look on. */
+export interface RunningGame {
+  mission: string;
+  hero: Sprite;
+  run: { readonly progress: number; readonly state: Readonly<BaseState> };
 }
 
 /** What a folder in src/extras can add to the game. Everything is optional. */
@@ -18,6 +27,8 @@ export interface Extra {
   carousel?: (scene: Phaser.Scene) => (seconds: number) => void;
   /** The GameResult is in scene.scene.settings.data. */
   result?: (scene: Phaser.Scene) => (seconds: number) => void;
+  /** Adds pictures to a real game, not to the demo. The rules and points stay as they are. */
+  game?: (scene: Phaser.Scene, game: RunningGame) => (seconds: number) => void;
   /** The screen to show after a game and its fact, or null for none. It ends with goOn(). */
   afterGame?: (result: GameResult) => string | null;
 }
@@ -39,6 +50,11 @@ export const extraScenes = active.flatMap(({ extra }) => extra.scenes ?? []);
 /** Lets all extras build their part of a screen, and returns one function that moves them. */
 export function addExtras(screen: 'title' | 'carousel' | 'result', scene: Phaser.Scene) {
   const parts = active.map(({ extra }) => extra[screen]?.(scene));
+  return (seconds: number) => parts.forEach((move) => move?.(seconds));
+}
+
+export function addToGame(scene: Phaser.Scene, game: RunningGame) {
+  const parts = active.map(({ extra }) => extra.game?.(scene, game));
   return (seconds: number) => parts.forEach((move) => move?.(seconds));
 }
 

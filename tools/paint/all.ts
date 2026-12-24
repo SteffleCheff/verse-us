@@ -20,4 +20,5 @@ import './wells.ts';
 import './zacchaeus.ts';
 import './joseph.ts';
 import './covers.ts';
+import './surprises.ts';
 console.log('All pictures are painted.');

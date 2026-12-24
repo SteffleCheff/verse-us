@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { extraScenes } from './core/extras.ts';
 import { input } from './core/input.ts';
 import { HEIGHT, WIDTH } from './core/palette.ts';
+import { go } from './core/ui.ts';
 import { Boot } from './core/scenes/Boot.ts';
 import { Carousel } from './core/scenes/Carousel.ts';
 import { Language } from './core/scenes/Language.ts';
@@ -24,7 +25,21 @@ const game = new Phaser.Game({
   scene: [Boot, Title, Language, Carousel, Play, Result, ...extraScenes],
 });
 
-game.events.on(Phaser.Core.Events.PRE_STEP, (_time: number, delta: number) => input.update(Math.min(delta, 100) / 1000));
+/** After this many seconds without anybody, every screen goes back to the title, ready for the next child. */
+const ALONE_SECONDS = 60;
+let alone = 0;
+let shown = '';
+
+game.events.on(Phaser.Core.Events.PRE_STEP, (_time: number, delta: number) => {
+  const seconds = Math.min(delta, 100) / 1000;
+  input.update(seconds);
+  const [scene] = game.scene.getScenes(true);
+  const { x, y, a, b } = input.now;
+  const playing = scene instanceof Play && !scene.waiting;
+  alone = x || y || a || b || playing || scene?.scene.key !== shown ? 0 : alone + seconds;
+  shown = scene?.scene.key ?? '';
+  if (alone > ALONE_SECONDS && shown !== 'Title' && shown !== 'Boot') go(scene, 'Title');
+});
 
 // For the tests: which screen is showing.
 Object.assign(window, { verseUs: game });
