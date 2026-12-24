@@ -27,4 +27,11 @@ Ein Pixel-Art-Spiel mit kleinen Bibel-Abenteuern für Kinder. Alles lässt sich 
 | `npm run paint` | malt die eigenen Bilder neu |
 | `npm run build` | macht die Version für Browser oder Automat, im Ordner `dist` |
 
+| Anleitung | Für wen |
+|---|---|
+| [Ein neues Spiel bauen](docs/NEUE-MISSION.md) | wer ein Spiel machen, Texte ändern oder prüfen will |
+| [Bilder](docs/BILDER.md) | wer ein Bild malen oder ersetzen will |
+| [So sieht Verse Us aus](docs/STYLE.md) | Farben, Schrift und Stil |
+| [Im Spielautomaten](docs/CABINET.md) | wer einen Automaten baut |
+
 Jedes Spiel liegt in einem eigenen Ordner unter `src/missions`. Solange niemand die Geschichte mit der Bibel verglichen hat, steht „Entwurf“ auf dem Bildschirm.
