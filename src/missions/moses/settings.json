@@ -16,6 +16,6 @@
   "placePoints": 10,
   "lookPoints": 10,
   "unseenPoints": 5,
-  "threeStarsUpTo": 2,
-  "twoStarsUpTo": 6
+  "threeStarsUpTo": 1,
+  "twoStarsUpTo": 4
 }

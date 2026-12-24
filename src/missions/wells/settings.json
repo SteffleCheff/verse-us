@@ -7,7 +7,7 @@
   "middle": 7,
   "wellPoints": 40,
   "bonus": 40,
-  "digCost": 2,
+  "digCost": 3,
   "threeStarsFrom": 170,
   "twoStarsFrom": 130
 }
