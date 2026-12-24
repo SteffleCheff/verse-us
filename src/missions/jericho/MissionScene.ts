@@ -14,6 +14,8 @@ export class MissionScene extends MissionView<JerichoState> {
   private far!: Phaser.GameObjects.Image;
   private wall!: Phaser.GameObjects.TileSprite;
   private earth!: Phaser.GameObjects.TileSprite;
+  private edge!: Phaser.GameObjects.TileSprite;
+  private dust: Phaser.GameObjects.Rectangle[] = [];
   private rubble!: Phaser.GameObjects.Image;
   private column: { sprite: Sprite; x: number }[] = [];
   private ark!: Phaser.GameObjects.Image;
@@ -39,6 +41,8 @@ export class MissionScene extends MissionView<JerichoState> {
     this.wall = add.tileSprite(480, 216, 480, 124, this.key('wall')).setScale(2).setDepth(-900);
     this.rubble = add.image(480, 350, this.key('rubble')).setScale(2).setOrigin(0.5, 1).setDepth(-890).setVisible(false);
     this.earth = add.tileSprite(480, 448, 480, 120, this.key('ground')).setScale(2).setDepth(-880);
+    this.edge = add.tileSprite(480, 506, 480, 40, this.key('edge')).setScale(2).setDepth(660);
+    this.dust = Array.from({ length: 26 }, () => add.rectangle(0, 0, 8, 6, 0xf0d6a8, 0.8).setDepth(FLOOR + 8));
     // From the front: Joshua, armed men, seven priests, the ark, the rear guard, the people.
     const row = (name: string, places: number[]) => places.map((x) => ({ sprite: this.sprite(name), x }));
     this.joshua = this.sprite('core/joshua');
@@ -74,6 +78,12 @@ export class MissionScene extends MissionView<JerichoState> {
     }
     this.wall.tilePositionX = Math.round(this.walked);
     this.earth.tilePositionX = Math.round(this.walked * 1.4);
+    this.edge.tilePositionX = Math.round(this.walked * 2);
+    // Dust rises behind the feet.
+    this.dust.forEach((bit, i) => {
+      const age = (this.clock * 1.6 + i * 0.37) % 1;
+      bit.setVisible(marching).setPosition(70 + ((i * 131) % 830) - age * 40, FLOOR + 6 - age * 12).setAlpha(0.7 * (1 - age));
+    });
     this.far.setX(480);
     const hop = marching ? Math.abs(Math.sin((clock / beat) * Math.PI)) * 5 : 0;
 

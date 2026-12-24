@@ -1,7 +1,7 @@
 import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
 import { looks, person } from './people.ts';
 import { cardFramesOf, portrait } from './portrait.ts';
-import { bush, cloud, ground, hills, palm, rock, sky, stones } from './scenery.ts';
+import { bush, cloud, ground, hills, house, palm, rock, sky, stones } from './scenery.ts';
 
 const ART = 'src/missions/jericho/art';
 const earth = ['#A8743F', '#C98F52', '#E2B071', '#F0CB92', '#F8DFB4'];
@@ -17,6 +17,12 @@ const earth = ['#A8743F', '#C98F52', '#E2B071', '#F0CB92', '#F8DFB4'];
 {
   // The wall repeats without a seam: every tower is 160 wide points from the next.
   const c = new Canvas(480, 124);
+  // Roofs and palms of the city look over the wall.
+  for (let i = 0; i < 2; i++) {
+    house(c, 114 + i * 160, 30, 30, 22, 3 + i);
+    house(c, 150 + i * 160, 30, 24, 16 + i * 2, 6 + i);
+    palm(c, 190 + i * 160, 34, 28, i + 1);
+  }
   stones(c, 0, 26, 480, 98, 24, 10, 12);
   c.rect(0, 24, 480, 4, C.stone[4]).rect(0, 28, 480, 1, C.stone[1]);
   for (let x = 0; x < 480; x += 16) {
@@ -39,6 +45,18 @@ const earth = ['#A8743F', '#C98F52', '#E2B071', '#F0CB92', '#F8DFB4'];
   ground(c, 0, 120, earth, 6, 0.06);
   c.rect(0, 0, 480, 1, earth[0]);
   c.save(`${ART}/ground.png`);
+}
+{
+  // Plants and stones at the edge of the road, close to the eye.
+  const c = new Canvas(480, 40);
+  for (const [x, size] of [[60, 34], [196, 26], [330, 40], [428, 24]]) bush(c, x, 36, size, x);
+  for (const [x, w] of [[120, 18], [260, 24], [388, 16]]) rock(c, x, 38, w, w * 0.6, x);
+  const random = randomFrom(3);
+  for (let i = 0; i < 70; i++) {
+    const x = 4 + random() * 470;
+    c.line(x, 39, x + (i % 5) - 2, 31 + random() * 5, i % 2 ? C.olive[2] : C.barley[2]);
+  }
+  c.save(`${ART}/edge.png`);
 }
 {
   const c = new Canvas(480, 44);
