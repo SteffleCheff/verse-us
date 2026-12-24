@@ -17,6 +17,9 @@ const GUESTS: Record<string, string[]> = {
   'lost-sheep': ['shepherd', 'sheep', 'sheep', 'woman'],
   creation: ['lion', 'rabbit', 'gazelle', 'sheep'],
   oil: ['naomi', 'child', 'sister', 'woman'],
+  bread: ['man', 'child', 'woman', 'sister'],
+  net: ['shepherd', 'man', 'fish', 'harvester2'],
+  wells: ['harvester2', 'sheep', 'sheep', 'shepherd'],
 };
 const ANYBODY = ['man', 'child', 'woman', 'sister'];
 const PLACES = [122, 44, 838, 916];

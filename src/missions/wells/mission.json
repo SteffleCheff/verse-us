@@ -1,0 +1,23 @@
+{
+  "id": "wells",
+  "number": 18,
+  "difficulty": "schwer",
+  "status": "playable",
+  "origin": "idea",
+  "scripture": "Genesis 26",
+  "storyChecked": false,
+  "artStatus": "drawn",
+  "artChecked": false,
+  "music": "work",
+  "facts": [
+    { "textKey": "fact.names", "scripture": "Genesis 26:18" },
+    { "textKey": "fact.room", "scripture": "Genesis 26:22" },
+    { "textKey": "fact.peace", "scripture": "Genesis 26:30, 31" }
+  ],
+  "inventedForGameplay": [
+    "Das Lauschen nach Wasser und die Tropfen",
+    "Wo Wasser und Felsen liegen",
+    "Wie viele Hirten kommen",
+    "Die Punkte"
+  ]
+}

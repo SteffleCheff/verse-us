@@ -16,5 +16,6 @@ import './oil.ts';
 import './manna.ts';
 import './net.ts';
 import './bread.ts';
+import './wells.ts';
 import './album.ts';
 console.log('All pictures are painted.');
