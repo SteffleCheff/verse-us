@@ -145,7 +145,7 @@ export const looks = {
   shepherd: { robe: C.brown, scarf: C.teal, beard: C.brown },
   noah: { robe: C.linen, scarf: C.brown, beard: C.linen, cloak: C.brown },
   david: { robe: C.linen, hair: C.brown, cloak: C.red, short: true },
-  elijah: { robe: C.brown, hair: C.brown, beard: C.brown, short: true, belt: C.wood },
+  elijah: { robe: C.brown, hair: C.gray, beard: C.gray, short: true, belt: C.wood },
   gideon: { robe: C.blue, scarf: C.linen, beard: C.brown },
   joshua: { robe: C.red, scarf: C.linen, beard: C.gray },
   nehemiah: { robe: C.teal, scarf: C.linen, beard: C.brown },
