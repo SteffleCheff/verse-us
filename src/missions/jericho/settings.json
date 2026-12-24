@@ -1,0 +1,23 @@
+{
+  "quickLaps": [1, 4],
+  "beatsShort": 6,
+  "beatsNormal": 8,
+  "beatFirst": 0.64,
+  "beatSixth": 0.56,
+  "beatSeventhDay": 0.54,
+  "beatLast": 0.43,
+  "good": 0.17,
+  "perfect": 0.08,
+  "turnChance": 0.2,
+  "quietChance": 0.2,
+  "extraChance": 0.14,
+  "nightSeconds": 1.4,
+  "signalSeconds": [2, 4],
+  "shoutSeconds": 2,
+  "fallSeconds": 4,
+  "perfectPoints": 3,
+  "goodPoints": 2,
+  "earlyCosts": 5,
+  "threeStarsFrom": 0.78,
+  "twoStarsFrom": 0.5
+}

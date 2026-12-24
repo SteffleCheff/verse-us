@@ -1,7 +1,7 @@
 import controls from './controls.json';
 
 type Action = 'left' | 'right' | 'up' | 'down' | 'a' | 'b' | 'pause';
-type Axis = -1 | 0 | 1;
+export type Axis = -1 | 0 | 1;
 
 /** What one stick and two buttons say at one moment. The demo bot answers in the same form. */
 export interface Stick {
