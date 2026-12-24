@@ -11,6 +11,7 @@ const KNEELING = 11;
 const LOOKS = [['man', 'paul', 'servant'], ['harvester', 'soldier', 'man'], ['servant', 'harvester2', 'soldier'], ['soldier', 'man', 'harvester'], ['harvester2', 'servant', 'man']];
 
 export class MissionScene extends MissionView<PaulusState> {
+  readonly storyY = 116;
   private far!: Phaser.GameObjects.TileSprite;
   private sea!: Phaser.GameObjects.TileSprite;
   private wreck!: Phaser.GameObjects.Image;
