@@ -1,0 +1,11 @@
+{
+  "rounds": 5,
+  "speed": 250,
+  "reach": 56,
+  "points": [30, 20, 10],
+  "wrongCosts": 5,
+  "openSeconds": 3.2,
+  "wrongSeconds": 1.6,
+  "threeStarsFrom": 90,
+  "twoStarsFrom": 55
+}

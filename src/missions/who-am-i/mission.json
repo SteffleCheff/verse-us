@@ -2,13 +2,23 @@
   "id": "who-am-i",
   "number": 13,
   "difficulty": "schwer",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
-  "scripture": "Joshua 6",
+  "scripture": "Hebrews 11",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "night",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.faith",
+      "scripture": "Hebrews 11:7, 32"
+    }
+  ],
+  "inventedForGameplay": [
+    "Die Straße mit den fünf Häusern",
+    "Die Sätze mit „ich“ sind Spieltexte, keine Zitate",
+    "Was die Schatten in der Hand halten",
+    "Das Kind mit der Lampe"
+  ]
 }
