@@ -2,5 +2,16 @@
   "translationChecked": true,
   "title": "Die zehn Plagen",
   "subtitle": "Frösche überall",
-  "description": "Halte die Frösche von Bett, Ofen und Backtrog fern!"
+  "description": "Halte die Frösche von Bett, Ofen und Backtrog fern!",
+  "how": "Halte die Frösche von Bett, Trog und Ofen fern!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Fegen",
+  "demo.b": "B: Abdecken",
+  "intro": "Jehova hat Frösche über Ägypten kommen lassen. Sie sind überall! Du arbeitest im Haus des Pharaos: Halt durch bis morgen.",
+  "hint.sweep": "Fegen",
+  "hint.cover": "Mit dem Tuch abdecken",
+  "hint.places": "Schnell zu Bett, Trog und Ofen!",
+  "ending": "Der nächste Tag ist da. Moses betete zu Jehova, und Jehova machte der Plage ein Ende.",
+  "fact.everywhere": "Die Frösche waren überall: im Haus des Pharaos, im Bett, in den Öfen und in den Backtrögen.",
+  "fact.prayer": "Moses betete zu Jehova, und Jehova machte es so, wie Moses gebeten hatte."
 }

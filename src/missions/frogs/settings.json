@@ -1,0 +1,20 @@
+{
+  "seconds": 90,
+  "speed": 270,
+  "sweepReach": 92,
+  "sweepSeconds": 0.28,
+  "spawnSeconds": [2.3, 0.85],
+  "restSeconds": [0.7, 0.42],
+  "hopSeconds": 0.34,
+  "hop": 74,
+  "seats": 4,
+  "bigFrom": 30,
+  "bigChance": 0.22,
+  "coverSeconds": 6,
+  "coverPause": 5,
+  "sweepPoints": 2,
+  "bigPoints": 4,
+  "coverPoints": 3,
+  "threeStarsBelow": 1.3,
+  "twoStarsBelow": 3.2
+}

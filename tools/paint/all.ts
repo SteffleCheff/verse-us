@@ -9,4 +9,5 @@ import './creation.ts';
 import './paulus.ts';
 import './nehemia.ts';
 import './jericho.ts';
+import './frogs.ts';
 console.log('All pictures are painted.');
