@@ -11,6 +11,7 @@ const SKY = [0x57b9f2, 0xe8a070, 0x4a3a78, 0x141f55, 0x141f55, 0x4a5ca8, 0xf0b89
 const DOORS = [[208, 220], [246, 212], [226, 196], [702, 212], [740, 220], [722, 194]];
 
 export class MissionScene extends MissionView<FrogsState> {
+  readonly storyY = 116;
   private servant!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
   private sky!: Phaser.GameObjects.Rectangle;
@@ -43,7 +44,7 @@ export class MissionScene extends MissionView<FrogsState> {
     // Outside the doors it is full of frogs, too. They do not come in.
     this.outside.forEach((frog, i) => {
       const jump = Math.max(0, Math.sin(this.clock * 3 + i * 1.9));
-      frog.setY(DOORS[i][1] - Math.round(jump * 7) * 2).setFrame(jump > 0.2 ? 2 : 0);
+      frog.setY(DOORS[i][1] - Math.round(jump * 7) * 2).setFrame(jump > 0.2 ? 2 : 0).setVisible(!this.state.done);
     });
     const { servant, cover, story, time, done } = this.state;
     this.place(this.servant, servant.x, servant.y);

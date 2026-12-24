@@ -8,6 +8,7 @@ import settings from './settings.json';
 const FOOD = { bread: 0, fish: 1 };
 
 export class MissionScene extends MissionView<BreadState> {
+  readonly storyY = 116;
   private helper!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
   private held!: Sprite;

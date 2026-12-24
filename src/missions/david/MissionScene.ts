@@ -41,7 +41,7 @@ export class MissionScene extends MissionView<DavidState> {
       const { sprite, mark } = this.sheep[i];
       this.place(sprite, one.x, one.y).setFlipX(one.facing < 0).setVisible(one.mood !== 'taken');
       sprite.setFrame(one.moving && !story ? 2 + (Math.floor(this.clock * 8 + i) % 4) : Math.floor(this.clock * 1.4 + i * 0.6) % 2);
-      mark.setPosition(one.x, one.y - 58 + Math.sin(this.clock * 7 + i) * 4).setVisible(one.mood === 'straying');
+      mark.setPosition(one.x, one.y - 58 + Math.sin(this.clock * 7 + i) * 4).setVisible(one.mood === 'straying' && !this.state.done);
       mark.setScale(help ? 1.6 : 1);
     });
 
