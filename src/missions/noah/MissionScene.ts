@@ -7,6 +7,9 @@ import settings from './settings.json';
 
 const FAMILY = ['naomi', 'man', 'woman', 'harvester', 'ruth', 'gideon', 'woman'];
 
+/** They pack food for the way while Noah brings the animals. */
+const PACKING = [{ x: 420 }, { x: 520 }, { x: 838 }];
+
 export class MissionScene extends MissionView<NoahState> {
   private noah!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
@@ -15,17 +18,22 @@ export class MissionScene extends MissionView<NoahState> {
   private days: Phaser.GameObjects.Arc[] = [];
   private arrow!: Phaser.GameObjects.Triangle;
   private family: Sprite[] = [];
+  private dark!: Phaser.GameObjects.Rectangle;
+  private clouds: Phaser.GameObjects.Image[] = [];
+  private weather = 0;
 
   build() {
     this.backdrop('ark');
-    this.door = this.scene.add.image(646, 288, this.key('door')).setScale(2).setOrigin(0.5, 1).setDepth(-600).setVisible(false);
+    this.dark = this.scene.add.rectangle(480, 270, 960, 540, 0x26305a, 0).setDepth(-700);
+    this.clouds = [0, 1, 2].map((i) => this.scene.add.image(0, 24 + i * 34, this.key('rain-cloud')).setScale(2).setDepth(-701));
+    this.door = this.scene.add.image(646, 288, this.key('door')).setScale(2).setOrigin(0.5, 1).setDepth(-702).setVisible(false);
     this.under = this.shadow(40);
     this.noah = this.sprite('core/noah');
     this.arrow = this.scene.add.triangle(0, 0, 0, 0, 28, 0, 14, 20, 0xfff0a0).setStrokeStyle(3, 0x160906).setDepth(900);
     // Seven suns: the seven days pass with the groups that go in.
     label(this.scene, 122, 118, this.t('days'), 'small', { width: 200 }).setStroke('#0B1B4D', 5).setDepth(890);
     this.days = Array.from({ length: 7 }, (_, i) => this.scene.add.circle(50 + i * 24, 144, 8, 0x26407a).setStrokeStyle(3, 0x060d2b).setDepth(890));
-    this.family = FAMILY.map((name, i) => this.place(this.sprite(`core/${name}`), 500 - i * 34, 400 + (i % 2) * 16).setVisible(false));
+    this.family = FAMILY.map((name, i) => this.place(this.sprite(`core/${name}`), i < PACKING.length ? PACKING[i].x : -40 - (i - PACKING.length) * 34, i < PACKING.length ? 322 : 400 + (i % 2) * 16));
   }
 
   update(seconds: number) {
@@ -35,7 +43,15 @@ export class MissionScene extends MissionView<NoahState> {
       this.place(this.noah, noah.x, noah.y);
       this.under.setPosition(noah.x, noah.y - 2);
       this.animate(this.noah, noah.moving && !state.story, noah.facing);
+      this.family.forEach((person, i) => {
+        person.setVisible(i < PACKING.length).setFlipX(i === 1);
+        person.setFrame(!state.story && Math.floor(this.clock / 1.6 + i * 0.7) % 3 === 0 ? 6 + (Math.floor(this.clock * 4) % 3) : 0);
+      });
     } else this.familyGoesIn(seconds);
+    // Day by day more rain clouds come over the mountains.
+    this.weather += (inside / settings.groups.length - this.weather) * Math.min(1, seconds);
+    this.dark.setFillStyle(0x26305a, this.weather * 0.34);
+    this.clouds.forEach((cloud, i) => cloud.setX(Math.round((-200 + this.weather * (330 - i * 90) + Math.sin(this.clock * 0.3 + i) * 8) / 2) * 2));
 
     const alive = new Set<Animal>();
     for (const group of groups) for (const animal of group.animals) this.showAnimal(group, animal, alive);
@@ -81,12 +97,13 @@ export class MissionScene extends MissionView<NoahState> {
   /** Noah and his family, eight people, go in as well. Then the door is shut. */
   private familyGoesIn(seconds: number) {
     [this.noah, ...this.family].forEach((person, i) => {
-      person.setVisible(this.state.doorShut > 0 && person.y > 292);
-      const start = this.state.doorShut > i * 0.16;
+      person.setVisible(person.y > 292);
+      // Those who packed the food go first.
+      const start = this.state.doorShut > (i && i <= PACKING.length ? i * 0.35 : 0);
       if (!start) return;
-      const [dx, dy] = [646 - person.x, (Math.abs(646 - person.x) > 30 ? 380 : 286) - person.y];
+      const [dx, dy] = [646 - person.x, (Math.abs(646 - person.x) > 30 ? 384 : 286) - person.y];
       const length = Math.hypot(dx, dy) || 1;
-      const step = Math.min(length, 290 * seconds);
+      const step = Math.min(length, 330 * seconds);
       this.place(person, person.x + (dx / length) * step, person.y + (dy / length) * step);
       this.animate(person, true, Math.sign(dx) || 1, 10);
     });

@@ -38,13 +38,40 @@ function ark(c: Canvas, x: number, y: number, w: number, h: number, doorX: numbe
   hills(c, 110, 20, ['#7C9440', '#9CB04E', '#BAC86A'], 12, 130);
   ground(c, 108, 270, grass, 6, 0.05);
   for (let i = 0; i < 5; i++) tree(c, 14 + i * 34, 118, 22 + (i % 3) * 6, i + 2);
+  // Many feet have worn a path to the ramp.
+  const random = randomFrom(21);
+  for (let i = 0; i < 1500; i++) {
+    const t = random();
+    const [x, y] = [322 - t * 200 + (random() - 0.5) * (40 + t * 50), 188 + Math.sin(t * 2.6) * 22 + (random() - 0.5) * 26];
+    c.rect(x, y, 3 + random() * 6, 1, ['#C9A968', '#D8BC7C', '#B8954F'][i % 3]);
+  }
   ark(c, 196, 46, 284, 98, 300, 46, 62);
   // The ramp, wide enough for a pair.
   c.poly([[300, 144], [346, 144], [366, 186], [280, 186]], C.wood[3]);
   for (let i = 0; i < 7; i++) c.rect(299 - i * 2.9, 146 + i * 6, 48 + i * 5.8, 1, C.wood[1]).rect(299 - i * 2.9, 147 + i * 6, 48 + i * 5.8, 1, C.wood[4]);
   c.line(300, 144, 280, 186, C.wood[0]).line(346, 144, 366, 186, C.wood[0]);
+  // Left-over beams, hay and food for the way.
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 4 - j; i++) c.ellipse(26 + i * 10 + j * 5, 146 - j * 8, 5, 4, C.wood[0]).ellipse(26 + i * 10 + j * 5, 146 - j * 8, 4, 3, C.wood[4]).rect(25 + i * 10 + j * 5, 145 - j * 8, 2, 2, C.wood[2]);
+  for (const [x, y] of [[374, 148], [396, 148], [385, 138]]) {
+    c.rect(x, y - 11, 22, 12, C.line).rect(x + 1, y - 10, 20, 10, C.barley[2]).rect(x + 1, y - 10, 20, 2, C.barley[4]).rect(x + 6, y - 10, 1, 10, C.wood[2]).rect(x + 15, y - 10, 1, 10, C.wood[2]);
+    for (let i = 0; i < 8; i++) c.rect(x + 2 + random() * 16, y - 8 + random() * 7, 3, 1, C.barley[i % 2 ? 1 : 3]);
+  }
+  for (const [x, y] of [[214, 152], [230, 154], [246, 152]]) c.ellipse(x, y - 7, 7, 8, C.line).ellipse(x, y - 7, 6, 7, C.wood[3]).rect(x - 4, y - 11, 2, 5, C.wood[4]).rect(x - 3, y - 17, 7, 4, C.line).rect(x - 2, y - 16, 5, 2, C.wood[4]);
+  for (const [mx, my] of [[60, 196], [30, 236], [150, 250], [250, 246], [400, 204], [430, 244], [350, 250], [110, 158]] as const) {
+    for (let i = 0; i < 12; i++) {
+      const [x, y] = [mx + (random() - 0.5) * 32, my + (random() - 0.5) * 12];
+      c.rect(x, y - 4, 1, 5, grass[0]).rect(x + 1, y - 3, 1, 4, grass[4]);
+      if (i % 4 === 0) c.rect(x - 1, y - 6, 3, 3, ['#FFFFFF', '#F6CF55', '#E8705A'][(i / 4 + mx) % 3 | 0]);
+    }
+  }
   for (const [x, y, s] of [[14, 262, 30], [466, 262, 34], [452, 158, 22]]) bush(c, x, y, s, x);
   c.save(`${ART}/ark.png`);
+}
+{
+  // Rain clouds, which gather while the days pass.
+  const c = new Canvas(150, 44);
+  for (const [x, y, w] of [[2, 16, 70], [50, 6, 84], [24, 26, 100]]) cloud(c, x, y, w, '#6C7894', '#4C5876');
+  c.save(`${ART}/rain-cloud.png`);
 }
 {
   // The closed door.
