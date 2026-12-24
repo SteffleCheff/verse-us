@@ -1,0 +1,15 @@
+{
+  "creation": { "x": 170, "y": 320, "sound": "bird", "things": [["core/gazelle", -40, 0], ["core/rabbit", 24, 14], ["core/bird", -8, -70]] },
+  "noah": { "x": 420, "y": 320, "sound": "elephant", "things": [["core/elephant", 56, 0], ["core/noah", -30, 6], ["core/sheep", 10, 26]] },
+  "lost-sheep": { "x": 190, "y": 460, "sound": "sheep", "things": [["core/shepherd", -30, 0], ["core/sheep", 26, 8]] },
+  "david": { "x": 430, "y": 470, "sound": "sheep", "things": [["core/sheep", 48, -18], ["core/david", -8, 0], ["core/sheep", -60, 6]] },
+  "moses": { "x": 680, "y": 484, "sound": "splash", "things": [["moses/basket", 0, 0], ["core/sister", 118, -76]] },
+  "gideon": { "x": 660, "y": 330, "sound": "horn", "things": [["core/gideon", -26, 0], ["core/jar", 22, 8]] },
+  "ruth": { "x": 960, "y": 340, "sound": "rustle", "things": [["core/barley", 60, -6], ["core/barley", -58, -4], ["core/ruth", 0, 4]] },
+  "frogs": { "x": 900, "y": 478, "sound": "frog", "things": [["core/frog", -36, -12], ["core/frog", 30, -20], ["core/frog", 0, 12]] },
+  "elia": { "x": 1130, "y": 460, "sound": "whoosh", "things": [["elia/chariot", -96, -10], ["core/elijah", 48, 4]] },
+  "jericho": { "x": 1190, "y": 322, "sound": "horn", "things": [["jericho/horn-blower", -44, 0], ["core/priest", 0, 6], ["jericho/horn-blower", 44, 0]] },
+  "nehemia": { "x": 1420, "y": 330, "sound": "stone", "things": [["nehemia/cart", 48, 0], ["core/nehemiah", -52, 6]] },
+  "who-am-i": { "x": 1370, "y": 480, "sound": "knock", "things": [["core/house-lit", 0, -14], ["who-am-i/child", 78, 4]] },
+  "paulus": { "x": 1630, "y": 370, "sound": "splash", "things": [["paulus/fire", 30, 8], ["core/paul", -26, 0]] }
+}
