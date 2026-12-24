@@ -4,7 +4,6 @@
   "day-time": true,
   "helper": true,
   "easier": true,
-  "turns": true,
   "scores": true,
   "who-am-i": false
 }
