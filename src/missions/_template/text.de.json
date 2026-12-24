@@ -1,0 +1,14 @@
+{
+  "translationChecked": true,
+  "title": "Neues Spiel",
+  "subtitle": "Untertitel",
+  "description": "Ein kurzer Satz, was man hier macht.",
+  "how": "Sammle alle Sterne!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Aufheben",
+  "demo.b": "B: Rufen",
+  "intro": "So beginnt die Geschichte.",
+  "hint.pick": "Stern aufheben",
+  "ending": "So geht die Geschichte aus.",
+  "fact.one": "Hier steht eine Tatsache aus der Bibel."
+}
