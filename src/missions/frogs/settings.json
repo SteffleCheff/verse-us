@@ -1,5 +1,5 @@
 {
-  "seconds": 90,
+  "seconds": 60,
   "speed": 270,
   "sweepReach": 92,
   "sweepSeconds": 0.28,
@@ -8,7 +8,7 @@
   "hopSeconds": 0.34,
   "hop": 74,
   "seats": 4,
-  "bigFrom": 30,
+  "bigFrom": 22,
   "bigChance": 0.22,
   "coverSeconds": 6,
   "coverPause": 5,

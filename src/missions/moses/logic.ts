@@ -36,6 +36,8 @@ export interface MosesState extends BaseState {
 export const isHidden = (x: number) => PLACES.some((place) => Math.abs(place - x) < HIDDEN);
 
 export const logic: Logic<MosesState> = {
+  progress: (state) => state.arrival !== null ? 1 : state.place / PLACES.length,
+
   create(base, demo) {
     const state: MosesState = {
       ...base,

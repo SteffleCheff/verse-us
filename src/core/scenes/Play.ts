@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import type { BaseState, DemoBot, GameEvent, Logic } from '../game.ts';
-import { Run, clamp } from '../game.ts';
+import { Run, clamp, needsFriend } from '../game.ts';
 import { showResult } from '../extras.ts';
 import { t, translate } from '../i18n.ts';
 import { Edges, NO_INPUT, input, type Controls } from '../input.ts';
@@ -38,6 +38,7 @@ export class Play extends Phaser.Scene {
   private storyKey = '';
   private hintBox?: Phaser.GameObjects.Container;
   private hintKey = '';
+  private bar?: Phaser.GameObjects.Rectangle;
   private pause?: Pause;
 
   constructor() {
@@ -81,6 +82,11 @@ export class Play extends Phaser.Scene {
     this.cameras.main.setScroll(0, 0);
     this.view = new this.ViewClass(this, this.mission.id, this.run.state);
     this.view.build();
+    this.bar = undefined;
+    if (!demo) {
+      pin(this.add.rectangle(480, 536, 960, 8, UI.dark).setDepth(TOP - 2));
+      this.bar = pin(this.add.rectangle(0, 536, 0, 8, 0xffd95a).setOrigin(0, 0.5).setDepth(TOP - 1));
+    }
     audio.setMusicLevel(demo ? 0.35 : 1);
     if (demo && !this.overlay) this.buildDemoOverlay();
     if (!demo) {
@@ -149,7 +155,8 @@ export class Play extends Phaser.Scene {
     let real = input.now;
     while (this.rest >= STEP) {
       this.rest -= STEP;
-      const controls = this.demo || bot ? this.edges.next(this.bot(run.state, this.demo)) : real;
+      const friend = !this.demo && !run.state.story && needsFriend(run.state);
+      const controls = this.demo || bot || friend ? this.edges.next(this.bot(run.state, this.demo)) : real;
       if (this.demo) this.showStick(controls);
       run.step(controls, STEP);
       run.state.events.forEach((event) => this.happen(event));
@@ -160,6 +167,7 @@ export class Play extends Phaser.Scene {
     view.update(seconds);
     this.showStory();
     this.showHint();
+    this.bar?.setSize(960 * run.progress, 8);
 
     if (this.demo && (run.state.time > DEMO_SECONDS || run.finished)) this.restartDemo();
     if (!this.demo && run.finished) this.finish(seconds);
@@ -247,16 +255,18 @@ export class Play extends Phaser.Scene {
 
   private showHint() {
     const { hint, story } = this.run!.state;
-    const key = hint && !story && !this.demo ? hint.key : '';
+    const friend = needsFriend(this.run!.state);
+    const key = story || this.demo || this.run!.finished ? '' : friend ? 'friend' : (hint?.key ?? '');
     if (key === this.hintKey) return;
     this.hintKey = key;
     this.hintBox?.destroy();
     this.hintBox = undefined;
-    if (!key || !hint) return;
-    const words = label(this, hint.button ? 18 : 0, -1, translate(this.mission.id, key), 'text', { width: 620, height: 36 });
-    const width = words.width + (hint.button ? 80 : 40);
+    if (!key) return;
+    const button = friend ? undefined : hint?.button;
+    const words = label(this, button ? 18 : 0, -1, friend ? t('friend') : translate(this.mission.id, key), 'text', { width: 620, height: 36 });
+    const width = words.width + (button ? 80 : 40);
     const parts: Phaser.GameObjects.GameObject[] = [panel(this, 0, 0, width, 42, { cut: 9, alpha: 0.92 }), words];
-    if (hint.button) parts.push(roundButton(this, -width / 2 + 26, -1, hint.button, 13));
+    if (button) parts.push(roundButton(this, -width / 2 + 26, -1, button, 13));
     this.hintBox = pin(this.add.container(480, 510, parts).setDepth(TOP));
   }
 

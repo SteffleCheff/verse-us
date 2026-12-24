@@ -38,6 +38,8 @@ const FIELD = { left: 60, right: 900, top: 200, bottom: 452 };
 export const inPasture = (p: Point) => ((p.x - PASTURE.x) / PASTURE.rx) ** 2 + ((p.y - PASTURE.y) / PASTURE.ry) ** 2 < 1;
 
 export const logic: Logic<DavidState> = {
+  progress: (state) => state.time / settings.seconds,
+
   create(base, demo) {
     const sheep = Array.from({ length: settings.sheep }, (_, i): Sheep => {
       const spot = pastureSpot(base.random);

@@ -51,6 +51,8 @@ const newGroup = (index: number): Group => {
 };
 
 export const logic: Logic<NoahState> = {
+  progress: (state) => state.inside / settings.groups.length,
+
   create(base, demo) {
     const state: NoahState = {
       ...base,

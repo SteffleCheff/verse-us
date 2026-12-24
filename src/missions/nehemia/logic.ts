@@ -26,6 +26,8 @@ export interface NehemiaState extends BaseState {
 }
 
 export const logic: Logic<NehemiaState> = {
+  progress: (state) => state.placed / state.gaps.length,
+
   create(base, demo) {
     const state: NehemiaState = {
       ...base,

@@ -68,6 +68,8 @@ export const dropsAt = ({ water }: Pick<WellsState, 'water'>, { col, row }: Cell
 };
 
 export const logic: Logic<WellsState> = {
+  progress: (state) => state.well / settings.stones.length,
+
   create(base, demo) {
     const state: WellsState = {
       ...base,

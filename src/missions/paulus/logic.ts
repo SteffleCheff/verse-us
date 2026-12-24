@@ -33,6 +33,8 @@ export interface PaulusState extends BaseState {
 }
 
 export const logic: Logic<PaulusState> = {
+  progress: (state) => (state.trip + state.plank.x / LENGTH) / settings.groups.length,
+
   create(base, demo) {
     const state: PaulusState = {
       ...base,

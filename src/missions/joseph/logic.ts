@@ -88,6 +88,8 @@ function bringNext(state: JosephState) {
 }
 
 export const logic: Logic<JosephState> = {
+  progress: (state) => state.year / settings.years,
+
   create(base, demo) {
     const state: JosephState = {
       ...base,

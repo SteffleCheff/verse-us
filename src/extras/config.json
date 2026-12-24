@@ -8,5 +8,6 @@
   "scores": true,
   "more-facts": true,
   "album": true,
-  "hidden-animals": true
+  "hidden-animals": true,
+  "who-am-i": false
 }

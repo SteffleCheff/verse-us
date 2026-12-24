@@ -35,6 +35,8 @@ const WIDTH: Record<Kind, number> = { puddle: 30, rock: 20, branch: 26 };
 const NEEDED_HEIGHT: Record<Kind, number> = { puddle: 6, rock: 34, branch: 0 };
 
 export const logic: Logic<EliaState> = {
+  progress: (state) => (state.stage + state.stageTime / settings.stageSeconds) / settings.speeds.length,
+
   create(base, demo) {
     const state: EliaState = {
       ...base,

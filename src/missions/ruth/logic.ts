@@ -23,6 +23,8 @@ export const FIELD = { left: 60, right: 860, top: 190, bottom: 455 };
 export const JARS = { x: 100, y: 232 };
 
 export const logic: Logic<RuthState> = {
+  progress: (state) => state.basket / settings.ears,
+
   create(base, demo) {
     const state: RuthState = {
       ...base,

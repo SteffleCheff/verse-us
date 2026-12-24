@@ -113,6 +113,8 @@ function haul(state: NetState, input: Controls) {
 }
 
 export const logic: Logic<NetState> = {
+  progress: (state) => state.phase === 'haul' ? 0.7 + 0.3 * (state.fish / FISH) : 0.7 * (state.boat.x / settings.length),
+
   create(base, demo) {
     const state: NetState = {
       ...base,

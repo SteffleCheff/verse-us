@@ -84,6 +84,8 @@ function moveBrother(state: OilState, seconds: number) {
 }
 
 export const logic: Logic<OilState> = {
+  progress: (state) => state.jars.filter(({ at }) => at === 'home').length / state.jars.length,
+
   create(base, demo) {
     const state: OilState = {
       ...base,
@@ -129,7 +131,7 @@ export const logic: Logic<OilState> = {
       if (atMother && !atMother.full) state.hint = nearMother ? { key: 'hint.pour', button: 'a' } : { key: 'hint.mother' };
       else if (atMother) state.hint = { key: 'hint.brother', button: 'b' };
       else state.hint = empty ? { key: nearEmpty ? 'hint.take' : 'hint.jars', button: nearEmpty ? 'a' : undefined } : null;
-      const wanted = canTake ? atMother : nearEmpty && !(atMother && nearMother) ? empty : undefined;
+      const wanted = canTake ? atMother : nearEmpty && !atMother ? empty : undefined;
       if (input.aHit && wanted) {
         wanted.at = 'child';
         state.idle = 0;

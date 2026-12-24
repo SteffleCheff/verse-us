@@ -46,6 +46,8 @@ export interface FrogsState extends BaseState {
 }
 
 export const logic: Logic<FrogsState> = {
+  progress: (state) => state.time / settings.seconds,
+
   create(base, demo) {
     const state: FrogsState = {
       ...base,

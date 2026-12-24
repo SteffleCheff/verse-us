@@ -29,6 +29,8 @@ export const BANK = 378;
 const SPOTS = [340, 480, 620];
 
 export const logic: Logic<GideonState> = {
+  progress: (state) => state.number / settings.men,
+
   create(base, demo) {
     // The first three are always clear examples; the others come in a new order each time.
     const later = settings.laps.slice(settings.clearMen);
