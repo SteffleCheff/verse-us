@@ -6,7 +6,7 @@ import settings from './settings.json';
 
 const SCREEN = 960;
 
-/** Three gentle screens side by side. The camera follows the shepherd. */
+/** Four gentle screens side by side. The camera follows the shepherd. */
 export class MissionScene extends MissionView<SheepState> {
   private shepherd!: Sprite;
   private shadowUnder!: Phaser.GameObjects.Ellipse;

@@ -61,7 +61,7 @@ export class MissionScene extends MissionView<NoahState> {
       snack.destroy();
       this.animals.delete(animal);
     }
-    this.days.forEach((day, i) => day.setFillStyle(i < inside + (state.doorShut > 1.5 ? 1 : 0) ? 0xffd95a : 0x26407a));
+    this.days.forEach((day, i) => day.setFillStyle(i < Math.floor((inside / settings.groups.length) * 6) + (state.doorShut > 1.5 ? 1 : 0) ? 0xffd95a : 0x26407a));
     this.showArrow();
   }
 

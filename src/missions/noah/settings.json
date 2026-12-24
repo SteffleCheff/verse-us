@@ -6,13 +6,15 @@
   "straySeconds": 4,
   "points": 20,
   "neverStrayedBonus": 5,
-  "threeStarsFrom": 125,
+  "threeStarsFrom": 165,
   "groups": [
     { "kind": "sheep", "clean": true, "sound": "sheep" },
     { "kind": "elephant", "clean": false, "sound": "elephant" },
     { "kind": "cow", "clean": true, "sound": "cow" },
     { "kind": "lion", "clean": false, "sound": "lion" },
+    { "kind": "donkey", "clean": false, "sound": "step" },
     { "kind": "gazelle", "clean": true, "sound": "whoosh" },
+    { "kind": "rabbit", "clean": false, "sound": "rustle" },
     { "kind": "bear", "clean": false, "sound": "bear" }
   ]
 }

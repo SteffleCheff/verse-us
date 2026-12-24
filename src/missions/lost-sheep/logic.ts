@@ -23,13 +23,13 @@ const FIELD = { left: 60, right: settings.worldWidth - 60, top: 262, bottom: 450
 
 export const logic: Logic<SheepState> = {
   create(base, demo) {
-    const spots = [560, 800, 1050, 1300, 1540, 1790, 2060, 2330, 2600];
+    const spots = [560, 800, 1050, 1300, 1540, 1790, 2060, 2330, 2600, 2880, 3150, 3420];
     const places = spots.map((x, i): Place => ({ x: x + base.random() * 60, y: i % 2 ? 420 : 300, kind: i % 3 === 1 ? 'rock' : 'bush', opened: false }));
     const state: SheepState = {
       ...base,
       shepherd: { x: 360, y: 370, facing: 1, moving: false },
       places,
-      hiding: places[5 + Math.floor(base.random() * 4)],
+      hiding: places[7 + Math.floor(base.random() * 5)],
       carrying: false,
       nextCall: 2,
       surprises: 0,

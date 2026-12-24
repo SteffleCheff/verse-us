@@ -1,7 +1,7 @@
 {
-  "ears": 15,
+  "ears": 26,
   "earsAtStart": 3,
-  "mealAfter": 7,
+  "mealAfter": 12,
   "walkSpeed": 145,
   "quickSpeed": 195,
   "quickSeconds": 12,
@@ -13,5 +13,5 @@
   "points": 10,
   "bonus": 5,
   "bonusSeconds": 5,
-  "threeStarsFrom": 180
+  "threeStarsFrom": 310
 }
