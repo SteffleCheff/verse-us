@@ -4,6 +4,7 @@
   "subtitle": "Climb!",
   "description": "Climb from branch to branch until you see the road!",
   "how": "Climb up and push the leaves aside!",
+  "tip": "Climb quickly, and only jump when you stand below the right spot.",
   "demo.stick": "Walk",
   "demo.a": "A: Climb",
   "demo.b": "B: Push leaves",

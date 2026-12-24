@@ -4,6 +4,7 @@
   "subtitle": "Gut bewacht",
   "description": "Bleib im Schilf versteckt und behalte das Körbchen im Auge.",
   "how": "Geh nur weiter, wenn niemand schaut!",
+  "tip": "Geh erst los, wenn bis zum nächsten Schilf niemand schaut.",
   "demo.stick": "Schleichen",
   "demo.a": "A: Rennen",
   "demo.b": "B: Zum Körbchen schauen",

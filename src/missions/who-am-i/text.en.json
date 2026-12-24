@@ -4,6 +4,7 @@
   "subtitle": "The right door",
   "description": "Who is it? Knock on the right door!",
   "how": "Read the clue and knock on the right door!",
+  "tip": "Knock early, but only when you are sure.",
   "demo.stick": "Walk",
   "demo.a": "A: Knock",
   "demo.b": "B: Another clue",

@@ -4,6 +4,7 @@
   "subtitle": "¡Apila!",
   "description": "¡Llena los graneros en los siete años buenos!",
   "how": "¡Completa filas sin dejar huecos!",
+  "tip": "Completa dos filas a la vez y no apiles demasiado alto.",
   "demo.stick": "Mover",
   "demo.a": "A: Girar",
   "demo.b": "B: Soltar",

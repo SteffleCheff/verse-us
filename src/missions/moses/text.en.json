@@ -4,6 +4,7 @@
   "subtitle": "Safely watched",
   "description": "Stay hidden in the reeds and keep an eye on the basket.",
   "how": "Move on only when nobody is looking!",
+  "tip": "Only go when nobody is looking between you and the next reeds.",
   "demo.stick": "Sneak",
   "demo.a": "A: Run",
   "demo.b": "B: Look at the basket",

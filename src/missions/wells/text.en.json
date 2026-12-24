@@ -4,6 +4,7 @@
   "subtitle": "Find the water!",
   "description": "Listen for water and dig a way around the rocks!",
   "how": "Many drops: the water is near!",
+  "tip": "Listen in several places before you dig. Less digging gives more points.",
   "demo.stick": "Walk",
   "demo.a": "A: Dig",
   "demo.b": "B: Listen",

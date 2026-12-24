@@ -4,6 +4,7 @@
   "subtitle": "Everyone ashore!",
   "description": "Bring everyone safely to the beach on the planks!",
   "how": "Keep the plank level and steer it to the beach!",
+  "tip": "Keep the plank level so that nobody falls in, and steer around the rocks.",
   "demo.stick": "Lean, steer",
   "demo.a": "A: Paddle",
   "demo.b": "B: Hold on",

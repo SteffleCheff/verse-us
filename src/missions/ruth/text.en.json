@@ -4,6 +4,7 @@
   "subtitle": "Gathering grain",
   "description": "Gather the ears of grain that were left in a field.",
   "how": "Gather the ears that lie on the ground!",
+  "tip": "Pick up the ears quickly, one after another.",
   "demo.stick": "Walk",
   "demo.a": "A: Pick up grain",
   "demo.b": "B: Drink water",

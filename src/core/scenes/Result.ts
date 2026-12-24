@@ -46,7 +46,10 @@ export class Result extends Phaser.Scene {
     const until = 350 + data.stars * 420;
     this.tweens.addCounter({ from: 0, to: data.score, duration: until, onUpdate: (tween) => points.setText(`${t('points')}: ${Math.round(tween.getValue()!)}`) });
     this.time.addEvent({ delay: 70, repeat: Math.floor(until / 70) - 1, callback: () => audio.play('tick') });
-    label(this, 480, 392, t(`praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
+    const tip = translate(data.mission, 'tip');
+    const showTip = data.stars < 3 && tip !== 'tip';
+    label(this, 480, showTip ? 378 : 392, t(`praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
+    if (showTip) label(this, 480, 422, `${t('tip')}: ${tip}`, 'text', { width: 540, height: 56, size: 25 });
     roundButton(this, 480, 494, 'a', 22);
   }
 

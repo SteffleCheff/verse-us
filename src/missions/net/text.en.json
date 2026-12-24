@@ -4,6 +4,7 @@
   "subtitle": "All together!",
   "description": "Cast the net and pull the fish to the beach!",
   "how": "Press A when the ring closes!",
+  "tip": "Press A exactly when the ring closes.",
   "demo.stick": "Aim, steer",
   "demo.a": "A: Cast, pull",
   "demo.b": "B: All together",
