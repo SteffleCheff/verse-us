@@ -14,63 +14,73 @@ const sounds: Record<string, Sound> = {
   turn: { wave: 'triangle', volume: 0.25, notes: [[330, 0, 0.05], [440, 0.05, 0.06]] },
   confirm: { wave: 'square', volume: 0.12, notes: [[523, 0, 0.07], [784, 0.07, 0.13]] },
   back: { wave: 'square', volume: 0.1, notes: [[440, 0, 0.07], [330, 0.07, 0.1]] },
-  collect: { wave: 'square', volume: 0.1, notes: [[784, 0, 0.05], [1047, 0.05, 0.12]] },
+  collect: { wave: 'square', volume: 0.13, notes: [[784, 0, 0.05], [1047, 0.05, 0.12]] },
   success: { wave: 'triangle', volume: 0.3, notes: [[523, 0, 0.12], [659, 0.12, 0.12], [784, 0.24, 0.12], [1047, 0.36, 0.35]] },
   retry: { wave: 'triangle', volume: 0.25, notes: [[392, 0, 0.12], [330, 0.12, 0.18]] },
   star: { wave: 'triangle', volume: 0.3, notes: [[988, 0, 0.08], [1319, 0.08, 0.3]] },
   no: { wave: 'triangle', volume: 0.22, notes: [[294, 0, 0.09], [262, 0.1, 0.12]] },
-  step: { wave: 'triangle', volume: 0.16, notes: [[130, 0, 0.05]] },
-  jump: { wave: 'square', volume: 0.08, notes: [[330, 0, 0.14]], slide: 1.9 },
+  step: { wave: 'triangle', volume: 0.2, notes: [[130, 0, 0.05]] },
+  jump: { wave: 'square', volume: 0.11, notes: [[330, 0, 0.14]], slide: 1.9 },
   drink: { wave: 'sine', volume: 0.3, notes: [[500, 0, 0.07], [600, 0.12, 0.07], [720, 0.24, 0.09]], slide: 1.3 },
   splash: { wave: 'sine', volume: 0.1, notes: [[300, 0, 0.1]], noise: 0.25 },
   wood: { wave: 'square', volume: 0.1, notes: [[180, 0, 0.04], [120, 0.03, 0.05]] },
   stone: { wave: 'triangle', volume: 0.35, notes: [[110, 0, 0.09]], noise: 0.08 },
   rustle: { wave: 'sine', volume: 0, notes: [[100, 0, 0.1]], noise: 0.16 },
   rumble: { wave: 'sawtooth', volume: 0.1, notes: [[55, 0, 1.2], [48, 0.5, 1.4]], noise: 1.6 },
-  horn: { wave: 'sawtooth', volume: 0.1, notes: [[220, 0, 0.25], [330, 0.22, 0.7]] },
+  horn: { wave: 'sawtooth', volume: 0.14, notes: [[220, 0, 0.25], [330, 0.22, 0.7]] },
   drum: { wave: 'sine', volume: 0.5, notes: [[95, 0, 0.12]], slide: 0.6 },
-  tick: { wave: 'square', volume: 0.05, notes: [[1200, 0, 0.03]] },
+  tick: { wave: 'square', volume: 0.1, notes: [[1200, 0, 0.03]] },
   knock: { wave: 'square', volume: 0.14, notes: [[150, 0, 0.05], [150, 0.16, 0.05], [150, 0.32, 0.05]] },
-  sheep: { wave: 'sawtooth', volume: 0.09, notes: [[392, 0, 0.1], [370, 0.1, 0.1], [385, 0.2, 0.1], [350, 0.3, 0.16]] },
+  sheep: { wave: 'sawtooth', volume: 0.16, notes: [[392, 0, 0.1], [370, 0.1, 0.1], [385, 0.2, 0.1], [350, 0.3, 0.16]] },
   lion: { wave: 'sawtooth', volume: 0.12, notes: [[98, 0, 0.6]], slide: 0.7, noise: 0.2 },
-  bear: { wave: 'sawtooth', volume: 0.13, notes: [[82, 0, 0.35], [70, 0.3, 0.4]], slide: 0.8 },
-  frog: { wave: 'square', volume: 0.07, notes: [[160, 0, 0.06], [210, 0.09, 0.1]], slide: 1.3 },
-  bird: { wave: 'sine', volume: 0.14, notes: [[1760, 0, 0.06], [2093, 0.09, 0.06], [1865, 0.18, 0.08]], slide: 1.2 },
-  elephant: { wave: 'sawtooth', volume: 0.09, notes: [[330, 0, 0.45]], slide: 1.6 },
-  cow: { wave: 'sawtooth', volume: 0.1, notes: [[147, 0, 0.6]], slide: 0.8 },
+  bear: { wave: 'sawtooth', volume: 0.17, notes: [[82, 0, 0.35], [70, 0.3, 0.4]], slide: 0.8 },
+  frog: { wave: 'square', volume: 0.13, notes: [[160, 0, 0.06], [210, 0.09, 0.1]], slide: 1.3 },
+  bird: { wave: 'sine', volume: 0.18, notes: [[1760, 0, 0.06], [2093, 0.09, 0.06], [1865, 0.18, 0.08]], slide: 1.2 },
+  elephant: { wave: 'sawtooth', volume: 0.15, notes: [[330, 0, 0.45]], slide: 1.6 },
+  cow: { wave: 'sawtooth', volume: 0.15, notes: [[147, 0, 0.6]], slide: 0.8 },
   whoosh: { wave: 'sine', volume: 0, notes: [[100, 0, 0.1]], noise: 0.35 },
 };
 
-/** Calm loops: seconds per step, melody and bass as half tones above A3, null is a pause. */
+/** Calm loops: seconds per step, melody and bass as half tones above A3, null is a pause. After playing the first part twice comes the second. */
 const _ = null;
 type Line = (number | null)[];
-const tracks: Record<string, { step: number; melody: Line; bass: Line; drum?: Line }> = {
+const tracks: Record<string, { step: number; melody: Line; melody2: Line; bass: Line; bass2: Line; drum?: Line }> = {
   menu: {
     step: 0.22,
     melody: [3, _, 7, _, 10, _, 7, _, 12, _, 10, _, 7, _, 5, _, 3, _, 5, _, 7, _, 10, _, 7, _, _, _, 5, _, _, _],
+    melody2: [12, _, 7, _, 3, _, 7, _, 8, _, 12, _, 8, _, 3, _, 7, _, 10, _, 15, _, 10, _, 14, _, 12, _, 10, _, _, _],
     bass: [-9, _, _, _, -2, _, _, _, -4, _, _, _, 3, _, _, _, -9, _, _, _, -2, _, _, _, -7, _, _, _, -2, _, _, _],
+    bass2: [-12, _, _, _, -5, _, _, _, -4, _, _, _, 3, _, _, _, -9, _, _, _, -2, _, _, _, -2, _, _, _, -2, _, _, _],
   },
   calm: {
     step: 0.28,
     melody: [7, _, _, 5, 3, _, _, _, 0, _, 3, _, 5, _, _, _, 7, _, _, 10, 7, _, _, _, 5, _, 3, _, 0, _, _, _],
+    melody2: [8, _, _, 7, 3, _, _, _, 10, _, 7, _, 3, _, _, _, 5, _, _, 8, 12, _, _, _, 10, _, _, _, 2, _, _, _],
     bass: [-9, _, _, _, -9, _, _, _, -12, _, _, _, -7, _, _, _, -9, _, _, _, -4, _, _, _, -7, _, _, _, -12, _, _, _],
+    bass2: [-4, _, _, _, -4, _, _, _, -9, _, _, _, -9, _, _, _, -7, _, _, _, -7, _, _, _, -2, _, _, _, -2, _, _, _],
   },
   run: {
     step: 0.145,
     melody: [0, _, 0, 3, 5, _, 7, _, 5, _, 3, _, 0, _, -2, _, 0, _, 0, 3, 5, _, 7, _, 10, _, 7, _, 5, _, 3, _],
+    melody2: [8, _, 8, 7, 8, _, 12, _, 7, _, 7, 5, 7, _, 10, _, 5, _, 5, 8, 12, _, 8, _, 7, _, 10, _, 7, _, 2, _],
     bass: [-12, _, -12, _, -12, _, -12, _, -9, _, -9, _, -9, _, -9, _, -4, _, -4, _, -4, _, -4, _, -2, _, -2, _, -2, _, -2, _],
+    bass2: [-4, _, -4, _, -4, _, -4, _, -9, _, -9, _, -9, _, -9, _, -7, _, -7, _, -7, _, -7, _, -5, _, -5, _, -5, _, -5, _],
     drum: [1, _, _, _, 1, _, _, _],
   },
   work: {
     step: 0.2,
     melody: [0, _, 3, _, 5, _, 3, _, 7, _, 5, _, 3, _, _, _, 0, _, 3, _, 5, _, 7, _, 5, _, 3, _, 0, _, _, _],
+    melody2: [12, _, 7, _, 3, _, 7, _, 8, _, _, _, 3, _, _, _, 10, _, 7, _, 3, _, 7, _, 5, _, 2, _, -2, _, _, _],
     bass: [-12, _, _, _, -5, _, _, _, -9, _, _, _, -2, _, _, _, -12, _, _, _, -5, _, _, _, -7, _, _, _, -12, _, _, _],
+    bass2: [-12, _, _, _, -5, _, _, _, -4, _, _, _, -4, _, _, _, -9, _, _, _, -9, _, _, _, -2, _, _, _, -2, _, _, _],
     drum: [1, _, _, _, _, _, 1, _],
   },
   night: {
     step: 0.32,
     melody: [0, _, _, 7, _, _, 5, _, 3, _, _, _, 2, _, _, _, 0, _, _, 3, _, _, 7, _, 5, _, _, _, _, _, _, _],
+    melody2: [8, _, _, 3, _, _, 0, _, 7, _, _, 3, _, _, _, _, 5, _, _, 8, _, _, 5, _, 7, _, _, _, 2, _, _, _],
     bass: [-12, _, _, _, _, _, _, _, -9, _, _, _, _, _, _, _, -4, _, _, _, _, _, _, _, -5, _, _, _, _, _, _, _],
+    bass2: [-4, _, _, _, _, _, _, _, -9, _, _, _, _, _, _, _, -7, _, _, _, _, _, _, _, -5, _, _, _, _, _, _, _],
   },
 };
 
@@ -94,7 +104,8 @@ class Audio {
     this.master = this.context.createGain();
     this.master.connect(this.context.destination);
     this.music = this.context.createGain();
-    this.music.connect(this.master);
+    // Quieter than the sounds, so that a child hears what it does.
+    this.music.connect(new GainNode(this.context, { gain: 0.6 })).connect(this.master);
     this.setVolume(saved.volume);
     window.setInterval(() => this.schedule(), 60);
   }
@@ -150,7 +161,8 @@ class Audio {
     while (this.nextStep < this.context.currentTime + 0.2) {
       const at = this.nextStep;
       const pick = (line?: Line) => line?.[this.position % line.length] ?? null;
-      const [melody, bass, drum] = [pick(track.melody), pick(track.bass), pick(track.drum)];
+      const second = Math.floor(this.position / 32) % 3 === 2;
+      const [melody, bass, drum] = [pick(second ? track.melody2 : track.melody), pick(second ? track.bass2 : track.bass), pick(track.drum)];
       const hz = (halfTones: number) => 220 * 2 ** (halfTones / 12);
       if (bass !== null) this.note(hz(bass), at, track.step * 3, 'triangle', 0.14, this.music);
       if (melody !== null && this.layers > 1) this.note(hz(melody), at, track.step * 1.7, 'triangle', 0.1, this.music);
