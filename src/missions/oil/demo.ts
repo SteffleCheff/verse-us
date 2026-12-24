@@ -14,12 +14,12 @@ export const bot: DemoBot<OilState> = (state) => {
     const goal = mine.full ? { x: HOME[4].x, y: 420 } : beside;
     // Good enough as soon as the game allows it, so that a slow player does not run past.
     const there = mine.full ? child.x > goal.x - 40 : atHand;
-    return { ...none, ...(there ? { x: 0, y: 0 } : toward(child, goal)), a: tap(state, there) };
+    return { ...none, ...(there && mine.full ? {} : toward(child, goal, 12)), a: tap(state, there) };
   }
   if (atMother && !atMother.full) {
     // The third jar runs over a little: that is harmless.
     const until = jars.indexOf(atMother) === 2 ? settings.drip : 0.98;
-    return { ...none, ...(atHand ? {} : toward(child, beside)), a: atHand && atMother.level < until };
+    return { ...none, ...toward(child, beside, 12), a: atHand && atMother.level < until };
   }
   const brotherIsFree = !jars.some(({ at }) => at === 'brother');
   // Every second jar the child carries itself.
