@@ -19,6 +19,9 @@ export class MissionScene extends MissionView<GideonState> {
   private signs: Phaser.GameObjects.Container[] = [];
   private ripple!: Phaser.GameObjects.Ellipse;
 
+  /** Seconds since the 300 are chosen. */
+  private since = 0;
+
   build() {
     this.backdrop('spring');
     this.under = this.shadow(56);
@@ -43,7 +46,7 @@ export class MissionScene extends MissionView<GideonState> {
     );
   }
 
-  update() {
+  update(seconds: number) {
     const { gideon, man, story, staying, leaving, number, help } = this.state;
     this.place(this.gideon, gideon.x, gideon.y);
     this.under.setPosition(gideon.x, gideon.y - 2);
@@ -60,7 +63,16 @@ export class MissionScene extends MissionView<GideonState> {
     const part = (this.clock * 1.2) % 1;
     this.ripple.setVisible(man.phase === 'drinking').setPosition(man.x + 34, 402).setScale(0.5 + part).setAlpha(1 - part);
     this.staying.forEach((sprite, i) => sprite.setVisible(i < staying).setFrame(this.state.done && Math.floor(this.clock * 4 + i) % 2 ? 9 : 0));
-    this.going.forEach((sprite, i) => sprite.setVisible(i < leaving));
+    this.going.forEach((sprite, i) => {
+      sprite.setVisible(i < leaving);
+      if (!this.state.done) return;
+      // The others go home, one after another.
+      this.since += seconds / this.going.length;
+      if (this.since < 0.6 + i * 0.25) return;
+      this.animate(sprite, true, -1, 8);
+      sprite.x -= 70 * seconds;
+    });
+    if (this.state.done && Math.floor(this.clock * 2) % 2) this.gideon.setFrame(9);
     this.signs.forEach((sign) => sign.setVisible(!story).setScale(help ? 1 + this.glow * 0.08 : 1));
   }
 
