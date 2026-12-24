@@ -2,5 +2,16 @@
   "translationChecked": true,
   "title": "David",
   "subtitle": "Der mutige Hirte",
-  "description": "Pass auf die Schafe auf und bring jedes sicher zurück!"
+  "description": "Pass auf die Schafe auf und bring jedes sicher zurück!",
+  "how": "Halte die Schafe zusammen und rette sie!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Retten",
+  "demo.b": "B: Rufen",
+  "intro": "David hütet die Schafe seines Vaters. Pass auf: Ein Löwe und ein Bär schleichen herum!",
+  "hint.call": "Rufen: Kommt mit zur Weide!",
+  "hint.run": "Lauf hinterher!",
+  "hint.rescue": "Schaf retten!",
+  "ending": "Alle Schafe sind wieder da. David sagte später, dass Jehova ihn vor Löwe und Bär gerettet hat.",
+  "fact.rescue": "Als ein Löwe und ein Bär je ein Schaf holten, lief David hinterher und rettete die Schafe.",
+  "fact.trust": "David vertraute auf Jehova. Er sagte, dass Jehova ihn vor dem Löwen und dem Bären gerettet hat."
 }

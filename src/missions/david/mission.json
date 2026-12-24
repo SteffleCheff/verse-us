@@ -2,13 +2,27 @@
   "id": "david",
   "number": 7,
   "difficulty": "mittel",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "1 Samuel 17",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "run",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.rescue",
+      "scripture": "1 Samuel 17:34, 35"
+    },
+    {
+      "textKey": "fact.trust",
+      "scripture": "1 Samuel 17:37"
+    }
+  ],
+  "inventedForGameplay": [
+    "Löwe und Bär kommen je zweimal",
+    "Das Rufen der Schafe",
+    "Schafe laufen von der Weide weg",
+    "Die Punkte und der Sonnenlauf"
+  ]
 }
