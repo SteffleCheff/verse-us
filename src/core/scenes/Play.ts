@@ -2,10 +2,11 @@ import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import type { BaseState, DemoBot, GameEvent, Logic } from '../game.ts';
 import { Run, clamp, needsFriend } from '../game.ts';
+import { addToGame } from '../extras.ts';
 import { t, translate } from '../i18n.ts';
 import { Edges, NO_INPUT, input, type Controls } from '../input.ts';
 import { botOf, logicOf, missionById, viewOf, type MissionInfo } from '../missions.ts';
-import { saved } from '../storage.ts';
+import { save, saved } from '../storage.ts';
 import { UI } from '../palette.ts';
 import { arrive, drawPanel, drawnStick, go, label, leaving, panel, roundButton } from '../ui.ts';
 import type { MissionView } from '../view.ts';
@@ -41,11 +42,17 @@ export class Play extends Phaser.Scene {
   private hintKey = '';
   private bar?: Phaser.GameObjects.Rectangle;
   private pause?: Pause;
+  private moveExtras?: (seconds: number) => void;
   /** "Du bist Noah", above the figure that the player moves. */
   private tag?: Phaser.GameObjects.Container;
 
   constructor() {
     super('Play');
+  }
+
+  /** Nobody plays now: this is the demo or the pause. */
+  get waiting() {
+    return this.demo || Boolean(this.pause);
   }
 
   async create(data: { mission: string; skipDemo?: boolean }) {
@@ -79,6 +86,7 @@ export class Play extends Phaser.Scene {
     this.hintBox = this.storyBox = undefined;
     this.storyKey = this.hintKey = '';
     this.demo = demo;
+    if (!demo) save({ lastMission: this.mission.id });
     this.closing = 0;
     this.rest = 0;
     this.edges = new Edges();
@@ -87,6 +95,7 @@ export class Play extends Phaser.Scene {
     this.view = new this.ViewClass(this, this.mission.id, this.run.state);
     this.view.build();
     this.bar = this.tag = undefined;
+    this.moveExtras = demo || !this.view.hero ? undefined : addToGame(this, { mission: this.mission.id, hero: this.view.hero, run: this.run });
     if (!demo) {
       pin(this.add.rectangle(480, 536, 960, 8, UI.dark).setDepth(TOP - 2));
       this.bar = pin(this.add.rectangle(0, 536, 0, 8, 0xffd95a).setOrigin(0, 0.5).setDepth(TOP - 1));
@@ -168,6 +177,7 @@ export class Play extends Phaser.Scene {
       real = { ...real, aHit: false, bHit: false };
     }
     view.update(seconds);
+    this.moveExtras?.(seconds);
     this.showTag();
     this.showStory();
     this.showHint();

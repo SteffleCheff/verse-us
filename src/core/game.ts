@@ -59,7 +59,7 @@ export function seededRandom(seed: number) {
 }
 
 /** Shows a story text. The game waits meanwhile. */
-export function tell(state: BaseState, key: string, seconds = 7) {
+export function tell(state: BaseState, key: string, seconds = 12) {
   state.story = { key, left: seconds };
 }
 

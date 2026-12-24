@@ -5,5 +5,7 @@
   "helper": true,
   "easier": true,
   "scores": true,
+  "attract": true,
+  "surprises": true,
   "who-am-i": false
 }

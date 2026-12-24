@@ -1,4 +1,4 @@
-import { clamp, distance, emit, nearest, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, distance, emit, nearest, tell, waitPoints, walk, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 interface Point {
@@ -95,8 +95,7 @@ function pick(state: RuthState, ear: Point) {
   state.idle = 0;
   ruth.picking = 0.45;
   if (ear.x !== ruth.x) ruth.facing = Math.sign(ear.x - ruth.x);
-  const inARow = state.time - state.lastPick < settings.bonusSeconds;
-  const points = settings.points + (inARow ? settings.bonus : 0);
+  const points = settings.points + waitPoints(settings.bonus, state.time - state.lastPick, settings.bonusSeconds);
   state.lastPick = state.time;
   state.score += points;
   emit(state, { sound: 'collect', x: ear.x, y: ear.y, effect: 'sparkle', text: `+${points}` });

@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import type { Extra } from '../../core/extras.ts';
+import { input } from '../../core/input.ts';
 import { PERSON } from '../../core/view.ts';
 
 /** Who walks by, one group after the other, each with the distance to the one in front. */
@@ -23,13 +24,17 @@ export const extra: Extra = {
       return { behind, sprite: scene.add.sprite(-60, PATH, key).setScale(2).setOrigin(0.5, 1).setDepth(-895) };
     });
     let time = -WAIT;
+    let jump = 0;
     return (seconds) => {
-      time += seconds;
+      // A small secret: the stick drives the line forward and back, and up makes everybody jump.
+      const { x, y } = input.now;
+      time += seconds * (x === 1 ? 4 : x === -1 ? -4 : 1);
+      jump = y === -1 && jump === 0 ? 1 : Math.max(0, jump - seconds * 2);
       const way = (Math.max(0, time) * SPEED) % (behind + 1100);
       walkers.forEach(({ behind: gap, sprite }, i) => {
         const frame = PERSON.walk[Math.floor(time * 7 + i * 0.6) & 3];
         const hop = sprite.texture.key === 'core/frog' ? Math.round(Math.abs(Math.sin(time * 5 + i)) * 7) * 2 : 0;
-        sprite.setPosition(Math.round((way - gap - 60) / 2) * 2, PATH - hop).setFrame(frame < sprite.texture.frameTotal - 1 ? frame : 0);
+        sprite.setPosition(Math.round((way - gap - 60) / 2) * 2, PATH - hop - Math.round(Math.sin(jump * Math.PI) * 14) * 2).setFlipX(x === -1).setFrame(frame < sprite.texture.frameTotal - 1 ? frame : 0);
       });
     };
   },
