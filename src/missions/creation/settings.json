@@ -1,0 +1,15 @@
+{
+  "speed": 230,
+  "jump": 430,
+  "gravity": 1150,
+  "touch": 52,
+  "growSeconds": 3,
+  "greetSeconds": 24,
+  "greetReach": 90,
+  "callReach": 380,
+  "animalSpeed": 70,
+  "dayPoints": 10,
+  "firstTryPoints": 5,
+  "greetPoints": 5,
+  "threeStarsFrom": 85
+}
