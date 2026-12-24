@@ -2,13 +2,31 @@
   "id": "nehemia",
   "number": 9,
   "difficulty": "mittel",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Nehemiah 4",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "work",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.days",
+      "scripture": "Nehemiah 6:15"
+    },
+    {
+      "textKey": "fact.help",
+      "scripture": "Nehemiah 6:16"
+    },
+    {
+      "textKey": "fact.heart",
+      "scripture": "Nehemiah 4:6"
+    }
+  ],
+  "inventedForGameplay": [
+    "Die Formen der Steine",
+    "Zehn Lücken in der Mauer",
+    "Der Tag springt mit jedem Stein weiter",
+    "Der Fuchs neben der Mauer (nach Nehemia 4:3)"
+  ]
 }

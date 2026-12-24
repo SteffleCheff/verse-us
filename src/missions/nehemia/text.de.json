@@ -2,5 +2,21 @@
   "translationChecked": true,
   "title": "Nehemia",
   "subtitle": "Die Mauer wächst",
-  "description": "Schließe die Lücken in der Mauer von Jerusalem!"
+  "description": "Schließe die Lücken in der Mauer von Jerusalem!",
+  "how": "Dreh den Stein und setz ihn in die passende Lücke!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Nehmen, einsetzen",
+  "demo.b": "B: Drehen",
+  "intro": "Die Mauer von Jerusalem ist kaputt. Feinde lachen darüber. Hilf Nehemia und den anderen beim Bauen!",
+  "counter": "Tag {day} von 52",
+  "hint.cart": "Hol einen Stein vom Wagen!",
+  "hint.take": "Stein nehmen",
+  "hint.find": "Welche Lücke passt?",
+  "hint.turn": "Drehen",
+  "hint.put": "Einsetzen",
+  "hint.horn": "Das Horn! Lauf dorthin!",
+  "ending": "Nach 52 Tagen ist die Mauer fertig! Sogar die Feinde merkten: Gott hat geholfen.",
+  "fact.days": "Die Mauer von Jerusalem war nach 52 Tagen fertig.",
+  "fact.help": "Sogar die Feinde merkten, dass Gott beim Bauen geholfen hatte.",
+  "fact.heart": "Alle arbeiteten von ganzem Herzen an der Mauer mit."
 }
