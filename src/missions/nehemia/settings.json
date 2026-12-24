@@ -1,12 +1,17 @@
 {
-  "days": [5, 10, 15, 21, 26, 31, 36, 42, 47, 52],
-  "hornAfter": [3, 7],
-  "hornAt": [860, 300],
-  "speed": 250,
-  "reach": 62,
-  "stonePoints": 10,
-  "wrongCosts": 2,
+  "speed": 230,
+  "reach": 50,
+  "carry": 2,
+  "layers": 4,
+  "days": 52,
+  "workerSeconds": 7,
+  "enemiesAfter": [4, 9, 14, 19],
+  "comeSeconds": 9,
+  "hornReach": 90,
+  "guardSeconds": 3.2,
+  "stonePoints": 6,
   "hornPoints": 10,
-  "threeStarsFrom": 104,
-  "twoStarsFrom": 85
+  "quickPoints": 15,
+  "threeStarsFrom": 160,
+  "twoStarsFrom": 95
 }

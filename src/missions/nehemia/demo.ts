@@ -1,15 +1,16 @@
-import { nearest, tap, toward, type DemoBot } from '../../core/game.ts';
-import { CART, matches, type NehemiaState } from './logic.ts';
+import { tap, toward, type DemoBot } from '../../core/game.ts';
+import { CARTS, atCart, openPart, partX, type NehemiaState } from './logic.ts';
+import settings from './settings.json';
 
-/** Fetches a stone, turns it on the way and puts it into its gap. */
+/** Brings stones to the wall and blows the horn where enemies come. */
 export const bot: DemoBot<NehemiaState> = (state) => {
-  const { builder, stone, gaps, horn } = state;
-  const to = (x: number) => ({ x: toward({ x: builder.x, y: 0 }, { x, y: 0 }, 16).x, y: 0 }) as const;
-  if (horn !== null) return { ...to(horn), a: false, b: false };
-  if (!stone) return { x: 0, y: 0, a: false, b: false };
-  if (!stone.carried) return { ...to(CART), a: tap(state, Math.abs(builder.x - CART) < 40), b: false };
-  const here = { x: builder.x, y: 0 };
-  const goal = nearest(here, gaps.filter((gap) => !gap.filled && gap.shape === stone.shape))!;
-  const near = Math.abs(goal.x - builder.x) < 20;
-  return { ...to(goal.x), a: tap(state, near && matches(goal, stone)), b: tap(state, near && !matches(goal, stone)) };
+  const { nehemiah, carried, enemies, guard } = state;
+  const to = (x: number, a: boolean, b = false) => ({ x: toward({ x: nehemiah.x, y: 0 }, { x, y: 0 }, 16).x, y: 0 as const, a: tap(state, a), b: tap(state, b) });
+  if (enemies && !guard) return to(partX(enemies.part), false, Math.abs(partX(enemies.part) - nehemiah.x) < 40);
+  if (carried === 0 || (carried < settings.carry && atCart(nehemiah.x))) {
+    const cart = CARTS.reduce((best, x) => (Math.abs(x - nehemiah.x) < Math.abs(best - nehemiah.x) ? x : best));
+    return to(cart, atCart(nehemiah.x));
+  }
+  const goal = partX(openPart(state));
+  return to(goal, Math.abs(goal - nehemiah.x) < 30);
 };

@@ -1,35 +1,47 @@
 import { expect, test } from 'vitest';
 import { Run } from '../../core/game.ts';
 import { NO_INPUT } from '../../core/input.ts';
-import { CART, logic } from './logic.ts';
+import { ALL, CARTS, logic, partX } from './logic.ts';
 import settings from './settings.json';
 
-const press = { ...NO_INPUT, a: true, aHit: true };
+const pressA = { ...NO_INPUT, a: true, aHit: true };
+const pressB = { ...NO_INPUT, b: true, bHit: true };
 const start = () => {
   const run = new Run(logic, 'mittel', 2);
   run.state.story = null;
   return run;
 };
 
-test('a stone fits only in the right gap and turned the right way', () => {
-  const game = start();
-  game.state.builder.x = CART;
-  game.step(press, 1 / 60);
-  const stone = game.state.stone!;
-  const goal = game.state.gaps.find((gap) => gap.shape === stone.shape && gap.turn !== stone.turn)!;
-  game.state.builder.x = goal.x;
-  game.step(press, 1 / 60);
-  expect(game.state.placed).toBe(0);
-  while (stone.turn !== goal.turn) game.step({ ...NO_INPUT, b: true, bHit: true }, 1 / 60);
-  game.step(press, 1 / 60);
-  expect(game.state.placed).toBe(1);
-  expect(goal.filled).toBe(true);
+test('a stone from the cart makes the wall higher', () => {
+  const run = start();
+  run.state.nehemiah.x = CARTS[0];
+  run.step(pressA, 0.01);
+  run.state.nehemiah.x = partX(2);
+  run.step(pressA, 0.01);
+  expect(run.state.wall).toEqual([0, 0, 1, 0, 0, 0]);
 });
 
-test('ten gaps with all seven shapes, and the last stone is laid on day 52', () => {
-  const { state } = start();
-  expect(settings.days.at(-1)).toBe(52);
-  expect(settings.days).toHaveLength(10);
-  expect(state.gaps).toHaveLength(10);
-  expect(new Set(state.gaps.map((gap) => gap.shape)).size).toBe(7);
+test('enemies go away only when the horn calls everybody to the right place', () => {
+  const run = start();
+  run.state.enemies = { part: 0, waited: 0 };
+  run.state.nehemiah.x = partX(5);
+  run.step(pressB, 0.01);
+  for (let i = 0; i < 50; i++) run.step(NO_INPUT, 0.1);
+  expect(run.state.enemies).not.toBeNull();
+  run.state.nehemiah.x = partX(0);
+  run.step(pressB, 0.01);
+  for (let i = 0; i < 50; i++) run.step(NO_INPUT, 0.1);
+  expect(run.state.enemies).toBeNull();
+});
+
+test('the wall is finished on day 52', () => {
+  const run = start();
+  run.state.wall = [3, 4, 4, 4, 4, 4];
+  run.state.placed = ALL - 1;
+  run.state.carried = 1;
+  run.state.nehemiah.x = partX(0);
+  run.step(pressA, 0.01);
+  expect(run.state.done).toBe(true);
+  expect(run.state.day).toBe(52);
+  expect(settings.days).toBe(52);
 });
