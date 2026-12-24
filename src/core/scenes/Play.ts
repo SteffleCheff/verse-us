@@ -117,10 +117,19 @@ export class Play extends Phaser.Scene {
     ]);
     this.overlay.add(start);
     this.lasting.add(pin(this.overlay.setDepth(TOP)));
+    // A ring spreads from the button at every press, so that a child sees which one it was.
+    const spread = (button: Phaser.GameObjects.Container) => {
+      const ring = this.add.circle(button.x, button.y, 22).setStrokeStyle(5, 0xffffff);
+      this.overlay!.add(ring);
+      this.tweens.add({ targets: ring, scale: 1.7, alpha: { from: 1, to: 0 }, duration: 420, ease: 'Quad.out', onComplete: () => ring.destroy() });
+      this.tweens.add({ targets: button, scale: { from: 1.3, to: 1 }, duration: 260 });
+    };
     this.showStick = (controls) => {
       stick.show(controls);
       a.press(controls.a);
       b.press(controls.b);
+      if (controls.aHit) spread(a);
+      if (controls.bHit) spread(b);
       start.setScale(1 + 0.05 * Math.sin(this.time.now / 200));
     };
   }
