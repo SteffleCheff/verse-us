@@ -25,7 +25,8 @@ export class Play extends Phaser.Scene {
   private ViewClass!: Awaited<ReturnType<typeof viewOf>>;
   private run?: Run<BaseState>;
   private view?: MissionView<BaseState>;
-  private world: Phaser.GameObjects.GameObject[] = [];
+  /** What belongs to the core and stays when a mission starts again. */
+  private lasting = new Set<Phaser.GameObjects.GameObject>();
   private edges = new Edges();
   private demo = true;
   private rest = 0;
@@ -46,7 +47,7 @@ export class Play extends Phaser.Scene {
     arrive(this);
     this.mission = missionById(data.mission);
     this.run = this.view = this.overlay = this.storyBox = this.hintBox = this.pause = undefined;
-    this.world = [];
+    this.lasting.clear();
     this.logic = logicOf(this.mission.id);
     this.bot = botOf(this.mission.id);
     this.ViewClass = await viewOf(this.mission.id);
@@ -55,7 +56,7 @@ export class Play extends Phaser.Scene {
     if (!this.mission.storyChecked || !this.languageChecked()) {
       const box = panel(this, 0, 0, 92, 28, { cut: 6, alpha: 0.85, shadow: false });
       const words = label(this, 0, -1, t('draft'), 'small', { width: 84, color: UI.gold });
-      pin(this.add.container(906, 20, [box, words]).setDepth(TOP + 5));
+      this.lasting.add(pin(this.add.container(906, 20, [box, words]).setDepth(TOP + 5)));
     }
   }
 
@@ -65,10 +66,10 @@ export class Play extends Phaser.Scene {
 
   /** Starts the demo loop or the real game with a fresh state. */
   private begin(demo: boolean) {
-    this.world.forEach((object) => object.destroy());
+    // Missions add pictures while they run, so everything goes that is not the core's.
     this.tweens.killAll();
-    this.hintBox?.destroy();
-    this.storyBox?.destroy();
+    this.time.removeAllEvents();
+    this.children.list.filter((object) => !this.lasting.has(object)).forEach((object) => object.destroy());
     this.hintBox = this.storyBox = undefined;
     this.storyKey = this.hintKey = '';
     this.demo = demo;
@@ -77,10 +78,8 @@ export class Play extends Phaser.Scene {
     this.edges = new Edges();
     this.run = new Run(this.logic, this.mission.difficulty, demo ? DEMO_SEED : Math.floor(Math.random() * 1e9), demo);
     this.cameras.main.setScroll(0, 0);
-    const before = new Set(this.children.list);
     this.view = new this.ViewClass(this, this.mission.id, this.run.state);
     this.view.build();
-    this.world = this.children.list.filter((object) => !before.has(object));
     audio.setMusicLevel(demo ? 0.35 : 1);
     if (demo && !this.overlay) this.buildDemoOverlay();
     if (!demo) {
@@ -116,7 +115,7 @@ export class Play extends Phaser.Scene {
       label(this, 14, 0, t('go'), 'text', { color: UI.gold, width: 70 }),
     ]);
     this.overlay.add(start);
-    pin(this.overlay.setDepth(TOP));
+    this.lasting.add(pin(this.overlay.setDepth(TOP)));
     this.showStick = (controls) => {
       stick.show(controls);
       a.press(controls.a);
