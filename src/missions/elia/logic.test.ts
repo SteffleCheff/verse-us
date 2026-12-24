@@ -29,3 +29,21 @@ test('after a stumble the chariot comes close but never overtakes', () => {
   expect(run.state.stumbles).toBeGreaterThan(20);
   expect(run.state.stars).toBe(1);
 });
+
+test('a jump pressed just before landing still counts', () => {
+  const run = new Run(logic, 'schwer', 1);
+  run.state.story = null;
+  Object.assign(run.state, { height: 20, rising: -300, nextObstacle: 99 });
+  run.step({ ...NO_INPUT, a: true, aHit: true }, 1 / 60);
+  for (let i = 0; i < 8; i++) run.step({ ...NO_INPUT, a: true }, 1 / 60);
+  expect(run.state.rising).toBeGreaterThan(0);
+});
+
+test('one mistake does not lead to the next', () => {
+  const run = new Run(logic, 'schwer', 1);
+  run.state.story = null;
+  run.state.nextObstacle = 99;
+  run.state.obstacles = [60, 160].map((away) => ({ x: RUNNER_X + away, kind: 'rock', passed: false }));
+  for (let i = 0; i < 50; i++) run.step(NO_INPUT, 1 / 60);
+  expect(run.state.stumbles).toBe(1);
+});
