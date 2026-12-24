@@ -2,7 +2,7 @@ import { bird } from './animals.ts';
 import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
 import { looks, person } from './people.ts';
 import { cardFramesOf } from './portrait.ts';
-import { bush, cloud, ground, hills, palm, reeds, sky, water } from './scenery.ts';
+import { bush, cloud, ground, hills, house, palm, reeds, sky, water } from './scenery.ts';
 
 const ART = 'src/missions/moses/art';
 const nile = ['#1F6A86', '#2F8DA6', '#62B8C2', '#C9ECE4'];
@@ -15,6 +15,8 @@ const grass = ['#4E7A2E', '#6E9A3C', '#8FB84C', '#ABCB62', '#CFE08E'];
   cloud(c, 80, 20, 44, '#FFFFFF', '#F8DFB4');
   cloud(c, 350, 14, 60, '#FFFFFF', '#F8DFB4');
   hills(c, 70, 20, ['#D9A878', '#E8C08E', '#F5D9A8'], 17, 90);
+  // Low houses of mud bricks in the distance.
+  for (const [x, w, h] of [[128, 26, 15], [156, 20, 11], [364, 24, 14], [390, 30, 18], [422, 18, 12]]) house(c, x, 75, w, h, x, false, ['#A87A50', '#BE9062', '#D2A674', '#E2BC8A', '#F0D2A4']);
   // The path where people go by, then the green bank, then the river.
   ground(c, 74, 128, mud, 6, 0.06, 3);
   for (const [x, h] of [[20, 52], [104, 40], [236, 46], [330, 38], [452, 54]]) palm(c, x, 82, h, x);
@@ -30,8 +32,20 @@ const grass = ['#4E7A2E', '#6E9A3C', '#8FB84C', '#ABCB62', '#CFE08E'];
   }
   const random = randomFrom(6);
   for (let i = 0; i < 40; i++) c.rect(random() * 480, 132 + random() * 60, 2, 2, ['#FFFFFF', '#F6CF55', '#A07BC4'][i % 3]);
+  // Water lilies near the bank.
+  for (const [x, y] of [[40, 222], [62, 228], [150, 218], [236, 226], [254, 219], [342, 224], [364, 217], [92, 256], [300, 258]]) {
+    c.ellipse(x, y + 1, 8, 3, nile[0]).ellipse(x, y, 7, 2, C.green[2]).rect(x - 4, y - 1, 6, 1, C.green[3]).rect(x + 2, y, 4, 1, nile[1]);
+    if (x % 4) continue;
+    c.poly([[x - 5, y - 5], [x, y], [x + 5, y - 5], [x, y - 2]], '#E88AB4').poly([[x - 2, y - 7], [x, y - 1], [x + 2, y - 7]], '#FBD0E0').px(x, y - 3, '#F6CF55');
+  }
   c.save(`${ART}/bank.png`);
 }
+saveSheet(ART, 'dragonfly', [0, 1].map((i) => {
+  const c = new Canvas(16, 12);
+  c.line(3, 6, 12, 6, '#1C5AA0').rect(11, 5, 3, 3, '#2E8FD0').px(13, 5, '#FFFFFF');
+  const y = i ? 9 : 2;
+  return c.line(9, 6, 7, y, '#E4F6FF').line(10, 6, 11, y, '#E4F6FF').line(8, 6, 5, y, '#A9D8F0');
+}));
 /** Reeds that hide the sister, in two frames that sway. */
 saveSheet(
   ART,
