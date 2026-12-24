@@ -62,6 +62,8 @@ function growTree(random: () => number): Row[] {
 }
 
 export const logic: Logic<ZacchaeusState> = {
+  progress: (state) => state.highest / settings.rows,
+
   create(base, demo) {
     const state: ZacchaeusState = {
       ...base,

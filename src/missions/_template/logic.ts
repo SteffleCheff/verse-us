@@ -11,6 +11,9 @@ export interface State extends BaseState {
 const somewhere = (random: () => number) => ({ x: 80 + random() * 800, y: 200 + random() * 230 });
 
 export const logic: Logic<State> = {
+  /** For the bar at the bottom of the screen: from 0 to 1. */
+  progress: (state) => state.collected / settings.stars,
+
   /** The beginning. In the demo there is no story text. */
   create(base, demo) {
     const state: State = {

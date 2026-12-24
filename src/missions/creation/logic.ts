@@ -48,6 +48,8 @@ export interface CreationState extends BaseState {
 }
 
 export const logic: Logic<CreationState> = {
+  progress: (state) => state.greeting > 0 ? 0.8 + 0.2 * (state.animals.filter((animal) => animal.greeted).length / state.animals.length) : ((state.days + (state.growing ?? 0)) / DAYS.length) * 0.8,
+
   create(base, demo) {
     const state: CreationState = {
       ...base,

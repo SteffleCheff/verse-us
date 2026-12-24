@@ -33,6 +33,8 @@ export interface BaseState {
 export interface Logic<State extends BaseState> {
   create(base: BaseState, demo: boolean): State;
   step(state: State, input: Controls, seconds: number): void;
+  /** How much of the game is done, from 0 to 1, for the bar at the bottom of the screen. */
+  progress(state: State): number;
 }
 
 /** Plays the mission by looking at its state: for the demo screen and for the tests. */
@@ -42,6 +44,10 @@ export type Difficulty = 'leicht' | 'mittel' | 'schwer';
 
 const HELP_AFTER: Record<Difficulty, number> = { leicht: 5, mittel: 15, schwer: 25 };
 const STORY_MIN = 0.7;
+
+/** Nobody gets stuck: after this many seconds a friend plays on, until there is progress or, late in the game, to the end. */
+const FRIEND = { idle: 40, time: 150 };
+export const needsFriend = (state: BaseState) => state.idle > FRIEND.idle || state.time > FRIEND.time;
 
 export function seededRandom(seed: number) {
   return () => {
@@ -65,6 +71,7 @@ export function emit(state: BaseState, event: GameEvent) {
 export class Run<State extends BaseState> {
   readonly state: State;
   private storyAge = 0;
+  private furthest = 0;
 
   constructor(
     private logic: Logic<State>,
@@ -81,6 +88,12 @@ export class Run<State extends BaseState> {
 
   get finished() {
     return this.state.done && !this.state.story;
+  }
+
+  /** The bar never goes back. */
+  get progress() {
+    this.furthest = Math.max(this.furthest, Math.min(1, this.state.done ? 1 : this.logic.progress(this.state)));
+    return this.furthest;
   }
 
   step(input: Controls, seconds: number) {

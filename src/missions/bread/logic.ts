@@ -97,6 +97,8 @@ function collect(state: BreadState, pressed: boolean) {
 }
 
 export const logic: Logic<BreadState> = {
+  progress: (state) => state.phase === 'serve' ? (state.served / settings.servings) * 0.6 : 0.6 + (state.brought / settings.baskets) * 0.4,
+
   create(base, demo) {
     const state: BreadState = {
       ...base,

@@ -21,6 +21,8 @@ export interface WhoState extends BaseState {
 }
 
 export const logic: Logic<WhoState> = {
+  progress: (state) => state.round / settings.rounds,
+
   create(base, demo) {
     const state: WhoState = {
       ...base,

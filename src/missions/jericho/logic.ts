@@ -39,6 +39,8 @@ export interface JerichoState extends BaseState {
 export const dayOf = (lap: number) => Math.min(lap, FIRST_OF_LAST_DAY) + 1;
 
 export const logic: Logic<JerichoState> = {
+  progress: (state) => state.lap / LAPS,
+
   create(base, demo) {
     const state: JerichoState = {
       ...base,

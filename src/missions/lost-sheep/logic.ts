@@ -22,6 +22,8 @@ export const HOME = { x: 230, y: 330 };
 const FIELD = { left: 60, right: settings.worldWidth - 60, top: 262, bottom: 450 };
 
 export const logic: Logic<SheepState> = {
+  progress: (state) => state.carrying ? 0.5 + 0.5 * (1 - (state.shepherd.x - HOME.x) / state.hiding.x) : 0.5 * (state.shepherd.x / state.hiding.x),
+
   create(base, demo) {
     const spots = [560, 800, 1050, 1300, 1540, 1790, 2060, 2330, 2600, 2880, 3150, 3420];
     const places = spots.map((x, i): Place => ({ x: x + base.random() * 60, y: i % 2 ? 420 : 300, kind: i % 3 === 1 ? 'rock' : 'bush', opened: false }));

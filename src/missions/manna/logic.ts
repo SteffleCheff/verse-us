@@ -78,6 +78,8 @@ function shine(state: MannaState, seconds: number) {
 }
 
 export const logic: Logic<MannaState> = {
+  progress: (state) => (state.day + state.sun) / settings.need.length,
+
   create(base, demo) {
     const state: MannaState = {
       ...base,
