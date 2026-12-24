@@ -2,5 +2,21 @@
   "translationChecked": true,
   "title": "Jericho",
   "subtitle": "Leise marschieren!",
-  "description": "Marschiere im Takt und bleib still, bis Josua das Zeichen gibt!"
+  "description": "Marschiere im Takt und bleib still, bis Josua das Zeichen gibt!",
+  "how": "Drück im Takt und ruf erst, wenn Josua das Zeichen gibt!",
+  "demo.stick": "Pfeile mitmachen",
+  "demo.a": "A: Schritt",
+  "demo.b": "B: Am Ende rufen",
+  "intro": "Jeden Tag gehen alle einmal um Jericho, am siebten Tag sieben Mal. Niemand darf rufen, bis Josua es sagt!",
+  "day": "Tag {day}",
+  "round": "Tag 7: Runde {round} von 7",
+  "hush": "Pst! Noch nicht!",
+  "hint.step": "Schritt im gelben Ring!",
+  "hint.turn": "Stick wie der Pfeil!",
+  "hint.quiet": "Pst! Nichts drücken!",
+  "hint.wait": "Warte auf Josuas Zeichen ...",
+  "hint.shout": "Jetzt! Halten und rufen!",
+  "ending": "Die Mauer ist gefallen! Nicht das Rufen war so stark: Jehova hat ihnen die Stadt gegeben.",
+  "fact.trust": "Das Volk machte alles so, wie Jehova es gesagt hatte. Dann fiel die Mauer von Jericho.",
+  "fact.gave": "Josua sagte dem Volk, dass Jehova ihnen die Stadt gegeben hat."
 }

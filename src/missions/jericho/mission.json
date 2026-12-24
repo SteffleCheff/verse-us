@@ -2,13 +2,27 @@
   "id": "jericho",
   "number": 4,
   "difficulty": "schwer",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Joshua 6",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.trust",
+      "scripture": "Joshua 6:20"
+    },
+    {
+      "textKey": "fact.gave",
+      "scripture": "Joshua 6:16"
+    }
+  ],
+  "inventedForGameplay": [
+    "Die Zeichen im Takt",
+    "Kurze Runden statt eines ganzen Weges",
+    "Das Kind im Zug",
+    "Der lange Moment vor dem Zeichen"
+  ]
 }

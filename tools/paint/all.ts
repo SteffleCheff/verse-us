@@ -8,4 +8,5 @@ import './david.ts';
 import './creation.ts';
 import './paulus.ts';
 import './nehemia.ts';
+import './jericho.ts';
 console.log('All pictures are painted.');
