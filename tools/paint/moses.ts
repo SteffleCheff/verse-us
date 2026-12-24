@@ -19,7 +19,7 @@ const grass = ['#4E7A2E', '#6E9A3C', '#8FB84C', '#ABCB62', '#CFE08E'];
   ground(c, 74, 128, mud, 6, 0.06, 3);
   for (const [x, h] of [[20, 52], [104, 40], [236, 46], [330, 38], [452, 54]]) palm(c, x, 82, h, x);
   for (const [x, y, s] of [[60, 86, 20], [170, 84, 18], [290, 86, 22], [400, 84, 20]]) bush(c, x, y, s, x);
-  ground(c, 126, 200, grass, 8, 0.06);
+  ground(c, 126, 212, grass, 8, 0.06);
   c.rect(0, 126, 480, 1, grass[0]);
   const wet = new Canvas(480, 270);
   water(wet, 190, 270, 5, nile);
