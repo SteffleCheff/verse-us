@@ -59,6 +59,13 @@ export function label(scene: Scene, x: number, y: number, text: string, style: T
   const tooBig = () =>
     (options.width && object.width > options.width + 1) || (options.height && object.height > options.height + 1);
   while (tooBig() && pixels > 14) object.setFontSize(--pixels);
+  // Lines of about the same length: no single word is left alone in the last one.
+  const lines = object.getWrappedText().length;
+  if (options.width && lines > 1) {
+    let width = options.width;
+    while (width > 100 && object.setWordWrapWidth(width - 16).getWrappedText().length === lines && object.width <= width - 15) width -= 16;
+    object.setWordWrapWidth(width);
+  }
   return object.setOrigin(options.align === 'left' ? 0 : 0.5, 0.5);
 }
 
