@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import settings from './settings.json';
 import { Run, seededRandom } from '../../core/game.ts';
 import { NO_INPUT } from '../../core/input.ts';
 import { COLS, ROWS, at, dropsAt, logic, wayTo } from './logic.ts';
@@ -45,5 +46,5 @@ test('finding water ends the well, and fewer digs give more points', () => {
   run.state.water = { col: 3, row: 0 };
   run.state.ground[3] = 'earth';
   run.step(a, 0.01);
-  expect(run.state).toMatchObject({ phase: 'found', score: 78 });
+  expect(run.state).toMatchObject({ phase: 'found', score: settings.wellPoints + settings.bonus - settings.digCost });
 });

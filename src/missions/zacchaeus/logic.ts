@@ -36,7 +36,7 @@ export interface ZacchaeusState extends BaseState {
 /** The branch on which x lies, or undefined. On the trunk every branch will do. */
 export const branchAt = (tree: Row[], row: number, x: number) => tree[row]?.branches.find(({ side, length }) => (x - TRUNK) * side >= -THICK && (x - TRUNK) * side <= length);
 export const leavesOf = ({ side, leaves }: Branch) => (leaves === null ? null : TRUNK + side * leaves);
-export const canClimb = ({ tree }: Pick<ZacchaeusState, 'tree'>, row: number, x: number) => Boolean(tree[row + 1]) && Math.abs(x - tree[row + 1].twig) < 26;
+export const canClimb = ({ tree }: Pick<ZacchaeusState, 'tree'>, row: number, x: number) => Boolean(tree[row + 1]) && Math.abs(x - tree[row + 1].twig) < 40;
 
 /** Each twig hangs somewhere else, so he has to walk along every branch. */
 function growTree(random: () => number): Row[] {
