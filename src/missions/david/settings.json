@@ -1,0 +1,22 @@
+{
+  "sheep": 8,
+  "seconds": 105,
+  "speed": 225,
+  "sheepSpeed": 62,
+  "callReach": 210,
+  "straySeconds": [5.5, 3.6],
+  "raids": [
+    { "at": 14, "kind": "lion" },
+    { "at": 40, "kind": "lion" },
+    { "at": 64, "kind": "bear" },
+    { "at": 86, "kind": "bear" }
+  ],
+  "raiderSpeed": 105,
+  "carrySpeed": 58,
+  "reach": 74,
+  "backPoints": 5,
+  "rescuePoints": 40,
+  "rescueLosesPerSecond": 4,
+  "threeStarsFrom": 210,
+  "twoStarsFrom": 120
+}
