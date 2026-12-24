@@ -32,7 +32,6 @@ const active = Object.entries(found)
   .filter(({ name }) => isOn(name))
   .sort((a, b) => place(a.name) - place(b.name));
 
-export const extraNames = Object.keys(found).map((path) => path.split('/')[2]);
 export const extraScenes = active.flatMap(({ extra }) => extra.scenes ?? []);
 
 /** Lets all extras build their part of a screen, and returns one function that moves them. */
