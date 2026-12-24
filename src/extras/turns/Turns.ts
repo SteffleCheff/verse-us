@@ -90,6 +90,6 @@ export class Turns extends Phaser.Scene {
     if (match.turn < 3) return go(this, 'Play', { mission: this.mission, skipDemo: match.turn === 2 });
     const [one, two] = match.results;
     match.turn = 0;
-    go(this, 'Result', { mission: this.mission, score: one.score + two.score, stars: Math.max(one.stars, two.stars), together: true, factOnly: true });
+    go(this, 'Result', { mission: this.mission, score: one.score + two.score, stars: Math.max(one.stars, two.stars), together: [one.score, two.score], factOnly: true });
   }
 }

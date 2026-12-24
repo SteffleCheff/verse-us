@@ -11,5 +11,7 @@
   "dayPoints": 10,
   "firstTryPoints": 5,
   "greetPoints": 5,
-  "threeStarsFrom": 85
+  "threeStarsFrom": 85,
+  "seconds": 170,
+  "timePoints": 100
 }

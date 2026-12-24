@@ -1,4 +1,4 @@
-import { clamp, emit, tell, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, tell, waitPoints, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export const ROW = 100;
@@ -164,7 +164,7 @@ function slip(state: ZacchaeusState) {
 
 /** He pushes the last leaves aside and can see the road. */
 function finish(state: ZacchaeusState) {
-  state.score += Math.round(settings.timePoints * Math.max(0, 1 - state.time / settings.seconds));
+  state.score += waitPoints(settings.timePoints, state.time, settings.seconds);
   state.stars = state.score >= settings.threeStarsFrom ? 3 : state.score >= settings.twoStarsFrom ? 2 : 1;
   state.done = true;
   state.hint = null;

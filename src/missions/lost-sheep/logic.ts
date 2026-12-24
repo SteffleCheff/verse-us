@@ -1,4 +1,4 @@
-import { clamp, distance, emit, nearest, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, distance, emit, nearest, tell, waitPoints, walk, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export interface Place {
@@ -91,6 +91,8 @@ function goHome(state: SheepState) {
   state.hint = { key: 'hint.home' };
   if (state.shepherd.x > HOME.x + 120) return;
   state.stars = state.score >= settings.threeStarsFrom ? 3 : 2;
+  // The sheep should not be alone for long.
+  state.score += waitPoints(settings.timePoints, state.time, settings.seconds);
   state.done = true;
   emit(state, { sound: 'success', type: 'home', x: state.shepherd.x, y: state.shepherd.y - 60, effect: 'heart' });
   tell(state, 'ending', 11);

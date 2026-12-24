@@ -1,4 +1,4 @@
-import { clamp, distance, emit, nearest, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, distance, emit, nearest, tell, waitPoints, walk, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export type Food = 'bread' | 'fish';
@@ -90,6 +90,8 @@ function collect(state: BreadState, pressed: boolean) {
     state.idle = 0;
     emit(state, { sound: 'wood', x: STORE.x, y: STORE.y - 60, effect: 'sparkle', text: `+${points}` });
     if (state.brought < settings.baskets) return;
+    // Hungry people should not wait long.
+    state.score += waitPoints(settings.timePoints, state.time, settings.seconds);
     state.stars = 3;
     state.done = true;
     tell(state, 'ending', 9);

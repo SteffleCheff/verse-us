@@ -41,7 +41,6 @@ export class Helper extends Phaser.Scene {
     this.row = data.row ?? 0;
     this.lastY = this.held = 0;
     this.rows = [
-      { key: 'group', hold: true, act: () => this.newGroup() },
       { key: 'volume', value: () => `${Math.round(saved.volume * 100)} %`, act: () => this.louder() },
       { key: 'language', value: () => t('language.name'), act: () => this.nextLanguage() },
       { key: 'games', act: () => go(this, 'HelperGames') },
@@ -51,7 +50,7 @@ export class Helper extends Phaser.Scene {
             { key: 'slow', value: () => onOff(saved.slow), act: () => save({ slow: !saved.slow }) },
           ]
         : []),
-      { key: 'scores', hold: true, act: () => save({ best: {}, scores: {} }) },
+      { key: 'scores', hold: true, act: () => save({ scores: {} }) },
     ];
     const g = this.add.graphics();
     drawPanel(g, 480, 246, 760, 456, { cut: 18 });
@@ -111,11 +110,6 @@ export class Helper extends Phaser.Scene {
 
   private y(row: number) {
     return TOP + 22 + row * GAP;
-  }
-
-  private newGroup() {
-    save({ album: [] });
-    go(this, 'Title');
   }
 
   private louder() {

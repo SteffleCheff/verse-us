@@ -17,5 +17,7 @@
   "lookPoints": 10,
   "unseenPoints": 5,
   "threeStarsUpTo": 1,
-  "twoStarsUpTo": 4
+  "twoStarsUpTo": 4,
+  "seconds": 180,
+  "timePoints": 100
 }

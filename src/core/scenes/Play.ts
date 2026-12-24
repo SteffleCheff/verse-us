@@ -6,7 +6,7 @@ import { showResult } from '../extras.ts';
 import { t, translate } from '../i18n.ts';
 import { Edges, NO_INPUT, input, type Controls } from '../input.ts';
 import { botOf, logicOf, missionById, viewOf, type MissionInfo } from '../missions.ts';
-import { saveBest, saved } from '../storage.ts';
+import { saved } from '../storage.ts';
 import { UI } from '../palette.ts';
 import { arrive, drawPanel, drawnStick, go, label, leaving, panel, roundButton } from '../ui.ts';
 import type { MissionView } from '../view.ts';
@@ -158,7 +158,7 @@ export class Play extends Phaser.Scene {
       const friend = !this.demo && !run.state.story && needsFriend(run.state);
       const controls = this.demo || bot || friend ? this.edges.next(this.bot(run.state, this.demo)) : real;
       if (this.demo) this.showStick(controls);
-      run.step(controls, STEP);
+      run.step(controls, STEP, friend);
       run.state.events.forEach((event) => this.happen(event));
       if ((controls.aHit && run.state.hint?.button !== 'a') || (controls.bHit && run.state.hint?.button !== 'b')) this.jumpHint();
       // A press counts for one step only, also when the computer is slow.
@@ -298,9 +298,9 @@ export class Play extends Phaser.Scene {
   private finish(seconds: number) {
     this.closing += seconds;
     if (this.closing < 0.5) return;
-    const { score, stars } = this.run!.state;
-    const result = { score: Math.round(score), stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
-    saveBest(this.mission.id, result);
+    const { score, state } = this.run!;
+    const { stars } = state;
+    const result = { score, stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
     showResult(this, { mission: this.mission.id, ...result });
   }
 }

@@ -60,8 +60,10 @@ function pour(state: OilState, jar: Jar, holding: boolean, seconds: number) {
   jar.full = true;
   state.pouring = false;
   if (jar.level >= settings.drip) return;
-  state.score += settings.exactPoints;
-  emit(state, { sound: 'collect', x: jar.x, y: jar.y - 50, effect: 'sparkle', text: `+${settings.exactPoints}` });
+  // The nearer to the rim, the better.
+  const exact = Math.round(settings.exactPoints * (1 - Math.abs(1 - jar.level) / (1 - settings.enough + 0.02)));
+  state.score += exact;
+  emit(state, { sound: 'collect', x: jar.x, y: jar.y - 50, effect: 'sparkle', text: `+${exact}` });
 }
 
 function moveBrother(state: OilState, seconds: number) {
