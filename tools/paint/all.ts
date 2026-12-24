@@ -3,4 +3,5 @@ import './ruth.ts';
 import './lost-sheep.ts';
 import './elia.ts';
 import './gideon.ts';
+import './noah.ts';
 console.log('All pictures are painted.');

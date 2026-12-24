@@ -2,13 +2,31 @@
   "id": "noah",
   "number": 1,
   "difficulty": "leicht",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Genesis 7",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "calm",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.animals",
+      "scripture": "Genesis 7:2, 9"
+    },
+    {
+      "textKey": "fact.family",
+      "scripture": "Genesis 7:7, 13"
+    },
+    {
+      "textKey": "fact.door",
+      "scripture": "Genesis 7:16"
+    }
+  ],
+  "inventedForGameplay": [
+    "Noah führt die Tiere in einer Reihe",
+    "Das Naschen und das Rufen",
+    "Welche sechs Tierarten zu sehen sind",
+    "Die Punkte"
+  ]
 }
