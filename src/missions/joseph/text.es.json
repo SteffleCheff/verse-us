@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "José guarda grano",
+  "subtitle": "¡Apila!",
+  "description": "¡Llena los graneros en los siete años buenos!",
+  "how": "¡Completa filas sin dejar huecos!",
+  "demo.stick": "Mover",
+  "demo.a": "A: Girar",
+  "demo.b": "B: Soltar",
+  "intro": "En Egipto habrá siete años buenos y después siete años de hambre. José manda reunir grano. ¡Ayuda a guardarlo!",
+  "hint.turn": "Girar",
+  "hint.drop": "Soltar",
+  "year": "Año {year} de {years}",
+  "hint.high": "¡Muy alto! Los ayudantes ordenan.",
+  "ending": "Los siete años buenos terminaron y los graneros están llenos. Cuando llega el hambre, José los abre. Así hay pan en Egipto.",
+  "fact.sand": "José reunió tanto grano que ya no se podía medir. Era como la arena del mar.",
+  "fact.opens": "Cuando la gente tuvo hambre, José abrió los graneros y les vendió grano.",
+  "fact.lands": "Gente de muchos países fue a Egipto para comprarle grano a José."
+}
