@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Gathering manna",
+  "subtitle": "Just enough!",
+  "description": "Each morning, gather just as much as your family needs!",
+  "how": "Fill every square, but no more. Then off to the tent!",
+  "demo.stick": "Walk",
+  "demo.a": "A: Gather",
+  "demo.b": "B: Put back",
+  "intro": "The Israelites are hungry in the wilderness. Jehovah gives them bread from heaven: manna! Each one should gather as much as he needs.",
+  "day": "Day {day}",
+  "double": "The sixth day: Today everyone gathers twice as much, because tomorrow is a day of rest.",
+  "shared": "The neighbors share with you!",
+  "hint.search": "Look for white flakes!",
+  "hint.take": "Gather manna",
+  "hint.back": "Too much! Put some back.",
+  "hint.home": "Just enough! Bring it to the tent.",
+  "ending": "On the seventh day there is no manna, and everyone rests. Jehovah made sure that everyone has enough.",
+  "fact.taste": "Manna was white and tasted like cakes with honey.",
+  "fact.enough": "When they measured it, no one had too much and no one had too little.",
+  "fact.rest": "On the sixth day everyone gathered twice as much. On the seventh day there was no manna."
+}

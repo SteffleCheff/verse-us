@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "The widow's oil",
+  "subtitle": "Up to the rim!",
+  "description": "Bring empty jars and fill them with oil!",
+  "how": "Hold A to pour and let go at the rim!",
+  "demo.stick": "Walk",
+  "demo.a": "A: Take, pour",
+  "demo.b": "B: Call brother",
+  "intro": "This woman's husband has died, and she has debts. She has only one jar of oil. Elisha says: Borrow many empty jars!",
+  "hint.jars": "Get an empty jar!",
+  "hint.take": "Take the jar",
+  "hint.mother": "Bring it to your mother!",
+  "hint.wait": "Fill the other jar first!",
+  "hint.put": "Put down",
+  "hint.pour": "Hold until the oil reaches the rim!",
+  "hint.brother": "Call your brother: he carries it!",
+  "hint.home": "Put it with the full jars!",
+  "ending": "No empty jar is left, and the oil stops flowing. This miracle came from God! Now she can pay her debts.",
+  "fact.jars": "The oil kept flowing until there were no empty jars left. Then it stopped.",
+  "fact.debt": "The woman sold the oil and paid her debts. She and her sons could live on what was left."
+}

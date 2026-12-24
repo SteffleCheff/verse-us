@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "El aceite de la viuda",
+  "subtitle": "¡Hasta el borde!",
+  "description": "¡Trae vasijas vacías y llénalas de aceite!",
+  "how": "¡Mantén A para verter y suelta en el borde!",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Coger, verter",
+  "demo.b": "B: Llamar al hermano",
+  "intro": "El esposo de esta mujer murió, y ella tiene deudas. Solo tiene una vasija de aceite. Eliseo dice: ¡pide prestadas muchas vasijas vacías!",
+  "hint.jars": "¡Trae una vasija vacía!",
+  "hint.take": "Coger la vasija",
+  "hint.mother": "¡Llévala a tu madre!",
+  "hint.wait": "¡Primero llena la otra vasija!",
+  "hint.put": "Dejar",
+  "hint.pour": "¡Mantén hasta que el aceite llegue al borde!",
+  "hint.brother": "¡Llama a tu hermano: él la lleva!",
+  "hint.home": "¡Ponla con las vasijas llenas!",
+  "ending": "Ya no queda ninguna vasija vacía, y el aceite deja de salir. ¡Este milagro vino de Dios! Ahora puede pagar sus deudas.",
+  "fact.jars": "El aceite siguió saliendo hasta que no quedaron vasijas vacías. Entonces dejó de salir.",
+  "fact.debt": "La mujer vendió el aceite y pagó sus deudas. Con lo que quedó pudo vivir con sus hijos."
+}

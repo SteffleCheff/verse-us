@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "L'olio della vedova",
+  "subtitle": "Fino all'orlo!",
+  "description": "Porta i vasi vuoti e riempili d'olio!",
+  "how": "Tieni premuto A per versare e lascia all'orlo!",
+  "demo.stick": "Cammina",
+  "demo.a": "A: Prendi, versa",
+  "demo.b": "B: Chiama il fratello",
+  "intro": "Il marito di questa donna è morto e lei ha dei debiti. Ha solo un vaso d'olio. Eliseo dice: prendi in prestito molti vasi vuoti!",
+  "hint.jars": "Prendi un vaso vuoto!",
+  "hint.take": "Prendi il vaso",
+  "hint.mother": "Portalo a tua madre!",
+  "hint.wait": "Prima riempi l'altro vaso!",
+  "hint.put": "Posa",
+  "hint.pour": "Tieni premuto finché l'olio arriva all'orlo!",
+  "hint.brother": "Chiama tuo fratello: lo porta lui!",
+  "hint.home": "Mettilo con i vasi pieni!",
+  "ending": "Non c'è più nessun vaso vuoto e l'olio smette di scorrere. Questo miracolo veniva da Dio! Ora può pagare i suoi debiti.",
+  "fact.jars": "L'olio continuò a scorrere finché non ci furono più vasi vuoti. Poi si fermò.",
+  "fact.debt": "La donna vendette l'olio e pagò i suoi debiti. Con il resto poté vivere insieme ai suoi figli."
+}

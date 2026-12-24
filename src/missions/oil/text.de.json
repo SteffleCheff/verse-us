@@ -1,0 +1,22 @@
+{
+  "translationChecked": true,
+  "title": "Das Öl der Witwe",
+  "subtitle": "Bis zum Rand!",
+  "description": "Bring leere Gefäße und fülle sie mit Öl!",
+  "how": "Halte A zum Gießen und lass am Rand los!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Nehmen, gießen",
+  "demo.b": "B: Bruder rufen",
+  "intro": "Der Mann dieser Frau ist gestorben, und sie hat Schulden. Sie hat nur einen Krug Öl. Elisa sagt: Leih dir viele leere Gefäße!",
+  "hint.jars": "Hol ein leeres Gefäß!",
+  "hint.take": "Gefäß nehmen",
+  "hint.mother": "Bring es zu deiner Mutter!",
+  "hint.wait": "Erst das andere Gefäß füllen!",
+  "hint.put": "Hinstellen",
+  "hint.pour": "Halten, bis das Öl am Rand ist!",
+  "hint.brother": "Bruder rufen: Er trägt es weg!",
+  "hint.home": "Stell es zu den vollen Gefäßen!",
+  "ending": "Kein leeres Gefäß ist mehr da, und das Öl hört auf zu fließen. Dieses Wunder kam von Gott! Jetzt kann sie ihre Schulden bezahlen.",
+  "fact.jars": "Das Öl floss, bis kein leeres Gefäß mehr da war. Dann hörte es auf.",
+  "fact.debt": "Die Frau verkaufte das Öl und bezahlte ihre Schulden. Vom Rest konnte sie mit ihren Söhnen leben."
+}

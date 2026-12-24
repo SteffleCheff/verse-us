@@ -1,0 +1,10 @@
+{
+  "speed": 210,
+  "reach": 58,
+  "seconds": { "small": 1.3, "medium": 1.9, "large": 2.7 },
+  "enough": 0.86,
+  "drip": 1.12,
+  "brotherSpeed": 170,
+  "points": 10,
+  "exactPoints": 10
+}

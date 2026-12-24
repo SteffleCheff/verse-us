@@ -1,0 +1,24 @@
+{
+  "id": "manna",
+  "number": 15,
+  "difficulty": "mittel",
+  "status": "playable",
+  "origin": "idea",
+  "scripture": "Exodus 16",
+  "storyChecked": false,
+  "artStatus": "drawn",
+  "artChecked": false,
+  "music": "work",
+  "facts": [
+    { "textKey": "fact.taste", "scripture": "Exodus 16:31" },
+    { "textKey": "fact.enough", "scripture": "Exodus 16:18" },
+    { "textKey": "fact.rest", "scripture": "Exodus 16:22, 26" }
+  ],
+  "inventedForGameplay": [
+    "Das Kind und seine Familie",
+    "Die genaue Zahl der Felder im Krug",
+    "Etwas zurücklegen, wenn es zu viel ist",
+    "Dass die Nachbarn teilen, wenn die Sonne schneller war",
+    "Die Punkte"
+  ]
+}

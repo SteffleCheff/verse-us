@@ -1,0 +1,22 @@
+{
+  "translationChecked": true,
+  "title": "Manna sammeln",
+  "subtitle": "Genau genug!",
+  "description": "Sammle am Morgen genau so viel, wie deine Familie braucht!",
+  "how": "Fülle alle Felder, aber nicht mehr. Dann ab zum Zelt!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Sammeln",
+  "demo.b": "B: Zurücklegen",
+  "intro": "Die Israeliten haben in der Wüste Hunger. Jehova gibt ihnen Brot vom Himmel: das Manna! Jeder soll so viel sammeln, wie er braucht.",
+  "day": "{day}. Tag",
+  "double": "Der sechste Tag: Heute sammeln alle doppelt so viel, denn morgen ist Ruhetag.",
+  "shared": "Die Nachbarn teilen mit euch!",
+  "hint.search": "Such weiße Flocken!",
+  "hint.take": "Manna aufheben",
+  "hint.back": "Zu viel! Leg etwas zurück.",
+  "hint.home": "Genau genug! Bring es zum Zelt.",
+  "ending": "Am siebten Tag liegt kein Manna da, und alle ruhen sich aus. Jehova hat dafür gesorgt, dass jeder genug hat.",
+  "fact.taste": "Manna war weiß und schmeckte wie Kuchen mit Honig.",
+  "fact.enough": "Beim Abmessen hatte niemand zu viel und niemand zu wenig.",
+  "fact.rest": "Am sechsten Tag sammelten alle doppelt so viel. Am siebten Tag gab es kein Manna."
+}
