@@ -2,5 +2,18 @@
   "translationChecked": true,
   "title": "Noah",
   "subtitle": "Alle an Bord!",
-  "description": "Die Tiere sind da! Führe sie in die Arche."
+  "description": "Die Tiere sind da! Führe sie in die Arche.",
+  "how": "Führe die Tiere zur Rampe!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Mitnehmen",
+  "demo.b": "B: Rufen",
+  "intro": "Die Tiere kommen zu Noah, männlich und weiblich. Führe sie in die Arche!",
+  "hint.lead": "Tiere mitnehmen",
+  "hint.ramp": "Führe sie zur Rampe!",
+  "hint.call": "Rufen: Komm mit!",
+  "days": "7 Tage",
+  "ending": "Alle sind in der Arche, auch Noah und seine Familie. Jehova schließt die Tür.",
+  "fact.animals": "Von den reinen Tieren nahm Noah sieben von jeder Art mit, von den unreinen zwei. Sie kamen von selbst zu ihm.",
+  "fact.family": "Acht Menschen gingen in die Arche: Noah, seine Frau, ihre drei Söhne und deren Frauen.",
+  "fact.door": "Als alle in der Arche waren, schloss Jehova die Tür."
 }
