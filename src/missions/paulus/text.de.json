@@ -2,5 +2,18 @@
   "translationChecked": true,
   "title": "Paulus",
   "subtitle": "Alle an Land!",
-  "description": "Bring alle auf den Planken sicher an den Strand!"
+  "description": "Bring alle auf den Planken sicher an den Strand!",
+  "how": "Halte die Planke gerade und lenk sie zum Strand!",
+  "demo.stick": "Lehnen, lenken",
+  "demo.a": "A: Paddeln",
+  "demo.b": "B: Festhalten",
+  "intro": "Das Schiff sitzt fest und zerbricht. Paulus hat gesagt: Alle werden gerettet! 276 Menschen müssen an Land.",
+  "counter": "An Land: {count} von 276",
+  "hint.hold": "Festhalten!",
+  "hint.lean": "Lehn dich zur anderen Seite!",
+  "hint.paddle": "Paddeln",
+  "hint.climb": "Wieder hochklettern!",
+  "ending": "Alle 276 sind sicher an Land! Die Leute auf Malta sind sehr freundlich und machen ein Feuer.",
+  "fact.all": "Das Schiff ging kaputt, aber alle Menschen kamen sicher an Land.",
+  "fact.kind": "Die Leute auf Malta waren sehr freundlich. Sie machten ein Feuer, weil es regnete und kalt war."
 }

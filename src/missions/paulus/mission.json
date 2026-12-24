@@ -2,13 +2,27 @@
   "id": "paulus",
   "number": 10,
   "difficulty": "schwer",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Acts 27",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "run",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.all",
+      "scripture": "Acts 27:44"
+    },
+    {
+      "textKey": "fact.kind",
+      "scripture": "Acts 28:2"
+    }
+  ],
+  "inventedForGameplay": [
+    "Fünf Fahrten mit gleich großen Gruppen",
+    "Auf welcher Planke Paulus war",
+    "Das Lenken und Paddeln der Planken",
+    "Fässer und Balken im Wasser"
+  ]
 }
