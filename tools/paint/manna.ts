@@ -1,6 +1,4 @@
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
-import { looks } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { ground, hills, rock, sky } from './scenery.ts';
 
 const ART = 'src/missions/manna/art';
@@ -61,29 +59,4 @@ saveSheet(
       return c;
     }),
   ),
-);
-
-saveCard(
-  'manna',
-  cardFramesOf((c, frame) => {
-    sky(c, 36, morning, 6);
-    c.ellipse(132, 13, 9, 9, '#FFF0A0').ellipse(132, 13, 7, 7, '#FFFFFF');
-    hills(c, 34, 14, ['#A5789A', '#C598A8', '#DDB8B4'], 5, 48);
-    ground(c, 38, 74, sand, 4, 0.07);
-    tent(c, 86, 46, 30, 22, C.teal[2]);
-    tent(c, 116, 44, 26, 18, C.blue[2]);
-    tent(c, 142, 48, 34, 24, C.red[2]);
-    for (const [x, y, size] of [[82, 58, 2], [104, 53, 1], [148, 60, 2], [124, 68, 3], [92, 71, 2]] as const) flakes(c, x, y, size, x);
-    if (frame !== 3) c.rect(80 + frame * 22, 54 + frame * 5, 1, 5, '#FFFFFF').rect(78 + frame * 22, 56 + frame * 5, 5, 1, '#FFFFFF');
-    portrait(c, 38, 42, looks.sister, {
-      blink: frame === 2,
-      hand: [19, 11],
-      otherHand: [23, 6],
-      hold: (p, x, y) => {
-        p.ellipse(x + 3, y - 4, 13, 6, C.wood[1]).ellipse(x + 3, y - 6, 11, 4, '#D8DCE8');
-        for (let i = 0; i < 9; i++) p.rect(x - 6 + i * 2, y - 9 + (i % 3), 3, 2, '#FFFFFF');
-        p.rect(x - 9, y - 3, 25, 3, C.wood[3]).rect(x - 8, y, 23, 5, C.wood[2]).rect(x - 5, y + 2, 17, 1, C.wood[1]);
-      },
-    });
-  }),
 );

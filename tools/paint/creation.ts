@@ -1,7 +1,6 @@
 import { animals, beast, bird, fish } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, personFrames } from './people.ts';
-import { cardFramesOf } from './portrait.ts';
 import { bush, cloud, ground, hills, sky, stones, tree, water } from './scenery.ts';
 
 const ART = 'src/missions/creation/art';
@@ -171,34 +170,3 @@ function whale(lift: number) {
   return c;
 }
 saveSheet(ART, 'whale', [whale(0), whale(1)]);
-
-saveCard(
-  'creation',
-  cardFramesOf((c, frame) => {
-    dayAndEvening(c, 34, 88);
-    brightSun(c, 20, 13, 6);
-    moon(c, 138, 11, 5);
-    cloud(c, 44 + frame, 9, 24);
-    const sea = new Canvas(156, 74);
-    water(sea, 32, 60, 5, C.sky, frame * 3);
-    c.draw(sea, 0, 0);
-    const land = new Canvas(156, 74);
-    ground(land, 30, 74, grass, 9, 0.08);
-    for (let x = 0; x < 156; x++) {
-      const top = Math.round(31 + 19 / (1 + Math.exp(-(x - 62) / 8)) + Math.sin(x / 9));
-      for (let y = top; y < 74; y++) c.px(x, y, y < top + 2 && x > 44 ? C.stone[4] : land.get(x, y));
-    }
-    tree(c, 12, 46, 28, 3);
-    tree(c, 34, 42, 20, 6);
-    for (const [x, y] of [[8, 30], [15, 27], [19, 33], [32, 28], [38, 30]]) c.rect(x, y, 2, 2, '#E8705A');
-    flowers(c, 56, 72, 26, 6);
-    c.draw(whale(frame % 2), 92, 26 - (frame === 1 ? 1 : 0));
-    c.draw(bird(frame % 3), 60, 12 + (frame % 2)).draw(bird((frame + 1) % 3), 80, 6);
-    c.draw(fish(0), 78, [40, 35, 33, 38][frame]);
-    const put = (name: keyof typeof animals, x: number, bottom: number, flip = false, move = 0) => c.draw(beast(animals[name], move), x, bottom - animals[name].h, flip);
-    put('elephant', 30, 66, false, frame === 2 ? 1 : 0);
-    put('gazelle', 102, 68, true, frame === 1 ? 1 : 0);
-    put('rabbit', 130, 71, true, frame === 3 ? 1 : 0);
-    put('rabbit', 20, 71, false, frame === 0 ? 1 : 0);
-  }),
-);

@@ -1,7 +1,5 @@
-import { frog } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, personFrames } from './people.ts';
-import { cardFramesOf } from './portrait.ts';
 
 const ART = 'src/missions/frogs/art';
 const lime = ['#B08A5A', '#D9B97F', '#EFD8A2', '#FBEFC9'];
@@ -91,49 +89,3 @@ function column(c: Canvas, x: number, y0: number, y1: number, w = 20) {
 }
 saveSheet(ART, 'servant', personFrames({ ...looks.servant, item: (c, x, y) => c.line(x, y - 4, x + 4, y + 10, C.wood[3]).poly([[x + 2, y + 9], [x + 7, y + 8], [x + 10, y + 16], [x + 2, y + 16]], C.barley[2]).line(x + 4, y + 10, x + 5, y + 15, C.barley[1]) }));
 
-/** One big round frog, close up. */
-function bigFrog(c: Canvas, x: number, y: number, blink: boolean, puff: number) {
-  const f = new Canvas(156, 74);
-  const [g0, g1, g2, g3, g4] = C.green;
-  f.ellipse(x, y, 29 + puff, 19, g2).ellipse(x - 24, y + 11, 11, 8, g2).ellipse(x + 24, y + 11, 11, 8, g2).ellipse(x, y - 13, 21, 11, g2);
-  f.ellipse(x - 12, y - 24, 8, 8, g2).ellipse(x + 12, y - 24, 8, 8, g2);
-  f.on([g2], (p) => {
-    p.ellipse(x - 8, y - 16, 14, 6, g3).ellipse(x - 14, y - 28, 5, 3, g4).ellipse(x + 10, y - 28, 5, 3, g4).ellipse(x - 26, y + 7, 7, 3, g3).ellipse(x + 22, y + 7, 7, 3, g3);
-    p.ellipse(x + 4, y + 9, 22, 12, '#C9DE8A').ellipse(x, y + 6, 18, 8, '#E3EFB0');
-    p.rect(x + 25, y - 8, 6, 20, g1).rect(x - 20, y - 6, 4, 3, g1).rect(x - 25, y - 1, 4, 3, g1).rect(x + 19, y - 5, 4, 3, g1);
-  });
-  for (const side of [-12, 12]) {
-    if (blink) f.rect(x + side - 5, y - 24, 11, 2, g0);
-    else f.ellipse(x + side, y - 24, 5.5, 5.5, C.line).rect(x + side - 3, y - 28, 3, 3, '#FFFFFF').rect(x + side + 2, y - 22, 2, 2, '#8FA8C8');
-  }
-  f.line(x - 14, y - 8, x - 7, y - 5, g0).line(x - 7, y - 5, x + 7, y - 5, g0).line(x + 7, y - 5, x + 14, y - 8, g0).rect(x - 3, y - 14, 1, 1, g0).rect(x + 3, y - 14, 1, 1, g0);
-  for (const side of [-1, 1]) for (let i = 0; i < 3; i++) f.ellipse(x + side * (20 + i * 5), y + 19, 3, 2, g3);
-  c.draw(f.outline(), 0, 0);
-}
-saveCard(
-  'frogs',
-  cardFramesOf((c, frame) => {
-    c.rect(0, 0, 156, 74, lime[2]);
-    const random = randomFrom(3);
-    for (let i = 0; i < 80; i++) c.rect(random() * 156, 12 + random() * 40, 3 + random() * 6, 1, random() < 0.5 ? lime[1] : lime[3]);
-    c.rect(0, 0, 156, 3, paints[0]);
-    frieze(c, 0, 156, 3);
-    c.rect(116, 18, 30, 24, paints[1]).rect(118, 20, 26, 20, '#57B9F2').rect(118, 33, 26, 7, C.green[2]).rect(130, 20, 2, 20, C.wood[1]);
-    column(c, 98, 0, 56, 12);
-    c.rect(0, 50, 156, 24, '#D3975F').rect(0, 50, 156, 1, '#9A643A');
-    for (let x = 0; x < 156; x += 22) c.rect(x, 50, 1, 24, '#9A643A');
-    // Oven at the back left, trough on the right, the bed in front.
-    c.poly([[4, 52], [6, 32], [18, 22], [30, 32], [32, 52]], '#B0673C').ellipse(18, 44, 6, 6, '#2A120A').ellipse(18, 48, 4, 2, '#F6A53A');
-    c.poly([[110, 52], [152, 52], [148, 64], [114, 64]], C.wood[2]).rect(110, 51, 43, 2, C.wood[4]).ellipse(131, 51, 15, 3, '#F3E3C0');
-    c.rect(0, 60, 104, 14, C.purple[2]).rect(0, 60, 104, 3, C.purple[3]).rect(0, 72, 104, 2, C.gold[2]);
-    for (let x = 8; x < 104; x += 14) c.line(x, 63, x - 2, 71, C.purple[1]);
-    const small = (x: number, y: number, k: number) => c.draw(frog((frame + k) % 4 === 0 ? 1 : 0), x, y - ((frame + k) % 4 === 0 ? 2 : 0), k % 2 === 1);
-    small(8, 14, 0);
-    small(122, 38, 1);
-    small(138, 40, 2);
-    small(112, 60, 3);
-    small(86, 48, 2);
-    small(2, 48, 1);
-    bigFrog(c, 58, 50, frame === 2, frame % 2);
-  }),
-);

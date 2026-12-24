@@ -1,6 +1,5 @@
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, person } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
 import { bush, cloud, ground, hills, rock, sky, water } from './scenery.ts';
 
 const ART = 'src/missions/paulus/art';
@@ -119,33 +118,5 @@ saveSheet(
     for (let y = 0; y < 21; y++) for (let x = 0; x < 24; x++) c.px(x, y, whole.get(x, y));
     for (let i = 0; i < 5; i++) c.rect(i * 5, 19 + (i % 2), 5, 3, i % 2 ? sea[3] : '#FFFFFF');
     return c;
-  }),
-);
-
-saveCard(
-  'paulus',
-  cardFramesOf((c, frame) => {
-    sky(c, 30, gray, 4);
-    cloud(c, 14 + frame, 9, 36, '#E4E9ED', '#A3AEBC');
-    cloud(c, 104 - frame, 14, 40, '#E4E9ED', '#A3AEBC');
-    const s = new Canvas(156, 74);
-    water(s, 28, 74, 6, sea, frame * 3);
-    const small = new Canvas(110, 76);
-    wreck(small, 0, 70);
-    c.draw(s, 0, 0);
-    // The ship lies far behind, so every second point is enough.
-    for (let y = 0; y < 76; y += 2) for (let x = 0; x < 110; x += 2) if (small.get(x, y)) c.px(100 + x / 2, y / 2 - 2, small.get(x, y));
-    for (let x = 0; x < 60; x++) c.rect(x, 56 + Math.sin(x / 7) * 2 + x * 0.24, 1, 20, x % 9 < 4 ? sand[3] : sand[2]);
-    const swimmer = person({ ...looks.servant }, { bob: 0, front: [2, 0], back: [-3, 0], hand: [8, 0], bend: 0 });
-    for (const [x, y, k] of [[128, 38, 1], [84, 32, 2]]) {
-      const lift = (frame + k) % 4 === 0 ? 1 : 0;
-      for (let j = 0; j < 20; j++) for (let i = 0; i < 24; i++) if (swimmer.get(i, j)) c.px(x + 23 - i, y + j + lift, swimmer.get(i, j));
-      c.line(x - 14, y + 20 + lift, x + 20, y + 18 + lift, C.wood[3], 3).line(x - 14, y + 22 + lift, x + 20, y + 20 + lift, C.wood[0]);
-      for (let i = 0; i < 6; i++) c.rect(x - 12 + i * 6, y + 22 + (i % 2), 5, 1, '#FFFFFF');
-    }
-    portrait(c, 100, 47, { ...looks.man, robe: C.olive, scarf: undefined, hair: C.night }, { flip: true, hand: [18, 1], blink: frame === 3 });
-    portrait(c, 44, 34, looks.paul, { blink: frame === 1, hand: [27, 10] });
-    c.line(74, 70, 128, 60, C.wood[3], 6).line(74, 67, 128, 57, C.wood[4], 1).line(74, 73, 128, 63, C.wood[0], 1);
-    for (let i = 0; i < 26; i++) c.rect(((i * 13 + frame * 2) % 104) + 54, 69 + (i % 3) * 2, 6, 1, i % 2 ? '#FFFFFF' : sea[3]);
   }),
 );

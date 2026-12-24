@@ -1,6 +1,5 @@
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
-import { looks, personFrames, type Look } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
+import { personFrames, type Look } from './people.ts';
 import { bush, cloud, ground, hills, house, palm, sky } from './scenery.ts';
 
 const ART = 'src/missions/zacchaeus/art';
@@ -89,27 +88,3 @@ saveSheet(ART, 'twig', [0].map(() => {
   return c.outline();
 }));
 saveSheet(ART, 'zacchaeus', personFrames(zacchaeus));
-
-saveCard(
-  'zacchaeus',
-  cardFramesOf((c, frame) => {
-    sky(c, 52, C.sky, 8);
-    cloud(c, 104 + frame, 8, 36);
-    hills(c, 54, 14, ['#8E8FC4', '#A9A6D2', '#C4BEE0'], 6, 62);
-    ground(c, 58, 74, sand, 3, 0.07);
-    for (let i = 0; i < 4; i++) house(c, 84 + i * 20, 62, 17, 14 + (i % 2) * 5, i + 2);
-    // Many people wait at the road.
-    for (let i = 0; i < 14; i++) {
-      const [x, y] = [82 + i * 5.4, 64 + (i % 3) * 3 - ((i + frame) % 5 === 0 ? 1 : 0)];
-      c.rect(x, y, 4, 6, [C.red[2], C.teal[2], C.blue[2], C.linen[1], C.green[2]][i % 5]).rect(x + 1, y - 3, 2, 3, i % 2 ? C.linen[2] : C.brown[2]);
-    }
-    const tree = new Canvas(156, 74);
-    tree.rect(0, 0, 13, 74, bark[2]).rect(3, 0, 3, 74, bark[4]).rect(10, 0, 3, 74, bark[0]);
-    tree.poly([[8, 58], [80, 63], [80, 69], [8, 74]], bark[2]).line(8, 58, 80, 63, bark[4]).line(10, 72, 80, 69, bark[0]);
-    c.draw(tree.outline(), 0, 0);
-    portrait(c, 44, 42, { ...looks.man, robe: C.purple, scarf: C.teal }, { blink: frame === 2, hand: [20, -8] });
-    clump(c, 12, 8, 22, 12, 31);
-    clump(c, 60, 4, 34, 7, 32);
-    clump(c, 80, 26 + (frame % 2), 9, 12, 33);
-  }),
-);

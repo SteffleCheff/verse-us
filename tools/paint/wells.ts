@@ -1,7 +1,5 @@
-import { animals, beast } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, personFrames, type Look } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
 import { bush, cloud, ground, hills, rock, sky, tree } from './scenery.ts';
 
 const ART = 'src/missions/wells/art';
@@ -82,23 +80,3 @@ saveSheet(ART, 'drop', [0, 1].map((full) => {
   well(c, 23, 24);
   c.save(`${ART}/well.png`);
 }
-
-saveCard(
-  'wells',
-  cardFramesOf((c, frame) => {
-    sky(c, 34, C.sky, 8);
-    cloud(c, 90 + frame, 9, 34);
-    hills(c, 36, 16, ['#B98F6A', '#CFA880', '#E2C29C'], 6, 48);
-    ground(c, 42, 74, dry, 3, 0.07);
-    tent(c, 128, 46, 30);
-    c.draw(beast(animals.sheep, frame % 2), 66, 36);
-    c.draw(beast(animals.sheep, (frame + 1) % 2), 130, 44, true);
-    well(c, 106, 70);
-    if (frame % 2) c.rect(98, 55, 7, 1, C.sky[3]);
-    portrait(c, 36, 42, { ...looks.man, robe: C.purple }, {
-      blink: frame === 2,
-      hand: [22, 7],
-      hold: (p, x, y) => p.line(x + 1, y - 26, x + 1, y + 26, C.wood[3], 3).rect(x - 3, y + 20, 10, 12, '#A2A5B4').rect(x - 3, y + 20, 10, 2, '#C9CBD6'),
-    });
-  }),
-);

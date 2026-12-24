@@ -66,12 +66,13 @@ saveSheet(ART, 'ear', [ear(false), ear(true)]);
   c.outline(C.barley[0]).save(`${ART}/bundle.png`);
 }
 
-const basket = (fill: number) => {
-  const c = new Canvas(18, 18);
-  for (let i = 0; i < fill * 3; i++) c.line(9, 10, 4 + ((i * 5) % 11), 7 - fill + (i % 3), C.barley[2 + (i % 3)], 2);
-  c.poly([[2, 8], [16, 8], [14, 16], [4, 16]], C.wood[3]);
-  for (let y = 9; y < 16; y += 2) for (let x = 3 + (y % 4 ? 0 : 2); x < 15; x += 4) c.rect(x, y, 2, 1, C.wood[4]).rect(x + 2, y + 1, 2, 1, C.wood[2]);
-  c.rect(1, 8, 16, 2, C.wood[4]).rect(1, 9, 16, 1, C.wood[2]);
+const basket = (fill: number, k = 1) => {
+  const c = new Canvas(18 * k, 18 * k);
+  for (let i = 0; i < fill * 3; i++) c.line(9 * k, 10 * k, (4 + ((i * 5) % 11)) * k, (7 - fill + (i % 3)) * k, C.barley[2 + (i % 3)], 2 * k);
+  c.poly([[2 * k, 8 * k], [16 * k, 8 * k], [14 * k, 16 * k], [4 * k, 16 * k]], C.wood[3]);
+  for (let y = 9 * k; y < 16 * k; y += 2) for (let x = 3 * k + (y % 4 ? 0 : 2); x < 15 * k; x += 4) c.rect(x, y, 2, 1, C.wood[4]).rect(x + 2, y + 1, 2, 1, C.wood[2]);
+  c.rect(k, 8 * k, 16 * k, 2 * k, C.wood[4]).rect(k, 9 * k, 16 * k, k, C.wood[2]);
   return c.outline();
 };
-saveSheet(ART, 'basket', [0, 1, 2, 3, 4].map(basket));
+saveSheet(ART, 'basket', [0, 1, 2, 3, 4].map((fill) => basket(fill)));
+saveSheet(ART, 'basket-big', [0, 1, 2, 3, 4].map((fill) => basket(fill, 2)));
