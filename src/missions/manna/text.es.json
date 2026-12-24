@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Recoger el maná",
+  "subtitle": "¡Justo lo necesario!",
+  "description": "¡Recoge por la mañana justo lo que tu familia necesita!",
+  "how": "Llena todas las casillas, pero no más. ¡Luego a la tienda!",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Recoger",
+  "demo.b": "B: Devolver",
+  "intro": "Los israelitas tienen hambre en el desierto. Jehová les da pan del cielo: ¡el maná! Cada uno debe recoger lo que necesita.",
+  "day": "Día {day}",
+  "double": "El sexto día: hoy todos recogen el doble, porque mañana es día de descanso.",
+  "shared": "¡Los vecinos comparten con ustedes!",
+  "hint.search": "¡Busca copos blancos!",
+  "hint.take": "Recoger maná",
+  "hint.back": "¡Demasiado! Devuelve un poco.",
+  "hint.home": "¡Justo lo necesario! Llévalo a la tienda.",
+  "ending": "El séptimo día no hay maná, y todos descansan. Jehová se encargó de que cada uno tuviera suficiente.",
+  "fact.taste": "El maná era blanco y sabía a tortas con miel.",
+  "fact.enough": "Al medirlo, a nadie le sobró y a nadie le faltó.",
+  "fact.rest": "El sexto día todos recogieron el doble. El séptimo día no hubo maná."
+}

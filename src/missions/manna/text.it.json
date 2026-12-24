@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Raccogliere la manna",
+  "subtitle": "Quanto basta!",
+  "description": "Al mattino raccogli proprio quanto serve alla tua famiglia!",
+  "how": "Riempi tutte le caselle, ma non di più. Poi alla tenda!",
+  "demo.stick": "Cammina",
+  "demo.a": "A: Raccogli",
+  "demo.b": "B: Rimetti giù",
+  "intro": "Gli israeliti hanno fame nel deserto. Geova dà loro pane dal cielo: la manna! Ognuno deve raccogliere quanto gli serve.",
+  "day": "Giorno {day}",
+  "double": "Il sesto giorno: oggi tutti raccolgono il doppio, perché domani è un giorno di riposo.",
+  "shared": "I vicini dividono con voi!",
+  "hint.search": "Cerca i fiocchi bianchi!",
+  "hint.take": "Raccogli la manna",
+  "hint.back": "Troppa! Rimettine giù un po'.",
+  "hint.home": "Quanto basta! Portala alla tenda.",
+  "ending": "Il settimo giorno non c'è manna e tutti si riposano. Geova ha fatto in modo che ognuno avesse abbastanza.",
+  "fact.taste": "La manna era bianca e aveva il sapore di focacce al miele.",
+  "fact.enough": "Quando la misurarono, nessuno ne aveva troppa e nessuno troppo poca.",
+  "fact.rest": "Il sesto giorno tutti raccolsero il doppio. Il settimo giorno non c'era manna."
+}

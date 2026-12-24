@@ -12,5 +12,6 @@
   "nehemia": { "x": 1420, "y": 330, "sound": "stone", "things": [["nehemia/cart", 48, 0], ["core/nehemiah", -52, 6]] },
   "who-am-i": { "x": 1370, "y": 480, "sound": "knock", "things": [["core/house-lit", 0, -14], ["who-am-i/child", 78, 4]] },
   "oil": { "x": 1130, "y": 218, "sound": "splash", "things": [["oil/mother", -44, 80], ["oil/jars", 6, 88], ["core/jar", 44, 92]] },
+  "manna": { "x": 780, "y": 300, "sound": "rustle", "things": [["manna/flakes", -34, 6], ["manna/flakes", 30, 10], ["core/woman", 0, 0]] },
   "paulus": { "x": 1630, "y": 370, "sound": "splash", "things": [["paulus/fire", 30, 8], ["core/paul", -26, 0]] }
 }
