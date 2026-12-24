@@ -1,7 +1,6 @@
 import { animals, beast } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, personFrames } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
 import { bush, cloud, ground, hills, house, rock, sky, tree } from './scenery.ts';
 
 const ART = 'src/missions/david/art';
@@ -77,22 +76,3 @@ for (const name of ['lion', 'bear'] as const) {
     }),
   );
 }
-
-saveCard(
-  'david',
-  cardFramesOf((c, frame) => {
-    sky(c, 34, C.sky, 8);
-    cloud(c, 100 + frame, 10, 34);
-    hills(c, 36, 18, ['#8E8FC4', '#A9A6D2', '#C4BEE0'], 6, 50);
-    hills(c, 48, 16, ['#5E9040', '#7CAB4E', '#9CC563'], 19, 60);
-    ground(c, 44, 74, grass, 3, 0.07);
-    c.draw(beast(animals.lion, frame === 2 ? 1 : 0), 120, 25, true);
-    bush(c, 146, 53, 30, 4);
-    for (const [x, y, k] of [[88, 40, 0], [110, 50, 1], [80, 54, 2]]) c.draw(beast(animals.sheep, (frame + k) % 4 === 0 ? 1 : 0), x, y, k === 1);
-    portrait(c, 42, 34, { ...looks.david, short: false }, {
-      blink: frame === 1,
-      hand: [20, 4],
-      hold: (p, x, y) => p.line(x + 1, y - 36, x + 1, 84, C.wood[1], 4).line(x, y - 36, x, 84, C.wood[3], 2).line(x + 1, y - 36, x + 7, y - 39, C.wood[2], 3).rect(x - 2, y - 2, 7, 5, C.skin[2]).rect(x - 1, y - 2, 5, 1, C.skin[3]),
-    });
-  }),
-);

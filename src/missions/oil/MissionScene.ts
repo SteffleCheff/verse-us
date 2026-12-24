@@ -30,6 +30,10 @@ export class MissionScene extends MissionView<OilState> {
     this.arrow = this.scene.add.triangle(0, 0, 0, 0, 18, 0, 9, 12, 0xf6cf55).setStrokeStyle(3, 0x160906).setDepth(900);
   }
 
+  get hero() {
+    return this.child;
+  }
+
   update() {
     const { child, brother, jars, pouring, story, done } = this.state;
     const carries = (who: Jar['at']) => jars.some(({ at }) => at === who);

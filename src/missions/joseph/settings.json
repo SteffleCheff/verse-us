@@ -1,13 +1,17 @@
 {
-  "years": 7,
-  "fallSeconds": 0.8,
-  "fastSeconds": 0.06,
-  "repeatAfter": 0.24,
-  "repeatSeconds": 0.09,
-  "clearSeconds": 0.5,
-  "rowPoints": 20,
-  "doublePoints": 10,
-  "tooHighCosts": 15,
-  "threeStarsFrom": 130,
-  "twoStarsFrom": 100
+  "speed": 250,
+  "reach": 62,
+  "carry": 3,
+  "goodYears": 7,
+  "goodSeconds": 7.5,
+  "sheaves": 7,
+  "hungrySeconds": 8.5,
+  "families": [3, 4, 4, 5, 5, 6, 6],
+  "servantSpeed": 260,
+  "servantCarry": 2,
+  "storePoints": 3,
+  "fedPoints": 10,
+  "quickPoints": 10,
+  "threeStarsFrom": 26,
+  "twoStarsFrom": 15
 }

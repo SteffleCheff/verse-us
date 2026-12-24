@@ -1,129 +1,135 @@
-import { clamp, emit, tell, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, nearest, tell, waitPoints, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
-export const CART = 90;
-export const GROUND = 480;
-export const SHAPES = 7;
-
-export interface Gap {
-  x: number;
-  y: number;
-  shape: number;
-  /** Quarter turns to the right. */
-  turn: number;
-  filled: boolean;
-}
+export const CARTS = [70, 890];
+export const PARTS = 6;
+export const WIDE = 112;
+export const partX = (part: number) => 480 + (part - (PARTS - 1) / 2) * WIDE;
+export const ALL = PARTS * settings.layers;
 
 export interface NehemiaState extends BaseState {
-  builder: { x: number; facing: number; moving: boolean };
-  gaps: Gap[];
-  /** The stone that lies ready on the cart or that the builder carries. */
-  stone: { shape: number; turn: number; carried: boolean; tries: number } | null;
+  nehemiah: { x: number; facing: number; moving: boolean };
+  carried: number;
+  /** How many layers of stone each part of the wall has. */
+  wall: number[];
   placed: number;
   day: number;
-  /** The place where the horn calls everyone together. */
-  horn: number | null;
+  /** Enemies come to a low part of the wall and stay until people stand guard there. */
+  enemies: { part: number; waited: number } | null;
+  visits: number;
+  /** The horn has called everybody to this place. */
+  guard: { x: number; left: number; helped: boolean } | null;
+  workClock: number;
 }
 
 export const logic: Logic<NehemiaState> = {
-  progress: (state) => state.placed / state.gaps.length,
+  progress: (state) => state.placed / ALL,
 
   create(base, demo) {
     const state: NehemiaState = {
       ...base,
-      builder: { x: 200, facing: -1, moving: false },
-      gaps: gapsFor(base.random),
-      stone: null,
+      nehemiah: { x: 300, facing: -1, moving: false },
+      carried: 0,
+      wall: Array(PARTS).fill(0),
       placed: 0,
       day: 0,
-      horn: null,
+      enemies: null,
+      visits: 0,
+      guard: null,
+      workClock: 0,
     };
-    bringStone(state);
-    if (!demo) tell(state, 'intro', 9);
+    if (!demo) tell(state, 'intro', 11);
     return state;
   },
 
   step(state, input, seconds) {
-    const { builder, stone } = state;
-    builder.moving = input.x !== 0;
-    if (input.x) builder.facing = input.x;
-    builder.x = clamp(builder.x + input.x * settings.speed * seconds, 40, 920);
-
-    if (state.horn !== null) {
-      state.hint = { key: 'hint.horn' };
-      if (Math.abs(builder.x - state.horn) > settings.reach) return;
-      state.score += settings.hornPoints;
-      state.idle = 0;
-      emit(state, { sound: 'success', type: 'gathered', x: state.horn, y: 360, effect: 'sparkle', text: `+${settings.hornPoints}` });
-      state.horn = null;
-      return;
-    }
-    if (!stone) return;
-    if (!stone.carried) {
-      const atCart = Math.abs(builder.x - CART) < settings.reach;
-      state.hint = atCart ? { key: 'hint.take', button: 'a' } : { key: 'hint.cart' };
-      if (!input.aHit || !atCart) return;
-      stone.carried = true;
-      emit(state, { sound: 'stone', x: builder.x, y: 380, effect: 'dust' });
-      return;
-    }
-    if (input.bHit) {
-      stone.turn = (stone.turn + 1) % 4;
-      emit(state, { sound: 'turn', type: 'turned' });
-    }
-    const here = state.gaps.filter((gap) => !gap.filled && Math.abs(gap.x - builder.x) < settings.reach);
-    const fits = here.find((gap) => matches(gap, stone));
-    const turnable = here.some((gap) => gap.shape === stone.shape);
-    state.hint = fits ? { key: 'hint.put', button: 'a' } : turnable ? { key: 'hint.turn', button: 'b' } : { key: 'hint.find' };
-    if (!input.aHit || here.length === 0) return;
-    if (fits) return fill(state, fits);
-    stone.tries++;
-    emit(state, { sound: 'no', type: 'wrong', x: builder.x, y: 360 });
+    const { nehemiah, enemies } = state;
+    nehemiah.moving = input.x !== 0;
+    if (input.x) nehemiah.facing = input.x;
+    nehemiah.x = clamp(nehemiah.x + input.x * settings.speed * seconds, 40, 920);
+    if (enemies) enemies.waited += seconds;
+    if (state.guard && (state.guard.left -= seconds) <= 0) endGuard(state);
+    build(state, input.aHit);
+    if (state.done) return;
+    if (input.bHit && !state.guard) blow(state);
+    // The others work as well, but not while enemies stand at the wall or all of them keep guard.
+    if (state.guard || state.enemies) return;
+    state.workClock += seconds;
+    if (state.workClock < settings.workerSeconds) return;
+    state.workClock = 0;
+    lay(state, state.wall.indexOf(Math.min(...state.wall)), 0);
   },
 };
 
-export const matches = (gap: Gap, stone: { shape: number; turn: number }) => gap.shape === stone.shape && gap.turn === stone.turn;
+export const partAt = (x: number) => clamp(Math.round((x - partX(0)) / WIDE), 0, PARTS - 1);
+export const atCart = (x: number) => CARTS.some((cart) => Math.abs(cart - x) < settings.reach);
+/** The nearest part that is not finished. */
+export const openPart = (state: NehemiaState) => {
+  const open = state.wall.flatMap((layers, part) => (layers < settings.layers ? [{ x: partX(part), y: 0, part }] : []));
+  return nearest({ x: state.nehemiah.x, y: 0 }, open)?.part ?? 0;
+};
 
-/** Two rows of five. All seven shapes appear, three of them twice. */
-function gapsFor(random: () => number): Gap[] {
-  const shapes = Array.from({ length: SHAPES }, (_, i) => i);
-  const pool = [...shapes, ...shapes.sort(() => random() - 0.5).slice(0, 3)];
-  return Array.from({ length: 10 }, (_, i) => ({
-    x: 236 + (i % 5) * 146,
-    y: i < 5 ? 372 : 268,
-    shape: pool.splice(Math.floor(random() * pool.length), 1)[0],
-    turn: Math.floor(random() * 4),
-    filled: false,
-  }));
+function build(state: NehemiaState, pressed: boolean) {
+  const { nehemiah, carried, enemies, guard } = state;
+  const part = partAt(nehemiah.x);
+  const room = Math.abs(partX(part) - nehemiah.x) < WIDE / 2 + 4 && state.wall[part] < settings.layers;
+  const fetch = carried < settings.carry && atCart(nehemiah.x);
+  if (enemies && !guard) state.hint = near(state) ? { key: 'hint.horn', button: 'b' } : { key: 'hint.enemies' };
+  else if (fetch) state.hint = { key: 'hint.take', button: 'a' };
+  else if (!carried) state.hint = { key: 'hint.cart' };
+  else state.hint = room ? { key: 'hint.put', button: 'a' } : { key: 'hint.gap' };
+  if (!pressed) return;
+  if (fetch) {
+    state.carried++;
+    state.idle = 0;
+    emit(state, { sound: 'stone', x: nehemiah.x, y: 420, effect: 'dust' });
+  } else if (carried && room) {
+    state.carried--;
+    state.idle = 0;
+    lay(state, part, settings.stonePoints);
+  }
 }
 
-function bringStone(state: NehemiaState) {
-  const open = state.gaps.filter((gap) => !gap.filled);
-  // The lower row first, as a wall is built.
-  const row = open.filter((gap) => gap.y === open[0].y);
-  const goal = row[Math.floor(state.random() * row.length)];
-  state.stone = { shape: goal.shape, turn: (goal.turn + 1 + Math.floor(state.random() * 3)) % 4, carried: false, tries: 0 };
-}
-
-function fill(state: NehemiaState, gap: Gap) {
-  const points = Math.max(4, settings.stonePoints - state.stone!.tries * settings.wrongCosts);
-  gap.filled = true;
-  state.stone = null;
-  state.score += points;
-  state.idle = 0;
-  state.day = settings.days[state.placed];
+function lay(state: NehemiaState, part: number, points: number) {
+  state.wall[part]++;
   state.placed++;
-  emit(state, { sound: 'stone', type: 'filled', x: gap.x, y: gap.y, effect: 'dust', text: `+${points}` });
-  if (state.placed === state.gaps.length) {
+  state.score += points;
+  state.day = Math.round((state.placed / ALL) * settings.days);
+  emit(state, { sound: 'stone', type: 'laid', x: partX(part), y: 380 - state.wall[part] * 34, effect: 'dust', text: points ? `+${points}` : undefined });
+  if (state.placed === ALL) {
     state.stars = state.score >= settings.threeStarsFrom ? 3 : state.score >= settings.twoStarsFrom ? 2 : 1;
     state.done = true;
     state.hint = null;
+    state.enemies = state.guard = null;
     emit(state, { sound: 'success' });
-    return tell(state, 'ending', 10);
+    return tell(state, 'ending', 11);
   }
-  bringStone(state);
-  const call = settings.hornAfter.indexOf(state.placed);
-  if (call < 0) return;
-  state.horn = settings.hornAt[call];
+  if (state.enemies || state.guard || state.placed < (settings.enemiesAfter[state.visits] ?? Infinity)) return;
+  // They look for a place where the wall is still low.
+  const low = Math.min(...state.wall);
+  const places = state.wall.flatMap((layers, i) => (layers === low ? [i] : []));
+  state.enemies = { part: places[Math.floor(state.random() * places.length)], waited: 0 };
+  state.visits++;
+  emit(state, { sound: 'drum', type: 'enemies' });
+}
+
+const near = (state: NehemiaState) => Math.abs(partX(state.enemies!.part) - state.nehemiah.x) < settings.hornReach;
+
+function blow(state: NehemiaState) {
+  const helped = state.enemies !== null && near(state);
+  state.guard = { x: state.nehemiah.x, left: helped ? settings.guardSeconds : 1.6, helped };
   emit(state, { sound: 'horn', type: 'horn' });
+  if (!helped) return;
+  const points = settings.hornPoints + waitPoints(settings.quickPoints, state.enemies!.waited, settings.comeSeconds);
+  state.score += points;
+  state.idle = 0;
+  emit(state, { type: 'gathered', x: state.nehemiah.x, y: 350, effect: 'sparkle', text: `+${points}` });
+}
+
+function endGuard(state: NehemiaState) {
+  if (state.guard!.helped) {
+    state.enemies = null;
+    emit(state, { sound: 'success', type: 'away' });
+  }
+  state.guard = null;
 }

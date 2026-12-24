@@ -41,7 +41,11 @@ export class MissionScene extends MissionView<BreadState> {
     this.standing = Array.from({ length: settings.baskets }, () => this.sprite('full'));
     this.stack = Array.from({ length: settings.carry }, () => this.sprite('full'));
     this.store = Array.from({ length: settings.baskets }, (_, i) => this.place(this.sprite('full'), 52 + (i % 3) * 44, 318 + Math.floor(i / 3) * 40));
-    this.counter = bigWord(this.scene, 480, 40, '', 36).setDepth(885);
+    this.counter = bigWord(this.scene, 480, 40, '').setDepth(885);
+  }
+
+  get hero() {
+    return this.helper;
   }
 
   update(seconds: number) {

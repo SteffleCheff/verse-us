@@ -54,8 +54,8 @@ const font: Record<string, string[]> = {
   s: ['.......', '.......', '.#####.', '##...##', '###....', '.#####.', '....###', '##...##', '.#####.'],
   U: ['##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '#######', '.#####.'],
 };
-function word(text: string, ramp: string[]) {
-  const block = 3;
+function word(text: string, ramp: string[], block = 3) {
+  const edge = block > 3 ? 2 : 1;
   const widths = [...text].map((letter) => font[letter][0].length * block + 4);
   const c = new Canvas(widths.reduce((a, b) => a + b, 0) + 6, 9 * block + 11);
   let x = 4;
@@ -69,8 +69,8 @@ function word(text: string, ramp: string[]) {
         const below = font[letter][j + 1]?.[i] === '#';
         const left = row[i - 1] === '#';
         c.rect(px, py, block, block, j < 3 ? ramp[2] : j < 6 ? ramp[2] : ramp[1]);
-        if (!above) c.rect(px, py, block, 1, ramp[3]);
-        if (!left) c.rect(px, py, 1, block, ramp[3]);
+        if (!above) c.rect(px, py, block, edge, ramp[3]);
+        if (!left) c.rect(px, py, edge, block, ramp[3]);
         if (!below) c.rect(px, py + block, block, 2, ramp[0]);
         if ((i * 3 + j * 5 + k) % 11 === 0) c.px(px + 1, py + 1, ramp[3]);
       }),
@@ -81,6 +81,10 @@ function word(text: string, ramp: string[]) {
 }
 word('Verse', ['#0D5FA8', '#2FA5E8', '#57CDFF', '#C8F3FF']).save(`${ART}/logo-verse.png`);
 word('Us', ['#8A4A0C', '#E09A22', '#F9CB45', '#FFF3B0']).save(`${ART}/logo-us.png`);
+
+// The same letters larger, for the title: made of more points, not of larger ones.
+word('Verse', ['#0D5FA8', '#2FA5E8', '#57CDFF', '#C8F3FF'], 5).save(`${ART}/logo-verse-large.png`);
+word('Us', ['#8A4A0C', '#E09A22', '#F9CB45', '#FFF3B0'], 6).save(`${ART}/logo-us-large.png`);
 
 // Stone banner behind the small logo.
 {
@@ -93,18 +97,19 @@ word('Us', ['#8A4A0C', '#E09A22', '#F9CB45', '#FFF3B0']).save(`${ART}/logo-us.pn
   c.outline().save(`${ART}/banner.png`);
 }
 
-const star = (full: boolean) => {
-  const c = new Canvas(17, 17);
+const star = (full: boolean, k = 1) => {
+  const c = new Canvas(17 * k, 17 * k);
   const points = [...Array(10)].map((_, i) => {
     const angle = -Math.PI / 2 + (i * Math.PI) / 5;
-    const r = i % 2 ? 3.4 : 7.6;
-    return [8.5 + Math.cos(angle) * r, 9 + Math.sin(angle) * r] as [number, number];
+    const r = (i % 2 ? 3.4 : 7.6) * k;
+    return [8.5 * k + Math.cos(angle) * r, 9 * k + Math.sin(angle) * r] as [number, number];
   });
   const [a, b, d] = full ? [C.gold[2], C.gold[1], C.gold[3]] : ['#26407A', '#1B2F60', '#35569C'];
-  c.poly(points, a).on([a], (p) => p.rect(9, 9, 9, 9, b).rect(5, 6, 3, 2, d).rect(8, 2, 1, 4, d));
+  c.poly(points, a).on([a], (p) => p.rect(9 * k, 9 * k, 9 * k, 9 * k, b).rect(5 * k, 6 * k, 3 * k, 2 * k, d).rect(8 * k, 2 * k, k, 4 * k, d));
   return c.outline(full ? C.line : '#060D2B');
 };
 saveSheet(ART, 'star', [star(true), star(false)]);
+saveSheet(ART, 'star-big', [star(true, 2), star(false, 2)]);
 
 // A small sheep that looks at you, for the difficulty sign.
 new Canvas(15, 13).text(
@@ -119,7 +124,8 @@ new Canvas(15, 13).text(
 
 for (const [name, look] of Object.entries(looks)) saveSheet(`${ART}`, name, personFrames(look));
 for (const [name, beast] of Object.entries(animals)) saveSheet(`${ART}`, name, beastFrames(beast));
-saveSheet(ART, 'frog', [0, 1, 2].map(frog));
+saveSheet(ART, 'frog', [0, 1, 2].map((f) => frog(f)));
+saveSheet(ART, 'frog-big', [0, 1, 2].map((f) => frog(f, 1.5)));
 saveSheet(ART, 'bird', [0, 1, 2].map((f) => bird(f)));
 saveSheet(ART, 'fish', [0, 1].map((f) => fish(f)));
 
@@ -131,8 +137,10 @@ const thing = (name: string, w: number, h: number, paint: (c: Canvas) => void) =
 };
 thing('tree', 60, 64, (c) => tree(c, 30, 62, 58, 3));
 thing('bush', 44, 32, (c) => bush(c, 22, 31, 32, 4));
+thing('bush-big', 56, 42, (c) => bush(c, 28, 41, 42, 4));
 thing('palm', 60, 84, (c) => palm(c, 26, 82, 60, 1));
 thing('rock', 34, 24, (c) => rock(c, 17, 22, 28, 18, 3));
+thing('rock-big', 52, 34, (c) => rock(c, 26, 32, 44, 28, 3));
 thing('house', 84, 66, (c) => house(c, 4, 64, 74, 56, 3));
 thing('house-lit', 84, 66, (c) => house(c, 4, 64, 74, 56, 3, true));
 thing('barley', 40, 30, (c) => barley(c, 2, 38, 30, 28, 5));

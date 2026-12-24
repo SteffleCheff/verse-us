@@ -103,20 +103,41 @@ export const animals = {
   } },
 } satisfies Record<string, Beast>;
 
-export function frog(frame: number) {
-  // 0-1 sitting (blink), 2 stretched in the air.
-  const c = new Canvas(22, 18);
+/** 0-1 sitting (blink), 2 stretched in the air. A big frog (k = 1.5) has more points, not larger ones. */
+export function frog(frame: number, k = 1) {
+  const c = new Canvas(Math.ceil(22 * k), Math.ceil(18 * k));
   const [g0, g1, g2, g3, g4] = C.green;
   const up = frame === 2 ? -2 : 0;
-  if (frame === 2) c.line(5, 12, 1, 16, g1, 2).line(15, 12, 19, 15, g1, 2);
-  else c.ellipse(5, 13, 3.5, 3, g1).ellipse(16, 13, 3.5, 3, g1).rect(2, 15, 5, 1, g2).rect(14, 15, 5, 1, g2);
-  c.ellipse(10.5, 11 + up, 7, 4.5, g2).ellipse(10.5, 13 + up, 5, 2.6, g4);
-  c.ellipse(6, 5 + up, 2.6, 2.6, g2).ellipse(15, 5 + up, 2.6, 2.6, g2).rect(5, 7 + up, 11, 3, g2);
-  c.rect(5, 8 + up, 4, 1, g3).rect(8, 7 + up, 3, 1, g3);
-  if (frame === 1) c.rect(5, 5 + up, 3, 1, g0).rect(14, 5 + up, 3, 1, g0);
-  else c.rect(5, 4 + up, 3, 3, C.line).rect(14, 4 + up, 3, 3, C.line).px(5, 4 + up, '#FFFFFF').px(14, 4 + up, '#FFFFFF');
-  c.rect(7, 10 + up, 8, 1, g1).px(6, 9 + up, g1).px(15, 9 + up, g1);
-  if (frame !== 2) c.rect(8, 15, 2, 1, g1).rect(12, 15, 2, 1, g1);
+  const round = (x: number, y: number, rx: number, ry: number, color: string) => c.ellipse(x * k, y * k, rx * k, ry * k, color);
+  const box = (x: number, y: number, w: number, h: number, color: string) => c.rect(Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.max(1, Math.floor(h * k)), color);
+  if (frame === 2) c.line(5 * k, 12 * k, k, 16 * k, g1, 2 * k).line(15 * k, 12 * k, 19 * k, 15 * k, g1, 2 * k);
+  else {
+    round(5, 13, 3.5, 3, g1);
+    round(16, 13, 3.5, 3, g1);
+    box(2, 15, 5, 1, g2);
+    box(14, 15, 5, 1, g2);
+  }
+  round(10.5, 11 + up, 7, 4.5, g2);
+  round(10.5, 13 + up, 5, 2.6, g4);
+  round(6, 5 + up, 2.6, 2.6, g2);
+  round(15, 5 + up, 2.6, 2.6, g2);
+  box(5, 7 + up, 11, 3, g2);
+  box(5, 8 + up, 4, 1, g3);
+  box(8, 7 + up, 3, 1, g3);
+  for (const x of [5, 14]) {
+    if (frame === 1) box(x, 5 + up, 3, 1, g0);
+    else {
+      box(x, 4 + up, 3, 3, C.line);
+      box(x, 4 + up, 1, 1, '#FFFFFF');
+    }
+  }
+  box(7, 10 + up, 8, 1, g1);
+  box(6, 9 + up, 1, 1, g1);
+  box(15, 9 + up, 1, 1, g1);
+  if (frame !== 2) {
+    box(8, 15, 2, 1, g1);
+    box(12, 15, 2, 1, g1);
+  }
   return c.outline();
 }
 

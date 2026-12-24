@@ -40,6 +40,10 @@ export class MissionScene extends MissionView<FrogsState> {
     this.pause = add.rectangle(0, 0, 0, 7, 0xf6cf55).setStrokeStyle(2, 0x160906).setOrigin(0, 0.5).setDepth(795);
   }
 
+  get hero() {
+    return this.servant;
+  }
+
   update() {
     // Outside the doors it is full of frogs, too. They do not come in.
     this.outside.forEach((frog, i) => {
@@ -80,11 +84,11 @@ export class MissionScene extends MissionView<FrogsState> {
     const { frogs } = this.state;
     for (const [frog, sprite] of this.frogs) if (!frogs.includes(frog)) this.frogs.delete(frog) && sprite.destroy();
     for (const frog of frogs) {
-      if (!this.frogs.has(frog)) this.frogs.set(frog, this.sprite('core/frog'));
+      if (!this.frogs.has(frog)) this.frogs.set(frog, this.sprite(frog.big ? 'core/frog-big' : 'core/frog'));
       const sprite = this.frogs.get(frog)!;
       const lift = frog.hop === null ? 0 : Math.sin(Math.min(1, frog.hop) * Math.PI) * (frog.mode === 'sitting' ? 46 : 26);
       this.place(sprite, frog.x, frog.y - lift, frog.mode === 'sitting' ? PLACES[frog.goal].y - 6 : frog.y);
-      sprite.setFrame(frog.hop === null ? Math.floor(this.clock * 2 + Math.abs(frog.to.x)) % 2 : 2).setFlipX(frog.facing < 0).setScale(frog.big ? 3 : 2);
+      sprite.setFrame(frog.hop === null ? Math.floor(this.clock * 2 + Math.abs(frog.to.x)) % 2 : 2).setFlipX(frog.facing < 0);
       // The plague is over: the frogs are not shown any more.
       sprite.setAlpha(done ? Math.max(0, sprite.alpha - 0.03) : 1);
     }

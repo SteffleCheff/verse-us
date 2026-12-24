@@ -78,9 +78,9 @@ export class Ring {
 export function pose(offset: number) {
   const away = Math.abs(offset);
   return {
-    x: 480 + Math.sign(offset) * between([0, 320, 400, 380], away),
-    y: between([292, 300, 300, 300], away),
-    scale: between([1, 0.56, 0.34, 0.2], away),
+    x: 480 + Math.sign(offset) * between([0, 420, 840, 1000], away),
+    y: 292,
+    scale: 1,
     shade: between([0, 0.3, 0.45, 0.6], away),
     visible: away < 2.6,
     depth: 100 - away * 10,

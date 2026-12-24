@@ -30,7 +30,7 @@ export class MissionScene extends MissionView<CreationState> {
     this.bright = this.backdrop('day-1').setDepth(-990);
     this.sky = this.layer('day-2', -980);
     this.lights = this.layer('day-4', -970);
-    this.clouds = [0, 1, 2].map((i) => this.layer('cloud', -960).setScale(2 - i * 0.4));
+    this.clouds = [0, 1, 2].map(() => this.layer('cloud', -960));
     this.whale = this.sprite('whale').setDepth(-950);
     this.fishes = [0, 1, 2].map(() => this.sprite('core/fish').setDepth(-950));
     this.land = this.layer('day-3', -940);

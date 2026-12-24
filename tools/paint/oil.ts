@@ -1,6 +1,5 @@
-import { C, Canvas, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, saveSheet } from './canvas.ts';
 import { personFrames, type Look } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
 import { ground, stones } from './scenery.ts';
 
 const ART = 'src/missions/oil/art';
@@ -112,36 +111,3 @@ saveSheet(
 );
 saveSheet(ART, 'son', personFrames(son));
 saveSheet(ART, 'brother', personFrames(brother));
-
-saveCard(
-  'oil',
-  cardFramesOf((c, frame) => {
-    stones(c, 0, 0, 156, 62, 18, 9, 4, wall);
-    ground(c, 60, 74, floor, 5, 0.08);
-    c.rect(0, 59, 156, 2, wall[0]);
-    c.rect(100, 6, 26, 20, wall[0]).rect(102, 8, 22, 16, C.sky[2]).rect(110, 8, 1, 16, C.wood[1]).rect(117, 8, 1, 16, C.wood[1]);
-    lamp(c, 142, 30, frame);
-    c.rect(132, 33, 22, 3, C.wood[3]).rect(132, 36, 22, 1, C.wood[0]);
-    for (const [x, y, w, h] of [[126, 70, 24, 28], [146, 73, 20, 24], [106, 73, 17, 20]] as const) {
-      jar(c, x, y, w, h);
-      c.rect(x - w * 0.26, y - h, w * 0.52, 2, oil[2]);
-    }
-    portrait(c, 40, 41, mother, {
-      blink: frame === 3,
-      hand: [27, 1],
-      hold: (p, x, y) => {
-        const j = new Canvas(30, 30);
-        jar(j, 15, 27, 18, 24, ['#3A1A10', '#6B2E1A', '#96502A', '#C07A48', '#E0A878']);
-        const tipped = new Canvas(30, 30);
-        for (let b = 0; b < 30; b++) for (let a = 0; a < 30; a++) tipped.px(29 - b, a, j.get(a, b));
-        p.draw(tipped, x - 8, y - 15);
-      },
-    });
-    // The oil flows into the big jar.
-    const x = 85;
-    c.rect(x, 48, 3, 6, oil[1]).rect(x, 48, 1, 6, oil[3]);
-    jar(c, 86, 76, 30, 25);
-    c.rect(78, 51, 16, 2, oil[2]).rect(79 + frame * 3, 51, 4, 1, oil[3]);
-    c.rect(x, 41, 3, 11, oil[1]).rect(x + (frame % 2), 41, 1, 11, oil[3]);
-  }),
-);

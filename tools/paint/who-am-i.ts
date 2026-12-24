@@ -1,6 +1,5 @@
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, person, personFrames, type Look } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
 import { bush, ground, hills, jarOf, palm, sky, stones } from './scenery.ts';
 
 const ART = 'src/missions/who-am-i/art';
@@ -114,27 +113,3 @@ saveSheet(ART, 'pictures', pictures.map((paint) => {
   return c.draw(inner.outline(), 1, 1);
 }));
 saveSheet(ART, 'child', personFrames({ ...looks.child, item: (c, x, y) => c.rect(x - 1, y - 1, 5, 3, C.wood[3]).rect(x + 3, y - 3, 2, 2, '#FCDA4F').px(x + 3, y - 4, '#FFFFFF') }));
-
-saveCard(
-  'who-am-i',
-  cardFramesOf((c, frame) => {
-    sky(c, 40, dusk, 6);
-    for (const [x, y, k] of [[8, 6, 0], [40, 4, 1], [74, 9, 2], [112, 4, 3], [146, 8, 0], [92, 3, 1]]) if (k !== frame) c.rect(x, y, 2, 2, '#FFF6D0');
-    c.rect(0, 40, 156, 20, '#5E5690');
-    [3, 5, 2, 0].forEach((who, i) => {
-      const x = 45 + i * 28;
-      front(c, x, 62, 25, 50 + (i % 2) * 4, i + 4);
-      c.rect(x + 1, 17, 23, 24, C.wood[0]).rect(x + 2, 18, 21, 22, LIGHT).rect(x, 41, 25, 2, evening[4]);
-      const shape = shadow(held[who]);
-      const sway = (frame + i) % 4 === 0 ? 1 : 0;
-      for (let y = 0; y < 22; y++) for (let k = 0; k < 21; k++) if (shape.get(k + 9, y + 2 - sway)) c.px(x + 2 + k, 18 + y, DARK);
-      c.rect(x + 7, 47, 11, 15, C.wood[0]).rect(x + 8, 48, 9, 14, '#F6B84A');
-    });
-    ground(c, 60, 74, path, 5, 0.08);
-    portrait(c, 28, 42, looks.child, {
-      blink: frame === 2,
-      hand: [22, 8],
-      hold: (p, x, y) => p.ellipse(x + 3, y - 2, 7, 3, C.wood[2]).ellipse(x + 2, y - 3, 5, 1.5, C.wood[4]).ellipse(x + 9, y - 6 - (frame % 2), 2, 3, '#F6A53A').rect(x + 9, y - 7 - (frame % 2), 1, 3, '#FFFFFF'),
-    });
-  }),
-);

@@ -1,6 +1,5 @@
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, person } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
 import { bush, cloud, ground, hills, house, palm, rock, sky, stones } from './scenery.ts';
 
 const ART = 'src/missions/jericho/art';
@@ -102,33 +101,3 @@ saveSheet(ART, 'signs', [
   ...[0, 1, 2, 3].map((turns) => round('#1C5BA8', '#4C9BE0', arrow(turns))),
 round('#6B6B7A', '#A2A2AE', (c) => c.ellipse(13.5, 13, 8.5, 8.5, '#ECBF85').rect(6, 4, 15, 4, C.wood[1]).rect(9, 10, 2, 3, C.line).rect(16, 10, 2, 3, C.line).rect(9, 17, 10, 1, C.skin[0]).rect(12, 13, 4, 12, C.skin[0]).rect(13, 14, 2, 11, '#FFF3D6')),
 ]);
-
-saveCard(
-  'jericho',
-  cardFramesOf((c, frame) => {
-    sky(c, 34, ['#0C7DE5', '#57B9F2', '#ABD0F9', '#F8DFB4'], 4);
-    cloud(c, 6 + frame, 7, 26);
-    stones(c, 30, 14, 126, 46, 16, 7, 7);
-    c.rect(30, 13, 126, 2, C.stone[4]);
-    for (let x = 32; x < 156; x += 12) c.rect(x, 8, 7, 6, C.stone[3]).rect(x, 8, 7, 1, C.stone[4]);
-    for (const x of [48, 118]) {
-      const t = new Canvas(156, 74);
-      stones(t, x, 5, 26, 54, 13, 7, x);
-      for (let k = 0; k < 3; k++) t.rect(x + k * 10, 0, 6, 6, C.stone[3]);
-      c.draw(t.rect(x + 10, 18, 5, 9, C.stone[0]).outline(), 0, 0);
-    }
-    ground(c, 54, 74, earth, 5, 0.08);
-    palm(c, 14, 56, 30);
-    bush(c, 26, 58, 16, 4);
-    // Five priests further back, then two large ones: seven in all.
-    [4, 3, 2, 1, 0].forEach((k) => {
-      const step = person({ ...looks.priest, item: horn }, { ...march[(frame + k) % 4], hand: [7, 0], bend: 0 });
-      c.draw(step, -4 + k * 11, 34 + (k % 2));
-    });
-    const blow = (p: Canvas, x: number, y: number) =>
-      p.line(x - 3, y - 1, x + 5, y - 2, C.line, 5).line(x + 5, y - 2, x + 11, y - 8, C.line, 7).line(x + 11, y - 8, x + 13, y - 15, C.line, 8).rect(x + 9, y - 20, 10, 5, C.line)
-        .line(x - 3, y - 1, x + 5, y - 2, C.wood[2], 3).line(x + 5, y - 2, x + 11, y - 8, C.wood[3], 5).line(x + 11, y - 8, x + 13, y - 15, C.wood[4], 6).rect(x + 10, y - 19, 8, 3, C.wood[1]).line(x + 5, y - 3, x + 9, y - 8, C.wood[4], 1);
-    portrait(c, 74, 40, looks.priest, { blink: frame === 2, hand: [16, -18], hold: blow });
-    portrait(c, 122, 37, { ...looks.priest, beard: C.gray }, { blink: frame === 0, hand: [16, -18], hold: blow });
-  }),
-);

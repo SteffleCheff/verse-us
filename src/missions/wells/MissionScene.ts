@@ -36,7 +36,11 @@ export class MissionScene extends MissionView<WellsState> {
     this.digger = this.sprite('digger');
     this.marks = Array.from({ length: 24 }, () => [0, 1, 2].map(() => this.sprite('drop').setOrigin(0.5).setDepth(620)));
     this.rim = this.sprite('well').setDepth(130);
-    this.counter = bigWord(this.scene, 480, 34, '', 34).setDepth(880);
+    this.counter = bigWord(this.scene, 480, 34, '').setDepth(880);
+  }
+
+  get hero() {
+    return this.digger;
   }
 
   update(seconds: number) {

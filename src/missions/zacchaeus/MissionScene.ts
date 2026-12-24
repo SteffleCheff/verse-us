@@ -48,6 +48,10 @@ export class MissionScene extends MissionView<ZacchaeusState> {
     if (branch.leaves !== null) this.leaves.set(branch, this.sprite('leaves', leavesOf(branch)!, y + 16, row % 2).setDepth(50));
   }
 
+  get hero() {
+    return this.climber;
+  }
+
   update(seconds: number) {
     const { climber, jump, bending, phase, done, story, help, tree } = this.state;
     this.since = done ? this.since + seconds : 0;

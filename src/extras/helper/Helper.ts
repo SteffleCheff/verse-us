@@ -62,7 +62,7 @@ export class Helper extends Phaser.Scene {
       return label(this, 800, y, row.value?.() ?? '', 'text', { color: UI.soft }).setOrigin(1, 0.5);
     });
     this.sheep = this.add.sprite(144, this.y(this.row), 'core/sheep').setScale(2);
-    label(this, 480, 440, say('hold'), 'small', { width: 700, height: 28, color: UI.soft });
+    label(this, 480, 440, say('hold'), 'text', { width: 700, height: 28, color: UI.soft });
     buttonBar(this, 112, 510, 'b', t('back'), 190);
     buttonBar(this, 848, 510, 'a', say('change'), 190);
   }

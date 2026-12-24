@@ -20,7 +20,6 @@ Ein Pixel-Art-Spiel mit kleinen Bibel-Abenteuern für Kinder. Alles lässt sich 
 | Extra | Wie es geht |
 |---|---|
 | Menü für Helfer | auf dem Titelbild A und B 5 Sekunden halten: Lautstärke, Sprache, welche Spiele zu sehen sind, größere Schrift, langsamer spielen, Bestenliste löschen |
-| Zu zweit | in der Übersicht den Stick nach unten. Zwei Kinder spielen nacheinander und zählen ihre Sterne zusammen |
 | Bestenliste | nach jedem Spiel. Das Kind wählt ein Tier statt eines Namens und sieht seinen Platz. In der Übersicht den Stick nach oben |
 | Jubel | nach einem Spiel kommen seine Figuren zu den Sternen und freuen sich mit |
 | Parade | wenn auf dem Titelbild niemand drückt, laufen nach 6 Sekunden Figuren aus den Spielen vorbei |

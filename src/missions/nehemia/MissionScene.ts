@@ -2,130 +2,123 @@ import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
 import { bigWord } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
-import { CART, GROUND, matches, type NehemiaState } from './logic.ts';
+import { CARTS, PARTS, openPart, partX, type NehemiaState } from './logic.ts';
 import settings from './settings.json';
 
-const WALL_TOP = 206;
-const HELPERS = ['harvester', 'woman', 'harvester2', 'shepherd'];
+const GROUND = 456;
+/** The lowest row of stones is there from the beginning. */
+const BASE = 380;
+const LAYER = 34;
+const HELPERS = ['harvester', 'woman', 'harvester2', 'shepherd', 'man'];
+const ENEMIES = ['soldier', 'soldier', 'soldier'];
 
 export class MissionScene extends MissionView<NehemiaState> {
-  private builder!: Sprite;
-  private under!: Phaser.GameObjects.Ellipse;
-  private stone!: Sprite;
-  private gaps: { hole: Sprite; stone: Sprite; mark: Sprite }[] = [];
-  private helpers: { sprite: Sprite; x: number; home: number }[] = [];
-  private guards: { sprite: Sprite; spear: Phaser.GameObjects.Image; home: number }[] = [];
+  readonly storyY = 116;
   private nehemiah!: Sprite;
+  private under!: Phaser.GameObjects.Ellipse;
+  private stones: Phaser.GameObjects.Image[] = [];
+  private wall: Phaser.GameObjects.Image[][] = [];
+  private helpers: { sprite: Sprite; spear: Phaser.GameObjects.Image; x: number; home: number }[] = [];
+  private enemies: Sprite[] = [];
   private blower!: Sprite;
   private horn!: Phaser.GameObjects.Image;
-  private fox!: Sprite;
-  private dusk!: Phaser.GameObjects.Rectangle;
-  private stars: Phaser.GameObjects.Rectangle[] = [];
-  private evening = 0;
-  private counter!: Phaser.GameObjects.Text;
+  private sign!: Phaser.GameObjects.Image;
+  private arrow!: Phaser.GameObjects.Image;
   private call!: Phaser.GameObjects.Arc;
+  private dusk!: Phaser.GameObjects.Rectangle;
+  private evening = 0;
+  private come = 0;
+  private where = 0;
+  private counter!: Phaser.GameObjects.Text;
 
   build() {
-    this.backdrop('wall');
-    this.dusk = this.scene.add.rectangle(480, 270, 960, 540, 0x26205a, 0).setDepth(840);
-    this.stars = Array.from({ length: 26 }, (_, i) => this.scene.add.rectangle((i * 137) % 960, 14 + ((i * 53) % 110), 4, 4, 0xfff6d0, 0).setDepth(841));
-    this.gaps = this.state.gaps.map((gap) => {
-      const frame = gap.shape * 4 + gap.turn;
-      const make = (name: string, depth: number) => this.sprite(name, gap.x, gap.y, frame).setOrigin(0.5).setDepth(depth);
-      return { hole: make('gaps', -800), stone: make('stones', -790).setVisible(false), mark: make('marks', -780).setVisible(false) };
-    });
-    this.guards = [150, 480, 790].map((home) => ({ home, sprite: this.sprite('core/soldier'), spear: this.scene.add.image(0, 0, this.key('spear')).setScale(2).setOrigin(0.5, 1) }));
-    this.helpers = HELPERS.map((look, i) => ({ sprite: this.sprite(`core/${look}`), x: 300 + i * 170, home: 300 + i * 170 }));
-    this.scene.add.image(CART - 10, GROUND + 26, this.key('cart')).setScale(2).setOrigin(0.5, 1).setDepth(GROUND + 26);
-    this.nehemiah = this.sprite('core/nehemiah');
+    const image = (name: string, depth: number) => this.scene.add.image(0, 0, this.key(name)).setScale(2).setOrigin(0.5, 1).setDepth(depth);
+    this.backdrop('city');
+    this.wall = Array.from({ length: PARTS }, (_, part) =>
+      Array.from({ length: settings.layers }, (_, layer) => this.sprite('blocks', partX(part), BASE - layer * LAYER, (part + layer) % 3).setDepth(-700)),
+    );
+    this.enemies = ENEMIES.map((look) => this.sprite(`core/${look}`).setTint(0xa87f9c).setVisible(false));
+    this.scene.add.image(480, 540, this.key('front')).setScale(2).setOrigin(0.5, 1).setDepth(-690);
+    CARTS.forEach((x) => image('cart', GROUND - 20).setPosition(x, GROUND - 14));
+    this.helpers = HELPERS.map((look, i) => ({ sprite: this.sprite(`core/${look}`), spear: image('spear', 0), x: 200 + i * 140, home: 200 + i * 140 }));
     this.blower = this.sprite('core/servant');
-    this.horn = this.scene.add.image(0, 0, this.key('horn')).setScale(2).setOrigin(0, 0.5);
-    this.fox = this.sprite('core/fox');
+    this.horn = image('horn', 0).setOrigin(0, 0.5);
     this.under = this.shadow(36);
-    this.builder = this.sprite('core/man');
-    this.stone = this.sprite('stones').setOrigin(0.5);
-    this.call = this.scene.add.circle(0, 400, 60).setStrokeStyle(6, 0xf6cf55).setDepth(845);
-    this.counter = bigWord(this.scene, 480, 34, '', 40).setDepth(880);
+    this.nehemiah = this.sprite('core/nehemiah');
+    this.stones = Array.from({ length: settings.carry }, () => image('stone', 0));
+    this.sign = image('danger', 850);
+    this.arrow = image('arrow', 850);
+    this.call = this.scene.add.circle(0, 420, 60).setStrokeStyle(6, 0xf6cf55).setDepth(845);
+    this.dusk = this.scene.add.rectangle(480, 270, 960, 540, 0x26205a, 0).setDepth(840);
+    this.counter = bigWord(this.scene, 480, 34, '').setDepth(880);
+  }
+
+  get hero() {
+    return this.nehemiah;
   }
 
   update(seconds: number) {
-    const { builder, stone, gaps, day, help, horn, story, done, placed } = this.state;
+    const { nehemiah, carried, wall, day, enemies, guard, story, done } = this.state;
     this.counter.setText(this.t('counter', { day }));
-    this.place(this.builder, builder.x, GROUND);
-    this.under.setPosition(builder.x, GROUND - 2);
-    this.animate(this.builder, builder.moving && !story, builder.facing, 11);
+    this.wall.forEach((layers, part) => layers.forEach((block, layer) => block.setVisible(layer < wall[part])));
 
-    this.stone.setVisible(stone !== null);
-    if (stone) {
-      const y = stone.carried ? GROUND - 104 + (builder.moving ? Math.round(this.clock * 9) % 2 : 0) * 2 : GROUND - 62;
-      this.place(this.stone, stone.carried ? builder.x : CART - 6, y, GROUND + 30).setFrame(stone.shape * 4 + stone.turn);
-      if (stone.carried) this.builder.setFrame(builder.moving ? this.builder.frame.name : 9);
-    }
-    gaps.forEach((gap, i) => {
-      const { hole, stone: laid, mark } = this.gaps[i];
-      hole.setVisible(!gap.filled);
-      laid.setVisible(gap.filled);
-      const near = Boolean(stone?.carried) && Math.abs(gap.x - builder.x) < settings.reach;
-      const tip = help && stone?.carried && gap.shape === stone.shape;
-      mark.setVisible(!gap.filled && horn === null && (near || Boolean(tip))).setAlpha(tip || (stone && matches(gap, stone)) ? this.glow : 0.55);
-    });
+    this.place(this.nehemiah, nehemiah.x, GROUND + 24);
+    this.under.setPosition(nehemiah.x, GROUND + 22);
+    this.animate(this.nehemiah, nehemiah.moving && !story, nehemiah.facing, 12);
+    this.stones.forEach((stone, i) => stone.setVisible(i < carried).setPosition(Math.round(nehemiah.x), GROUND - 38 - i * 24).setDepth(GROUND + 25));
+    // The man with the horn is always beside Nehemiah.
+    const behind = nehemiah.x - nehemiah.facing * 44;
+    this.place(this.blower, behind, GROUND + 16);
+    this.animate(this.blower, nehemiah.moving && !story, nehemiah.facing, 12);
+    if (guard) this.blower.setFrame(10);
+    this.horn.setVisible(Boolean(guard)).setPosition(Math.round(behind + nehemiah.facing * 14), GROUND - 28).setFlipX(nehemiah.facing < 0).setOrigin(nehemiah.facing < 0 ? 1 : 0, 0.5).setDepth(GROUND + 17);
+    this.call.setVisible(Boolean(guard) && guard!.left > settings.guardSeconds - 1.4).setPosition(guard?.x ?? 0, 420).setScale(0.8 + ((this.clock * 1.4) % 1) * 2).setAlpha(1 - ((this.clock * 1.4) % 1));
+
     this.people(seconds);
-    if (done) this.rejoice();
+    // Enemies come down from the hill to the low part of the wall. They go away when they see the people there.
+    if (enemies) this.where = enemies.part;
+    const goal = enemies ? (guard?.helped && guard.left < settings.guardSeconds - 1.2 ? 0.3 : 1) : 0;
+    this.come += Math.sign(goal - this.come) * Math.min(Math.abs(goal - this.come), (seconds / settings.comeSeconds) * (goal < this.come ? 4 : 1.6));
+    this.enemies.forEach((sprite, i) => {
+      const x = partX(this.where) + (i - 1) * 40;
+      const side = this.where < PARTS / 2 ? -1 : 1;
+      this.place(sprite, x + side * (1 - this.come) * 260, 232 + this.come * 100 + (i % 2) * 6, -800 + i).setVisible(this.come > 0.02);
+      this.animate(sprite, Math.abs(goal - this.come) > 0.01, goal < this.come ? side : -side, 8);
+    });
+    const alarm = Boolean(enemies) && !guard;
+    this.sign.setVisible(alarm).setPosition(partX(this.where), 236 + Math.round(this.glow * 3) * 2);
+    // Where the next stone can go.
+    this.arrow.setVisible(!alarm && !guard && carried > 0 && !done && !story);
+    const part = openPart(this.state);
+    this.arrow.setPosition(partX(part), BASE - wall[part] * LAYER - 6 - Math.round(this.glow * 3) * 2);
 
-    // Evening comes with every stone; then a new day begins. The last day ends bright.
-    this.evening = Math.max(0, this.evening - seconds * (done ? 0.6 : 0.16));
-    this.dusk.setAlpha(1).setFillStyle(0x26205a, this.evening);
-    this.stars.forEach((star, i) => star.setFillStyle(0xfff6d0, Math.max(0, this.evening * 2.6 - (i % 5) * 0.12)));
-    this.fox.setVisible(placed < gaps.length);
-    const run = (this.clock * 46) % 1500;
-    this.place(this.fox, run - 100, GROUND + 44).setFrame(2 + (Math.floor(this.clock * 8) % 4));
+    this.evening = Math.max(0, this.evening - seconds * 0.25);
+    this.dusk.setFillStyle(0x26205a, this.evening);
   }
 
   private people(seconds: number) {
-    const { horn, story } = this.state;
-    const goTo = (who: { x: number }, goal: number, speed: number) => {
-      const left = goal - who.x;
-      if (Math.abs(left) < 4 || story) return 0;
-      who.x += Math.sign(left) * Math.min(Math.abs(left), speed * seconds);
-      return Math.sign(left);
-    };
+    const { guard, enemies, story, done } = this.state;
     this.helpers.forEach((helper, i) => {
-      const way = goTo(helper, horn === null ? helper.home : horn - 70 + i * 48, 190);
-      this.place(helper.sprite, helper.x, 446 + (i % 2) * 8);
-      if (way) this.animate(helper.sprite, true, way, 11);
+      const goal = guard ? guard.x + (i - 2) * 46 + (i < 2 ? -20 : 20) : helper.home;
+      const left = goal - helper.x;
+      const moving = Math.abs(left) > 4 && !story;
+      if (moving) helper.x += Math.sign(left) * Math.min(Math.abs(left), 330 * seconds);
+      const { sprite, spear } = helper;
+      this.place(sprite, helper.x, GROUND - 26 + (i % 2) * 6);
+      if (moving) this.animate(sprite, true, Math.sign(left), 12);
+      else if (done) sprite.setFrame(Math.floor(this.clock * 3 + i) % 2 ? 9 : 0);
+      else if (guard || enemies) sprite.setFrame(0);
       // They carry on with the wall: bend down, lift, bend down.
-      else helper.sprite.setFrame(horn === null ? 6 + (Math.floor(this.clock * 1.6 + i * 0.7) % 3) : 0).setFlipX(horn === null ? i % 2 === 0 : false);
+      else sprite.setFrame(6 + (Math.floor(this.clock * 1.6 + i * 0.7) % 3)).setFlipX(i % 2 === 0);
+      spear.setVisible(Boolean(guard)).setPosition(Math.round(helper.x + 18), sprite.y).setDepth(sprite.depth + 1);
     });
-    this.guards.forEach(({ sprite, spear, home }, i) => {
-      const x = home + Math.sin(this.clock * 0.35 + i * 2) * 46;
-      this.place(sprite, x, WALL_TOP, -850);
-      this.animate(sprite, true, Math.cos(this.clock * 0.35 + i * 2) > 0 ? 1 : -1, 4);
-      spear.setPosition(Math.round(x + (sprite.flipX ? -16 : 16)), WALL_TOP).setDepth(-849);
-    });
-    const spot = horn ?? 884;
-    this.place(this.nehemiah, spot === 884 ? 884 : spot + 34, 452).setFrame(horn === null ? Math.floor(this.clock) % 2 : 9).setFlipX(true);
-    this.place(this.blower, spot === 884 ? 926 : spot + 72, 456).setFrame(horn === null ? 0 : 10).setFlipX(true);
-    this.horn.setVisible(horn !== null).setFlipX(true).setOrigin(1, 0.5).setPosition(spot + 62, 410).setDepth(460);
-    this.call.setVisible(horn !== null).setPosition(spot, 420).setScale(0.8 + ((this.clock * 1.4) % 1) * 1.6).setAlpha(1 - ((this.clock * 1.4) % 1));
-  }
-
-  /** The wall is finished: everybody stands on it, arms up, and hops for joy. */
-  private rejoice() {
-    const all = [this.builder, ...this.helpers.map(({ sprite }) => sprite), this.nehemiah, this.blower];
-    all.forEach((one, i) => {
-      const hop = Math.round((Math.abs(Math.sin(this.clock * 5 + i * 1.3)) * 12) / 2) * 2;
-      this.place(one, 226 + i * 88, WALL_TOP - hop, -848).setFrame(hop > 4 ? 9 : 0).setFlipX(i % 2 === 1);
-    });
-    this.under.setVisible(false);
-    this.guards.forEach(({ sprite }) => sprite.setFrame(9));
+    if (done) this.nehemiah.setFrame(Math.floor(this.clock * 3) % 2 ? 9 : 0);
   }
 
   onEvent(event: GameEvent) {
-    if (event.type === 'filled') {
-      this.evening = 0.5;
-      this.scene.cameras.main.shake(90, 0.003);
-    }
-    if (event.type === 'turned') this.scene.tweens.add({ targets: this.stone, scale: 2.4, duration: 70, yoyo: true });
-    if (event.type === 'wrong') this.scene.tweens.add({ targets: this.stone, angle: 8, duration: 60, yoyo: true, repeat: 2, onComplete: () => this.stone.setAngle(0) });
+    if (event.type === 'laid') this.scene.cameras.main.shake(80, 0.003);
+    // A row of the wall is finished: evening comes, and a new day.
+    if (event.type === 'laid' && this.state.placed % PARTS === 0 && !this.state.done) this.evening = 0.55;
+    if (event.type === 'enemies') this.scene.cameras.main.shake(240, 0.004);
   }
 }

@@ -31,10 +31,14 @@ export class MissionScene extends MissionView<RuthState> {
     this.carried = this.sprite('basket');
     this.ring = this.scene.add.ellipse(0, 0, 58, 28).setStrokeStyle(4, 0xffffff).setDepth(-400);
     this.light = this.scene.add.rectangle(480, 270, 960, 540, 0xf08030, 0).setDepth(2000);
-    this.bigBasket = this.sprite('basket', 170, 104).setScale(4).setDepth(2100);
+    this.bigBasket = this.sprite('basket-big', 170, 104).setDepth(2100);
 
     this.evening = this.backdrop('evening').setDepth(2200).setVisible(false);
     this.naomi = this.sprite('core/naomi', 560, 396).setFlipX(true).setDepth(2300).setVisible(false);
+  }
+
+  get hero() {
+    return this.ruth;
   }
 
   update(seconds: number) {

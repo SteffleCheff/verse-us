@@ -19,4 +19,5 @@ import './bread.ts';
 import './wells.ts';
 import './zacchaeus.ts';
 import './joseph.ts';
+import './covers.ts';
 console.log('All pictures are painted.');

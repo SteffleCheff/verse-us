@@ -33,15 +33,15 @@ export class Result extends Phaser.Scene {
     this.moveExtras = addExtras('result', this);
     const g = this.add.graphics();
     drawPanel(g, 480, 262, 620, 400, { cut: 20 });
-    label(this, 480, 116, t('done'), 'name', { size: 56, color: UI.gold, width: 580 });
+    label(this, 480, 116, t('done'), 'huge', { color: UI.gold, width: 580 });
     for (let i = 0; i < 3; i++) {
       const x = 480 + (i - 1) * 150;
-      this.add.image(x, 230, 'core/star', 1).setScale(8);
+      this.add.image(x, 230, 'core/star-big', 1).setScale(4);
       if (i >= data.stars) continue;
-      const star = this.add.image(x, 230, 'core/star', 0).setScale(0);
-      this.tweens.add({ targets: star, scale: 8, angle: { from: -90, to: 0 }, delay: 350 + i * 420, duration: 420, ease: 'Back.out', onStart: () => audio.play('star') });
+      const star = this.add.image(x, 230, 'core/star-big', 0).setScale(0);
+      this.tweens.add({ targets: star, scale: 4, angle: { from: -90, to: 0 }, delay: 350 + i * 420, duration: 420, ease: 'Back.out', onStart: () => audio.play('star') });
     }
-    const points = label(this, 480, 342, `${t('points')}: 0`, 'name', { size: 42 });
+    const points = label(this, 480, 342, `${t('points')}: 0`, 'name');
     // The points count up while the stars land.
     const until = 350 + data.stars * 420;
     this.tweens.addCounter({ from: 0, to: data.score, duration: until, onUpdate: (tween) => points.setText(`${t('points')}: ${Math.round(tween.getValue()!)}`) });
@@ -49,7 +49,7 @@ export class Result extends Phaser.Scene {
     const tip = translate(data.mission, 'tip');
     const showTip = data.stars < 3 && tip !== 'tip';
     label(this, 480, showTip ? 378 : 392, t(`praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
-    if (showTip) label(this, 480, 422, `${t('tip')}: ${tip}`, 'text', { width: 540, height: 56, size: 25 });
+    if (showTip) label(this, 480, 422, `${t('tip')}: ${tip}`, 'text', { width: 540, height: 56 });
     roundButton(this, 480, 494, 'a', 22);
   }
 
@@ -77,12 +77,12 @@ export class Result extends Phaser.Scene {
 
     const g = this.add.graphics();
     drawPanel(g, 480, 256, 720, 440, { cut: 20 });
-    label(this, 480, 66, t('didyouknow'), 'name', { color: UI.gold, size: 40 });
+    label(this, 480, 66, t('didyouknow'), 'name', { color: UI.gold });
     cardPicture(this, 480, 190, mission.id, 402);
     g.lineStyle(4, UI.dark).strokeRect(278, 94, 404, 193);
-    label(this, 480, 352, translate(mission.id, fact.textKey), 'text', { width: 650, height: 96, size: 30 });
+    label(this, 480, 352, translate(mission.id, fact.textKey), 'text', { width: 650, height: 96 });
     label(this, 480, 432, scripture(fact.scripture), 'name', { color: UI.soft });
-    if (!mission.storyChecked) label(this, 760, 458, t('draft'), 'small', { color: UI.gold });
+    if (!mission.storyChecked) label(this, 760, 458, t('draft'), 'text', { color: UI.gold });
     roundButton(this, 480, 506, 'a', 20);
     if (saved.voice ?? mission.difficulty === 'leicht') audio.say(mission.id, fact.textKey);
   }

@@ -29,19 +29,22 @@ export class MissionScene extends MissionView<EliaState> {
     this.runner = this.sprite('core/elijah').setDepth(ROAD);
     this.rain = Array.from({ length: 90 }, (_, i) => this.scene.add.rectangle((i * 113) % 1000, (i * 71) % 540, 2, 14, i % 3 ? 0x8fa6c8 : 0xd3e4f8, 0.75).setAngle(12).setDepth(900));
     this.buildProgress();
-    this.town = this.scene.add.container(1300, ROAD - 6, [0, 150, 280].map((x, i) => this.sprite('core/house-lit', x, 0).setScale(2.4 - i * 0.3))).setDepth(ROAD - 5);
+    this.town = this.scene.add.container(1300, ROAD - 6, [0, 150, 280].map((x) => this.sprite('core/house-lit', x, 0))).setDepth(ROAD - 5);
   }
 
   /** The way to Jezreel: a line with three stages, a small runner and houses at the end. */
   private buildProgress() {
-    panel(this.scene, 545, 98, 670, 52, { cut: 10 }).setDepth(949);
+    panel(this.scene, 545, 122, 670, 48, { cut: 10 }).setDepth(949);
     const g = this.scene.add.graphics().setDepth(950);
-    g.fillStyle(0x26407a).fillRect(250, 98, 460, 12);
-    this.gone = this.scene.add.rectangle(250, 104, 0, 12, 0xf6cf55).setOrigin(0, 0.5).setDepth(950);
-    for (const stage of [1, 2]) g.fillStyle(0x9defff).fillRect(250 + (460 * stage) / 3 - 2, 94, 4, 20);
-    this.scene.add.sprite(726, 116, 'core/house-lit').setScale(0.6).setOrigin(0.5, 1).setDepth(950);
-    label(this.scene, 800, 104, this.t('goal'), 'small', { width: 110 }).setDepth(950).setStroke('#0B1B4D', 5);
-    this.marker = this.sprite('core/elijah').setScale(1).setDepth(951);
+    g.fillStyle(0x26407a).fillRect(250, 116, 460, 12);
+    this.gone = this.scene.add.rectangle(250, 122, 0, 12, 0xf6cf55).setOrigin(0, 0.5).setDepth(950);
+    for (const stage of [1, 2]) g.fillStyle(0x9defff).fillRect(250 + (460 * stage) / 3 - 2, 112, 4, 20);
+    label(this.scene, 794, 122, this.t('goal'), 'text', { width: 150 }).setDepth(950).setStroke('#0B1B4D', 5);
+    this.marker = this.sprite('core/elijah').setCrop(0, 0, 24, 13).setDepth(951);
+  }
+
+  get hero() {
+    return this.runner;
   }
 
   update(seconds: number) {
@@ -84,7 +87,7 @@ export class MissionScene extends MissionView<EliaState> {
       if (drop.x < -10) drop.x += 980;
     });
     const whole = settings.speeds.length;
-    this.marker.setPosition(250 + 460 * (state.done ? 1 : Math.min(1, (state.stage + state.stageTime / settings.stageSeconds) / whole)), 112);
+    this.marker.setPosition(250 + 460 * (state.done ? 1 : Math.min(1, (state.stage + state.stageTime / settings.stageSeconds) / whole)), 174);
     this.gone.width = this.marker.x - 250;
     this.marker.setFrame(this.runner.frame.name);
     if (state.done) this.town.x += (640 - this.town.x) * Math.min(1, seconds * 2.5);
@@ -93,7 +96,7 @@ export class MissionScene extends MissionView<EliaState> {
   onEvent(event: GameEvent) {
     if (event.type === 'stumble') this.scene.cameras.main.shake(140, 0.004);
     if (event.type !== 'stage') return;
-    const words = label(this.scene, 480, 200, this.t(`stage.${this.state.stage}`), 'name', { size: 44, width: 800 }).setStroke('#0B1B4D', 8).setDepth(960);
+    const words = label(this.scene, 480, 200, this.t(`stage.${this.state.stage}`), 'name', { width: 800 }).setStroke('#0B1B4D', 8).setDepth(960);
     this.scene.tweens.add({ targets: words, alpha: { from: 1, to: 0 }, delay: 1900, duration: 500, onComplete: () => words.destroy() });
   }
 }

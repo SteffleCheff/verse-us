@@ -28,7 +28,7 @@ export class Language extends Phaser.Scene {
       const g = this.add.graphics();
       drawPanel(g, 0, 0, 420, 200, { cut: 18 });
       const russian = language === 'ru';
-      const name = label(this, 0, -24, ownNames[language], 'name', { size: 74, russian });
+      const name = label(this, 0, -24, ownNames[language], 'huge', { russian });
       const line = label(this, 0, 54, String(textsOf('core', language).subtitle ?? ''), 'text', {
         width: 380,
         color: UI.soft,

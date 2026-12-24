@@ -1,7 +1,6 @@
 import { fish } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
-import { looks, personFrames, type Look } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
+import { personFrames, type Look } from './people.ts';
 import { bush, ground, hills, rock, sky, water } from './scenery.ts';
 
 const ART = 'src/missions/net/art';
@@ -110,23 +109,3 @@ saveSheet(ART, 'fire', [0, 1, 2].map((frame) => {
   fire(c, 16, 16, frame);
   return c;
 }));
-
-saveCard(
-  'net',
-  cardFramesOf((c, frame) => {
-    sky(c, 34, dawn, 6);
-    hills(c, 34, 14, ['#7C7FB4', '#9C9ACB', '#BDB4D8'], 5, 40);
-    water(c, 34, 74, 3, sea, frame * 3);
-    c.poly([[118, 40], [130, 33], [156, 31], [156, 44], [126, 43]], sand[2]).rect(130, 34, 26, 2, sand[3]).rect(120, 42, 36, 1, '#FFFFFF');
-    c.rect(141, 33, 6, 2, C.wood[0]).rect(142, 31 - (frame % 2), 2, 3 + (frame % 2), '#FFC04A').rect(145, 32, 1, 2, '#E8502A');
-    portrait(c, 38, 36, { ...looks.man, robe: C.teal }, {
-      blink: frame === 2,
-      hand: [25, 8],
-      otherHand: [29, 4],
-      hold: (p, x, y) => p.line(x - 6, y - 3, x + 20, y + 16, C.wood[4], 2),
-    });
-    net(c, 104, 60, 37, 14, frame % 3);
-    c.line(68, 47, 76, 53, C.wood[4], 2);
-    boat(c, -14, 56, 88, 26);
-  }),
-);

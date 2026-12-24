@@ -1,7 +1,4 @@
-import { bird } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
-import { looks, person } from './people.ts';
-import { cardFramesOf } from './portrait.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { bush, cloud, ground, hills, house, palm, reeds, sky, water } from './scenery.ts';
 
 const ART = 'src/missions/moses/art';
@@ -95,35 +92,3 @@ saveSheet(ART, 'basket', (['calm', 'crying'] as const).map((mood) => {
   const c = new Canvas(20, 14);
   c.ellipse(9.5, 6.5, 8, 4.5, '#FFFFFF').ellipse(9.5, 6.5, 3.4, 3.4, '#85522A').ellipse(9.5, 6.5, 1.6, 1.6, C.line).px(8, 5, '#FFFFFF').outline().save(`${ART}/eye.png`);
 }
-
-saveCard(
-  'moses',
-  cardFramesOf((c, frame) => {
-    const sway = [0, 1, 0, -1][frame];
-    sky(c, 26, ['#57B9F2', '#ABD0F9', '#F8DFB4', '#FBEFC9'], 4);
-    ground(c, 24, 46, grass, 3, 0.08);
-    palm(c, 140, 30, 24);
-    palm(c, 12, 28, 20);
-    // The sister at a distance, half hidden.
-    c.draw(person(looks.sister, { bob: frame === 1 ? 1 : 0, front: [2, 0], back: [-3, 0], hand: [6, 2], bend: 0, blink: frame === 2 }), 26, 14);
-    const back = new Canvas(156, 74);
-    reeds(back, 14, 34, 50, 26, 4, sway);
-    reeds(back, 48, 62, 50, 22, 6, sway);
-    reeds(back, 104, 154, 52, 34, 9, sway);
-    c.draw(back, 0, 0);
-    const wet = new Canvas(156, 74);
-    water(wet, 46, 74, 5, nile, frame);
-    c.draw(wet, 0, 0);
-    for (let x = 0; x < 156; x++) c.rect(x, 45 + Math.sin(x / 9), 1, 2, mud[1]);
-    const b = new Canvas(156, 74);
-    basket(b, 86, 52, 2, frame === 3 ? 'blink' : 'calm');
-    c.draw(b.outline(), 0, 0);
-    for (let i = 0; i < 9; i++) c.rect(50 + i * 8, 69 + (i % 2), 6, 1, i % 2 ? nile[3] : '#FFFFFF');
-    const front = new Canvas(156, 74);
-    reeds(front, 0, 30, 76, 44, 2, sway);
-    reeds(front, 130, 156, 76, 50, 7, sway);
-    reeds(front, 30, 48, 76, 20, 12, sway);
-    c.draw(front, 0, 0);
-    c.draw(bird(frame % 3), 104 - frame * 2, 4);
-  }),
-);

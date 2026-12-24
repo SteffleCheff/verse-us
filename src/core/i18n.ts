@@ -1,8 +1,7 @@
 import names from './names.json';
-import { saved } from './storage.ts';
+import { saved, type Language } from './storage.ts';
 
-export const languages = ['de', 'en', 'it', 'es', 'ru'] as const;
-export type Language = (typeof languages)[number];
+export { languages, type Language } from './storage.ts';
 export type Texts = Record<string, string | boolean>;
 
 const files = import.meta.glob<Texts>(['./text.*.json', '../missions/*/text.*.json', '../extras/*/text.*.json'], {

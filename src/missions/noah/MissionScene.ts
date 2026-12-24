@@ -31,9 +31,13 @@ export class MissionScene extends MissionView<NoahState> {
     this.noah = this.sprite('core/noah');
     this.arrow = this.scene.add.triangle(0, 0, 0, 0, 28, 0, 14, 20, 0xfff0a0).setStrokeStyle(3, 0x160906).setDepth(900);
     // Seven suns: the seven days pass with the groups that go in.
-    label(this.scene, 122, 118, this.t('days'), 'small', { width: 200 }).setStroke('#0B1B4D', 5).setDepth(890);
+    label(this.scene, 122, 118, this.t('days'), 'text', { width: 200 }).setStroke('#0B1B4D', 5).setDepth(890);
     this.days = Array.from({ length: 7 }, (_, i) => this.scene.add.circle(50 + i * 24, 144, 8, 0x26407a).setStrokeStyle(3, 0x060d2b).setDepth(890));
     this.family = FAMILY.map((name, i) => this.place(this.sprite(`core/${name}`), i < PACKING.length ? PACKING[i].x : -40 - (i - PACKING.length) * 34, i < PACKING.length ? 322 : 400 + (i % 2) * 16));
+  }
+
+  get hero() {
+    return this.noah;
   }
 
   update(seconds: number) {

@@ -36,7 +36,7 @@ Die Zahl ist die Nummer auf der Karte, das Wort ist der Name des Ordners. Danach
 ## 3. Der Ablauf
 
 1. Das Spiel führt sich selbst vor. Man sieht dabei, wie sich Stick und Knöpfe bewegen.
-2. Mit A geht es los. Zuerst kommt ein kurzer Text (`intro`).
+2. Mit A geht es los. Zuerst kommt ein kurzer Text (`intro`). Über der Spielfigur steht, wer man ist: `hero` in den Texten und `get hero()` in `MissionScene.ts`.
 3. Das Kind spielt.
 4. Am Ende kommt ein Text (`ending`), dann Sterne, dann ein Fakt mit Bibelstelle.
 
@@ -45,6 +45,10 @@ Um die Texte, Sterne, Pause, Ton und Sprachen kümmert sich `src/core`. In `logi
 ## 4. Regeln, die immer gelten
 
 - Nur ein Stick und zwei Knöpfe. Stick, A und B kommen alle in der Vorführung vor.
+- Man erkennt die Geschichte sofort: Die Person oder das Ereignis steht im Titel, der Anfangstext sagt, was man tut und warum.
+- Das Spielen selbst zeigt etwas aus der Geschichte, zum Beispiel wie mühsam das Suchen war. Ein Geschicklichkeitsspiel ohne Bezug gehört nicht hinein.
+- Jedes Spiel geht von allein zu Ende, auch wenn niemand mehr spielt.
+- Alle Bilder sind so einfach wie die kleinen Figuren im Spiel: wenige Farben, keine feinen Schatten, ein Bildpunkt ist immer gleich groß.
 - Niemand verliert. Bei einem Fehler geht es ein kleines Stück zurück.
 - Leichte Spiele haben keine Uhr und gehen auch ohne Lesen.
 - Alles, was in der Bibel steht, stimmt. Vergleiche mit der Neuen-Welt-Übersetzung. Erfundenes kommt auf die Liste `inventedForGameplay`.

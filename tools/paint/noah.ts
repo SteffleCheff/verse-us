@@ -1,7 +1,5 @@
 import { animals, beast } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
-import { looks } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { bush, cloud, ground, hills, sky, tree } from './scenery.ts';
 
 const ART = 'src/missions/noah/art';
@@ -97,19 +95,3 @@ const lighter = (name: 'sheep' | 'cow' | 'elephant' | 'bear' | 'gazelle' | 'rabb
   });
 };
 for (const name of ['sheep', 'cow', 'elephant', 'bear', 'gazelle', 'donkey', 'rabbit'] as const) saveSheet(ART, `${name}-female`, lighter(name));
-
-saveCard(
-  'noah',
-  cardFramesOf((c, frame) => {
-    sky(c, 40, C.sky, 6);
-    cloud(c, 4 + frame, 12, 30);
-    ground(c, 40, 74, grass, 5, 0.07);
-    ark(c, 40, 6, 116, 48, 70, 26, 34);
-    c.poly([[70, 54], [96, 54], [112, 74], [58, 74]], C.wood[3]);
-    for (let i = 0; i < 5; i++) c.rect(69 - i * 2.4, 56 + i * 4, 28 + i * 5.6, 1, C.wood[1]).rect(69 - i * 2.4, 57 + i * 4, 28 + i * 5.6, 1, C.wood[4]);
-    c.draw(beast(animals.elephant, 2 + frame), 100, 36, true);
-    c.draw(beast(animals.lioness, 2 + ((frame + 1) % 4)), 70, 49, true);
-    c.draw(beast(animals.sheep, 2 + frame), 60, 34);
-    portrait(c, 28, 34, { ...looks.noah, scarf: C.brown }, { blink: frame === 1, hand: [2, 18], otherHand: frame % 2 ? [20, 0] : [20, 2] });
-  }),
-);

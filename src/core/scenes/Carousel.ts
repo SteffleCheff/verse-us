@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import { Card } from '../card.ts';
-import { addExtras, shownMissions, startGame } from '../extras.ts';
+import { addExtras, shownMissions } from '../extras.ts';
 import { t } from '../i18n.ts';
 import { input } from '../input.ts';
 import { smallLogo } from '../logo.ts';
@@ -68,7 +68,7 @@ export class Carousel extends Phaser.Scene {
     if (input.now.aHit) {
       if (playable) {
         audio.play('confirm');
-        startGame(this, mission.id);
+        go(this, 'Play', { mission: mission.id });
       } else {
         this.shake = 0.35;
         audio.play('no');

@@ -2,7 +2,6 @@ import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import type { BaseState, DemoBot, GameEvent, Logic } from '../game.ts';
 import { Run, clamp, needsFriend } from '../game.ts';
-import { showResult } from '../extras.ts';
 import { t, translate } from '../i18n.ts';
 import { Edges, NO_INPUT, input, type Controls } from '../input.ts';
 import { botOf, logicOf, missionById, viewOf, type MissionInfo } from '../missions.ts';
@@ -17,6 +16,8 @@ const STEP = 1 / 60;
 const DEMO_SECONDS = 22;
 const DEMO_SEED = 7;
 const TOP = 10_000;
+/** So long the name of the figure stays above it. */
+const TAG_SECONDS = 5;
 
 /** Runs a mission: first the self-playing demo, then the game with the real stick. */
 export class Play extends Phaser.Scene {
@@ -40,6 +41,8 @@ export class Play extends Phaser.Scene {
   private hintKey = '';
   private bar?: Phaser.GameObjects.Rectangle;
   private pause?: Pause;
+  /** "Du bist Noah", above the figure that the player moves. */
+  private tag?: Phaser.GameObjects.Container;
 
   constructor() {
     super('Play');
@@ -56,9 +59,10 @@ export class Play extends Phaser.Scene {
     audio.loop(this.mission.music);
     this.begin(!data.skipDemo);
     if (!this.mission.storyChecked || !this.languageChecked()) {
-      const box = panel(this, 0, 0, 92, 28, { cut: 6, alpha: 0.85, shadow: false });
-      const words = label(this, 0, -1, t('draft'), 'small', { width: 84, color: UI.gold });
-      this.lasting.add(pin(this.add.container(906, 20, [box, words]).setDepth(TOP + 5)));
+      const words = label(this, 0, 0, t('draft'), 'text', { color: UI.gold });
+      const width = words.displayWidth + 24;
+      const box = panel(this, 0, 0, width, 28, { cut: 6, alpha: 0.85, shadow: false });
+      this.lasting.add(pin(this.add.container(956 - width / 2, 18, [box, words]).setDepth(TOP + 5)));
     }
   }
 
@@ -82,7 +86,7 @@ export class Play extends Phaser.Scene {
     this.cameras.main.setScroll(0, 0);
     this.view = new this.ViewClass(this, this.mission.id, this.run.state);
     this.view.build();
-    this.bar = undefined;
+    this.bar = this.tag = undefined;
     if (!demo) {
       pin(this.add.rectangle(480, 536, 960, 8, UI.dark).setDepth(TOP - 2));
       this.bar = pin(this.add.rectangle(0, 536, 0, 8, 0xffd95a).setOrigin(0, 0.5).setDepth(TOP - 1));
@@ -98,18 +102,17 @@ export class Play extends Phaser.Scene {
   private buildDemoOverlay() {
     const text = (key: string) => translate(this.mission.id, key);
     const g = this.add.graphics();
-    drawPanel(g, 480, 34, 720, 50, { cut: 10, alpha: 0.94 });
+    drawPanel(g, 480, 47, 720, 90, { cut: 10, alpha: 0.94 });
     drawPanel(g, 480, 500, 940, 66, { cut: 12, alpha: 0.94 });
-    drawPanel(g, 480, 72, 170, 30, { cut: 7, shadow: false });
     const stick = drawnStick(this, 62, 502);
     const a = roundButton(this, 340, 499, 'a', 20);
     const b = roundButton(this, 600, 499, 'b', 20);
     const side = (x: number, key: string, width: number) =>
-      label(this, x, 499, text(key), 'text', { align: 'left', width, height: 54, size: 25 });
+      label(this, x, 499, text(key), 'text', { align: 'left', width, height: 54 });
     this.overlay = this.add.container(0, 0, [
       g,
-      label(this, 480, 33, text('how'), 'text', { width: 690, height: 40 }),
-      label(this, 480, 71, t('demo'), 'small', { color: UI.gold, width: 156 }),
+      label(this, 480, 60, text('how'), 'text', { width: 690, height: 50 }),
+      label(this, 480, 20, t('demo'), 'text', { color: UI.gold, width: 690 }),
       stick,
       a,
       b,
@@ -136,7 +139,7 @@ export class Play extends Phaser.Scene {
       b.press(controls.b);
       if (controls.aHit) spread(a);
       if (controls.bHit) spread(b);
-      start.setScale(1 + 0.05 * Math.sin(this.time.now / 200));
+      start.setAlpha(this.time.now % 1000 < 700 ? 1 : 0.5);
     };
   }
 
@@ -165,6 +168,7 @@ export class Play extends Phaser.Scene {
       real = { ...real, aHit: false, bHit: false };
     }
     view.update(seconds);
+    this.showTag();
     this.showStory();
     this.showHint();
     this.bar?.setSize(960 * run.progress, 8);
@@ -200,7 +204,7 @@ export class Play extends Phaser.Scene {
   }
 
   private showGo() {
-    const words = label(this, 480, 240, t('go'), 'name', { size: 110, color: UI.gold }).setStroke('#0B1B4D', 14).setDepth(TOP);
+    const words = label(this, 480, 240, t('go'), 'huge', { color: UI.gold }).setStroke('#0B1B4D', 14).setDepth(TOP);
     pin(words);
     this.tweens.add({ targets: words, scale: { from: 0.5, to: 1.15 }, alpha: { from: 1, to: 0 }, duration: 900, ease: 'Quad.in', onComplete: () => words.destroy() });
   }
@@ -235,6 +239,28 @@ export class Play extends Phaser.Scene {
     }
   }
 
+  private showTag() {
+    const hero = this.view!.hero;
+    const name = translate(this.mission.id, 'hero');
+    if (this.demo || !hero || this.run!.state.time > TAG_SECONDS) {
+      this.tag?.destroy();
+      this.tag = undefined;
+      return;
+    }
+    if (!this.tag) {
+      const words = label(this, 0, 0, t('hero', { name }), 'text', { color: UI.gold });
+      const sign = this.add.container(0, -32, [panel(this, 0, 0, words.displayWidth + 28, 36, { cut: 8, alpha: 0.94, shadow: false }), words]).setSize(words.displayWidth + 28, 36);
+      this.tag = this.add.container(0, 0, [this.add.triangle(0, -8, 0, 0, 20, 0, 10, 12, 0x9defff), sign]).setDepth(TOP - 1);
+    }
+    const { x, y } = hero.getWorldPoint();
+    // The words stay on the screen, the arrow stays above the figure.
+    const sign = this.tag.last as Phaser.GameObjects.Container;
+    const half = sign.width / 2 + 8;
+    const left = this.cameras.main.scrollX;
+    sign.x = Math.round(Phaser.Math.Clamp(x, left + half, left + 960 - half) - x);
+    this.tag.setPosition(Math.round(x), Math.round(y - hero.displayHeight) - Math.round(Math.sin(this.time.now / 160) + 1) * 2);
+  }
+
   private showStory() {
     const key = this.run!.state.story?.key ?? '';
     if (key === this.storyKey) return;
@@ -242,11 +268,13 @@ export class Play extends Phaser.Scene {
     this.storyBox?.destroy();
     this.storyBox = undefined;
     if (!key) return audio.hush();
-    // Large letters need a larger box.
-    const [width, height] = saved.bigText ? [920, 126] : [800, 100];
+    // Large letters and long texts need a larger box.
+    const width = saved.bigText ? 920 : 800;
+    const words = label(this, -26, 0, translate(this.mission.id, key), 'text', { width: width - 140, height: 114 });
+    const height = Math.max(100, Math.ceil(words.displayHeight / 4) * 4 + 24);
     this.storyBox = this.add.container(480, Math.min(this.view!.storyY, 532 - height / 2), [
       panel(this, 0, 0, width, height, { cut: 14 }),
-      label(this, -26, -1, translate(this.mission.id, key), 'text', { width: width - 140, height: height - 16 }),
+      words,
       roundButton(this, width / 2 - 42, height / 2 - 34, 'a', 17),
     ]).setDepth(TOP);
     pin(this.storyBox);
@@ -264,7 +292,7 @@ export class Play extends Phaser.Scene {
     if (!key) return;
     const button = friend ? undefined : hint?.button;
     const words = label(this, button ? 18 : 0, -1, friend ? t('friend') : translate(this.mission.id, key), 'text', { width: 620, height: 36 });
-    const width = words.width + (button ? 80 : 40);
+    const width = words.displayWidth + (button ? 80 : 40);
     const parts: Phaser.GameObjects.GameObject[] = [panel(this, 0, 0, width, 42, { cut: 9, alpha: 0.92 }), words];
     if (button) parts.push(roundButton(this, -width / 2 + 26, -1, button, 13));
     this.hintBox = pin(this.add.container(480, 510, parts).setDepth(TOP));
@@ -301,7 +329,7 @@ export class Play extends Phaser.Scene {
     const { score, state } = this.run!;
     const { stars } = state;
     const result = { score, stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
-    showResult(this, { mission: this.mission.id, ...result });
+    go(this, 'Result', { mission: this.mission.id, ...result });
   }
 }
 

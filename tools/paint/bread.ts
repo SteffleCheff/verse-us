@@ -1,7 +1,6 @@
 import { fish } from './animals.ts';
-import { C, Canvas, randomFrom, saveCard, saveSheet } from './canvas.ts';
+import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, personFrames, type Look } from './people.ts';
-import { cardFramesOf, portrait } from './portrait.ts';
 import { bush, cloud, ground, hills, sky, water } from './scenery.ts';
 
 const ART = 'src/missions/bread/art';
@@ -96,24 +95,3 @@ saveSheet(ART, 'full', [0].map(() => {
   basket(c, 15, 22, 22, 11, 'bread');
   return c;
 }));
-
-saveCard(
-  'bread',
-  cardFramesOf((c, frame) => {
-    sky(c, 30, evening, 6);
-    hills(c, 30, 12, ['#8A7FB0', '#A898C4', '#C8B6D4'], 5, 38);
-    ground(c, 32, 74, grass, 4, 0.07);
-    const random = randomFrom(3);
-    for (let row = 0; row < 3; row++) for (let i = 0; i < 16; i++) c.rect(66 + i * 6 + row * 2, 34 + row * 5 - ((i + frame) % 7 === 0 ? 1 : 0), 4, 4, [C.red[2], C.teal[2], C.blue[2], C.purple[2], C.linen[1]][Math.floor(random() * 5)]).rect(67 + i * 6 + row * 2, 32 + row * 5 - ((i + frame) % 7 === 0 ? 1 : 0), 2, 2, C.linen[2]);
-    basket(c, 104, 72, 34, 15, 'bread');
-    basket(c, 142, 73, 30, 14, 'fish');
-    portrait(c, 38, 42, looks.man, {
-      blink: frame === 2,
-      hand: [20, 9],
-      otherHand: [24, 5],
-      hold: (p, x, y) => {
-        for (const [dx, dy] of [[-3, -4], [6, -5], [2, -9]]) p.ellipse(x + dx, y + dy, 7, 4, C.line).ellipse(x + dx, y + dy, 6, 3, C.barley[1]).rect(x + dx - 3, y + dy - 2, 5, 1, C.barley[3]);
-      },
-    });
-  }),
-);
