@@ -181,10 +181,8 @@ export function go(scene: Scene, next: string, data: object = {}) {
   if (scene.data.get('leaving')) return;
   scene.data.set('leaving', true);
   scene.cameras.main.fadeOut(180, 0, 0, 0);
-  scene.cameras.main.once('camerafadeoutcomplete', () => {
-    scene.data.set('leaving', false);
-    scene.scene.start(next, data);
-  });
+  // The old screen still runs for one more frame, so only arrive() ends the leaving.
+  scene.cameras.main.once('camerafadeoutcomplete', () => scene.scene.start(next, data));
 }
 
 export function arrive(scene: Scene) {
