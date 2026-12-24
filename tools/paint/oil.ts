@@ -51,6 +51,17 @@ function lamp(c: Canvas, x: number, y: number, frame = 0) {
     c.rect(x + 9, 40, 2, 26, C.wood[1]).rect(x + 20, 40, 2, 26, C.wood[1]).rect(x - 3, 66, 36, 3, wall[4]);
     for (let y = 0; y < 30; y++) if (y % 3 !== 2) c.on(floor, (p) => p.rect(x + 8 + y * 0.9, 162 + y, 34 + y * 0.5, 1, floor[4]));
   }
+  // A woven hanging, a niche with bowls, and herbs that dry under the beams.
+  c.rect(208, 28, 68, 3, C.wood[1]).rect(208, 28, 68, 1, C.wood[3]).rect(212, 31, 60, 62, C.red[1]);
+  for (const [y, h, color] of [[33, 5, C.gold[1]], [42, 8, C.teal[2]], [54, 5, C.linen[2]], [63, 8, C.blue[2]], [75, 5, C.gold[1]], [84, 4, C.linen[2]]] as const) c.rect(212, y, 60, h, color);
+  for (let x = 214; x < 270; x += 8) c.rect(x, 44, 4, 4, C.gold[2]).rect(x + 2, 65, 4, 4, C.linen[3]).rect(x, 93, 2, 5, C.red[2]);
+  c.rect(270, 31, 2, 62, C.red[0]);
+  c.rect(104, 88, 34, 28, C.wood[0]).rect(106, 90, 30, 26, '#5A3A2C').rect(102, 116, 38, 3, wall[4]);
+  c.ellipse(114, 113, 6, 3, clay[2]).rect(109, 110, 10, 2, clay[3]).ellipse(128, 112, 5, 4, clay[1]).rect(124, 108, 8, 2, clay[3]);
+  for (const x of [300, 312, 324]) {
+    c.rect(x, 16, 1, 8, C.wood[3]);
+    for (let i = 0; i < 7; i++) c.line(x, 23, x - 4 + (i % 5) * 2, 30 + (i % 3) * 2, i % 2 ? C.green[2] : C.olive[2]);
+  }
   // Shelf with a lamp and folded cloth, and a mat for the full jars.
   c.rect(394, 82, 66, 4, C.wood[3]).rect(394, 86, 66, 2, C.wood[0]).rect(400, 88, 3, 8, C.wood[1]).rect(450, 88, 3, 8, C.wood[1]);
   lamp(c, 410, 79);
