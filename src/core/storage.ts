@@ -1,4 +1,5 @@
-import type { Language } from './i18n.ts';
+export const languages = ['de', 'en', 'it', 'es', 'ru'] as const;
+export type Language = (typeof languages)[number];
 
 interface Saved {
   language: Language;
@@ -17,9 +18,30 @@ interface Saved {
 const KEY = 'verse-us';
 const empty = (): Saved => ({ language: 'de', lastMission: 'ruth', voice: null, volume: 0.8, hidden: [], scores: {}, bigText: false, slow: false });
 
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Takes only what has the right form, so that damaged data can never stop the game. */
+export function clean(data: unknown): Saved {
+  const result = empty();
+  if (!isObject(data)) return result;
+  if (languages.includes(data.language as Language)) result.language = data.language as Language;
+  if (typeof data.lastMission === 'string') result.lastMission = data.lastMission;
+  if (typeof data.voice === 'boolean') result.voice = data.voice;
+  if (typeof data.volume === 'number' && data.volume >= 0 && data.volume <= 1) result.volume = data.volume;
+  if (Array.isArray(data.hidden)) result.hidden = data.hidden.filter((id) => typeof id === 'string');
+  for (const key of ['bigText', 'slow'] as const) if (typeof data[key] === 'boolean') result[key] = data[key];
+  for (const [mission, list] of Object.entries(isObject(data.scores) ? data.scores : {})) {
+    if (!Array.isArray(list)) continue;
+    result.scores[mission] = list
+      .filter((entry) => isObject(entry) && typeof entry.animal === 'string' && Number.isFinite(entry.score))
+      .sort((a, b) => b.score - a.score);
+  }
+  return result;
+}
+
 function load(): Saved {
   try {
-    return { ...empty(), ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    return clean(JSON.parse(localStorage.getItem(KEY) ?? '{}'));
   } catch {
     return empty();
   }
