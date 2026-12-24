@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
-import { label, roundButton } from '../../core/ui.ts';
+import { label, panel, roundButton } from '../../core/ui.ts';
 import { MissionView, PERSON, type Sprite } from '../../core/view.ts';
 import type { GideonState, Man } from './logic.ts';
 
@@ -16,7 +16,7 @@ export class MissionScene extends MissionView<GideonState> {
   private current?: Man;
   private staying: Sprite[] = [];
   private going: Sprite[] = [];
-  private bubbles!: Phaser.GameObjects.Container;
+  private signs: Phaser.GameObjects.Container[] = [];
   private ripple!: Phaser.GameObjects.Ellipse;
 
   build() {
@@ -29,20 +29,18 @@ export class MissionScene extends MissionView<GideonState> {
     for (let i = 0; i < 7; i++) this.place(this.sprite(`core/${LOOKS[i % 5]}`), 370 + i * 36, 184 + (i % 2) * 10).setFlipX(i % 2 === 0);
     this.staying = this.group(806);
     this.going = this.group(60);
-    this.buildBubbles();
+    this.buildSigns();
   }
 
   private group(x: number) {
     return Array.from({ length: 6 }, (_, i) => this.place(this.sprite(`core/${LOOKS[(i + 2) % 5]}`), x + (i % 3) * 40, 250 + Math.floor(i / 3) * 44).setVisible(false).setFlipX(x > 480));
   }
 
-  /** Small pictures that show which button means what. */
-  private buildBubbles() {
-    const picture = (frame: number, x: number) => this.sprite('core/man', x, 34, frame);
-    const g = this.scene.add.graphics();
-    g.fillStyle(0x0b1b4d, 0.86).fillRoundedRect(-150, -46, 140, 92, 12).fillRoundedRect(10, -46, 140, 92, 12);
-    const stars = [roundButton(this.scene, -118, 0, 'a', 18), roundButton(this.scene, 42, 0, 'b', 18)];
-    this.bubbles = this.scene.add.container(480, 136, [g, picture(MOUTH, -56), picture(KNEEL, 100), ...stars]).setDepth(800);
+  /** One sign above each group: who laps stays on the right, who kneels goes to the left. */
+  private buildSigns() {
+    this.signs = ([['b', KNEEL, 110], ['a', MOUTH, 850]] as const).map(([button, frame, x]) =>
+      this.scene.add.container(x, 118, [panel(this.scene, 0, 0, 148, 96), roundButton(this.scene, -40, 0, button, 20), this.sprite('core/man', 28, 34, frame)]).setDepth(800),
+    );
   }
 
   update() {
@@ -63,7 +61,7 @@ export class MissionScene extends MissionView<GideonState> {
     this.ripple.setVisible(man.phase === 'drinking').setPosition(man.x + 34, 402).setScale(0.5 + part).setAlpha(1 - part);
     this.staying.forEach((sprite, i) => sprite.setVisible(i < staying).setFrame(this.state.done && Math.floor(this.clock * 4 + i) % 2 ? 9 : 0));
     this.going.forEach((sprite, i) => sprite.setVisible(i < leaving));
-    this.bubbles.setVisible(!story).setScale(help ? 1 + this.glow * 0.08 : 1);
+    this.signs.forEach((sign) => sign.setVisible(!story).setScale(help ? 1 + this.glow * 0.08 : 1));
   }
 
   /** Everyone first bends down in the same way. Then he laps from his hand, or he kneels. */
