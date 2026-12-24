@@ -45,7 +45,7 @@ export class Card {
     const ribbon = scene.add.graphics();
     drawPanel(ribbon, 0, 98, 310, 38, { cut: 10, shadow: false });
     const subtitle = label(scene, 0, 98, translate(mission.id, 'subtitle'), 'text', { width: 290, height: 32 });
-    const description = label(scene, 0, 147, translate(mission.id, 'description'), 'text', { width: 330, height: 60, size: 25 });
+    const description = label(scene, 0, 147, translate(mission.id, 'description'), 'text', { width: 288, height: 60, size: 25 });
     this.details = scene.add.container(0, 0, [ribbon, subtitle, description]);
     if (mission.status === 'planned') {
       this.details.add(label(scene, 0, -78, t('soon'), 'name', { color: UI.gold }).setStroke('#0B1B4D', 8));
