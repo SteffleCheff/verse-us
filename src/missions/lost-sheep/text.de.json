@@ -2,5 +2,17 @@
   "translationChecked": true,
   "title": "Das verlorene Schaf",
   "subtitle": "Wo bist du?",
-  "description": "Ein Schaf fehlt! Such, bis du es findest."
+  "description": "Ein Schaf fehlt! Such, bis du es findest.",
+  "how": "Ein Schaf fehlt! Schau hinter Büsche und Felsen.",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Nachschauen",
+  "demo.b": "B: Rufen",
+  "intro": "Jesus erzählte dieses Gleichnis: Ein Mann hat 100 Schafe, und eines fehlt. Hilf ihm suchen!",
+  "hint.look": "Nachschauen",
+  "hint.call": "Rufen: Das Schaf antwortet!",
+  "hint.home": "Bring das Schaf nach Hause!",
+  "story.found": "Da ist es! Der Hirte legt das Schaf auf seine Schultern und freut sich.",
+  "ending": "Zu Hause ruft er Freunde und Nachbarn zusammen. Alle freuen sich mit ihm!",
+  "fact.joy": "Jesus erzählte: Im Himmel freut man sich sehr, wenn jemand bereut und umkehrt.",
+  "fact.search": "Im Gleichnis sucht der Mann sein Schaf so lange, bis er es findet."
 }

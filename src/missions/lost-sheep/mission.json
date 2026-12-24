@@ -2,13 +2,27 @@
   "id": "lost-sheep",
   "number": 11,
   "difficulty": "leicht",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Luke 15",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "calm",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.joy",
+      "scripture": "Luke 15:7"
+    },
+    {
+      "textKey": "fact.search",
+      "scripture": "Luke 15:4"
+    }
+  ],
+  "inventedForGameplay": [
+    "Büsche, Felsen und Verstecke",
+    "Die Spuren und das Rufen",
+    "Vogel, Eidechse, Blumen und Schildkröte",
+    "Die Punkte"
+  ]
 }
