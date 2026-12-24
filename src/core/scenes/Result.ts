@@ -41,7 +41,11 @@ export class Result extends Phaser.Scene {
       const star = this.add.image(x, 230, 'core/star', 0).setScale(0);
       this.tweens.add({ targets: star, scale: 8, angle: { from: -90, to: 0 }, delay: 350 + i * 420, duration: 420, ease: 'Back.out', onStart: () => audio.play('star') });
     }
-    label(this, 480, 342, `${t('points')}: ${data.score}`, 'name', { size: 42 });
+    const points = label(this, 480, 342, `${t('points')}: 0`, 'name', { size: 42 });
+    // The points count up while the stars land.
+    const until = 350 + data.stars * 420;
+    this.tweens.addCounter({ from: 0, to: data.score, duration: until, onUpdate: (tween) => points.setText(`${t('points')}: ${Math.round(tween.getValue()!)}`) });
+    this.time.addEvent({ delay: 70, repeat: Math.floor(until / 70) - 1, callback: () => audio.play('tick') });
     label(this, 480, 392, t(`praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
     roundButton(this, 480, 494, 'a', 22);
   }
@@ -59,6 +63,8 @@ export class Result extends Phaser.Scene {
     this.showingFact = true;
     this.age = 0;
     this.moveExtras = undefined;
+    this.tweens.killAll();
+    this.time.removeAllEvents();
     this.children.removeAll(true);
     landscape(this);
     const mission = missionById(this.result.mission);
