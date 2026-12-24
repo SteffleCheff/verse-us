@@ -6,4 +6,5 @@ import './gideon.ts';
 import './noah.ts';
 import './david.ts';
 import './creation.ts';
+import './paulus.ts';
 console.log('All pictures are painted.');
