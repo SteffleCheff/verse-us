@@ -2,13 +2,27 @@
   "id": "moses",
   "number": 2,
   "difficulty": "mittel",
-  "status": "planned",
+  "status": "playable",
   "origin": "plan",
   "scripture": "Exodus 2",
   "storyChecked": false,
-  "artStatus": "missing",
+  "artStatus": "drawn",
   "artChecked": false,
   "music": "night",
-  "facts": [],
-  "inventedForGameplay": []
+  "facts": [
+    {
+      "textKey": "fact.basket",
+      "scripture": "Exodus 2:3"
+    },
+    {
+      "textKey": "fact.sister",
+      "scripture": "Exodus 2:4"
+    }
+  ],
+  "inventedForGameplay": [
+    "Das Schleichen von Schilf zu Schilf",
+    "Die Leute auf dem Weg",
+    "Die fünf Verstecke",
+    "Dass die Schwester immer wieder zum Körbchen schaut"
+  ]
 }

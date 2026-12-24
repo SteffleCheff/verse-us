@@ -1,0 +1,21 @@
+{
+  "walk": 118,
+  "run": 215,
+  "breathSeconds": 0.9,
+  "breathBack": 0.35,
+  "lookSeconds": 1.3,
+  "watchers": [
+    { "look": "man", "from": 110, "to": 268, "walkSeconds": 2.5, "watchSeconds": 1.7 },
+    { "look": "woman", "from": 414, "to": 268, "walkSeconds": 2.1, "watchSeconds": 1.7 },
+    { "look": "harvester", "from": 560, "to": 414, "walkSeconds": 1.7, "watchSeconds": 1.6 },
+    { "look": "servant", "from": 706, "to": 560, "walkSeconds": 1.5, "watchSeconds": 1.8 }
+  ],
+  "warnSeconds": 0.7,
+  "sightWidth": 58,
+  "arrivalSeconds": 9,
+  "placePoints": 10,
+  "lookPoints": 10,
+  "unseenPoints": 5,
+  "threeStarsUpTo": 2,
+  "twoStarsUpTo": 6
+}
