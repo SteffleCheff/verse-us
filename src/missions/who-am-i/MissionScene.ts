@@ -1,12 +1,13 @@
 import type Phaser from 'phaser';
-import type { GameEvent } from '../../core/game.ts';
-import { panel } from '../../core/ui.ts';
+import { clamp, type GameEvent } from '../../core/game.ts';
+import { bigWord, panel } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
 import { CLUES, DOORS, PEOPLE, type WhoState } from './logic.ts';
 import settings from './settings.json';
 
 const STREET = 392;
 const LINES = [100, 128, 156];
+const LINE_WIDTH = 590;
 
 export class MissionScene extends MissionView<WhoState> {
   private child!: Sprite;
@@ -23,7 +24,7 @@ export class MissionScene extends MissionView<WhoState> {
   build() {
     const { add } = this.scene;
     this.backdrop('street');
-    const word = (x: number, y: number, size: number, color = '#FFFFFF') => add.text(x, y, '', { fontFamily: '"Jersey 20"', fontSize: size, color, stroke: '#160906', strokeThickness: 5 }).setOrigin(0.5);
+    const word = (x: number, y: number, size: number, color = '#FFFFFF') => bigWord(this.scene, x, y, '', size, color);
     this.houses = DOORS.map((x) => ({
       shadow: this.sprite('shadows', x - 74, 318).setDepth(-900),
       person: this.sprite('core/noah', x, STREET).setVisible(false),
@@ -49,7 +50,14 @@ export class MissionScene extends MissionView<WhoState> {
     this.light.setPosition(child.x + child.facing * 14, child.y - 34).setScale(1 + this.glow * 0.06);
 
     this.round.setText(this.t('round', { round: Math.min(round + 1, settings.rounds), rounds: settings.rounds }));
-    this.lines.forEach((line, i) => line.setVisible(i < clues).setText(this.t(`clue.${PEOPLE[answer]}.${i + 1}`)));
+    this.lines.forEach((line, i) => {
+      const clue = this.t(`clue.${PEOPLE[answer]}.${i + 1}`);
+      line.setVisible(i < clues);
+      if (line.text === clue) return;
+      line.setFontSize(28).setText(clue);
+      // Long translations get smaller, so that the picture on the right stays free.
+      if (line.width > LINE_WIDTH) line.setFontSize(Math.floor((28 * LINE_WIDTH) / line.width));
+    });
     this.lamps.forEach((lamp, i) => lamp.setFillStyle(i < clues ? 0xf6cf55 : 0x26377e));
     this.picture.setVisible(clues === CLUES).setFrame(answer).setScale(2 + this.glow * 0.1);
 
@@ -66,7 +74,9 @@ export class MissionScene extends MissionView<WhoState> {
       const out = open.right ? Math.min(1, (settings.openSeconds - open.left) * 2) * 26 : 0;
       this.place(person.setTexture(`core/${PEOPLE[houses[i]]}`), DOORS[i], STREET + out, open.right ? STREET + out : -750);
       person.setFrame(Math.floor(this.clock * 4) % 2 ? 9 : 0).setFlipX(child.x < DOORS[i]);
-      this.name.setText(open.right ? this.t(`name.${PEOPLE[houses[i]]}`) : this.t('wrong')).setPosition(Math.min(860, Math.max(100, DOORS[i])), 286);
+      this.name.setText(open.right ? this.t(`name.${PEOPLE[houses[i]]}`) : this.t('wrong'));
+      const edge = this.name.width / 2 + 10;
+      this.name.setPosition(clamp(DOORS[i], edge, 960 - edge), 286);
     });
   }
 

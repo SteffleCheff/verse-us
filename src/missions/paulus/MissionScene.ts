@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
+import { bigWord } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
 import { LENGTH, WATER, type Obstacle, type PaulusState, type Wave } from './logic.ts';
 import settings from './settings.json';
@@ -40,7 +41,7 @@ export class MissionScene extends MissionView<PaulusState> {
     this.raft = this.scene.add.container(0, 0, [this.scene.add.image(0, 0, this.key('plank')).setScale(2), ...this.riders]);
     this.swimmers = [0, 1, 2].map((i) => this.sprite('swimmers', 0, 0, i));
     this.wind = Array.from({ length: 16 }, (_, i) => this.scene.add.rectangle(0, 60 + i * 28, 70 + (i % 4) * 30, 4, 0xffffff, 0.7).setDepth(850));
-    this.counter = this.scene.add.text(480, 34, '', { fontFamily: '"Jersey 20"', fontSize: 40, color: '#FFFFFF', stroke: '#160906', strokeThickness: 7 }).setOrigin(0.5).setDepth(880);
+    this.counter = bigWord(this.scene, 480, 34, '', 40).setDepth(880);
   }
 
   update(seconds: number) {

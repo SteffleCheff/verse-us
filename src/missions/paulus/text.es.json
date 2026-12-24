@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Pablo",
+  "subtitle": "¡Todos a tierra!",
+  "description": "¡Lleva a todos a salvo a la playa sobre las tablas!",
+  "how": "¡Mantén recta la tabla y llévala hasta la playa!",
+  "demo.stick": "Inclinarse, dirigir",
+  "demo.a": "A: Remar",
+  "demo.b": "B: Agarrarse",
+  "intro": "El barco está atascado y se rompe. Pablo dijo que todos se salvarían. ¡276 personas tienen que llegar a tierra!",
+  "counter": "En tierra: {count} de 276",
+  "hint.hold": "¡Agárrate!",
+  "hint.lean": "¡Inclínate al otro lado!",
+  "hint.paddle": "Remar",
+  "hint.climb": "¡Vuelve a subir!",
+  "ending": "¡Los 276 están a salvo en tierra! La gente de Malta es muy amable y enciende una hoguera.",
+  "fact.all": "El barco se perdió, pero todas las personas llegaron a salvo a tierra.",
+  "fact.kind": "La gente de Malta fue muy amable. Encendieron una hoguera porque llovía y hacía frío."
+}

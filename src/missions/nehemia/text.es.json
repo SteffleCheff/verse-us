@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Nehemías",
+  "subtitle": "La muralla crece",
+  "description": "¡Cierra los huecos de la muralla de Jerusalén!",
+  "how": "¡Gira la piedra y ponla en el hueco correcto!",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Coger, poner",
+  "demo.b": "B: Girar",
+  "intro": "La muralla de Jerusalén está rota. Los enemigos se ríen. ¡Ayuda a Nehemías y a los demás a construir!",
+  "counter": "Día {day} de 52",
+  "hint.cart": "¡Trae una piedra del carro!",
+  "hint.take": "Coger la piedra",
+  "hint.find": "¿En qué hueco encaja?",
+  "hint.turn": "Girar",
+  "hint.put": "Poner",
+  "hint.horn": "¡El cuerno! ¡Corre hacia allí!",
+  "ending": "¡La muralla se terminó en 52 días! Hasta los enemigos vieron que Dios había ayudado.",
+  "fact.days": "La muralla de Jerusalén se terminó en 52 días.",
+  "fact.help": "Hasta los enemigos vieron que Dios había ayudado en la construcción.",
+  "fact.heart": "Todos trabajaron en la muralla de todo corazón."
+}

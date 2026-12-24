@@ -99,5 +99,5 @@ function knock(state: WhoState, house: number) {
   const points = Math.max(5, settings.points[state.clues - 1] - state.tried.length * settings.wrongCosts);
   state.score += points;
   state.idle = 0;
-  emit(state, { sound: 'success', x: DOORS[house], y: 290, effect: 'sparkle', text: `+${points}` });
+  emit(state, { sound: 'success', x: DOORS[house], y: 250, effect: 'sparkle', text: `+${points}` });
 }

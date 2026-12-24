@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Neemia",
+  "subtitle": "Le mura crescono",
+  "description": "Chiudi i buchi nelle mura di Gerusalemme!",
+  "how": "Gira la pietra e mettila nel buco giusto!",
+  "demo.stick": "Cammina",
+  "demo.a": "A: Prendi, inserisci",
+  "demo.b": "B: Gira",
+  "intro": "Le mura di Gerusalemme sono rotte. I nemici ridono. Aiuta Neemia e gli altri a costruire!",
+  "counter": "Giorno {day} di 52",
+  "hint.cart": "Prendi una pietra dal carro!",
+  "hint.take": "Prendi la pietra",
+  "hint.find": "Qual è il buco giusto?",
+  "hint.turn": "Gira",
+  "hint.put": "Inserisci",
+  "hint.horn": "Il corno! Corri là!",
+  "ending": "Dopo 52 giorni le mura sono finite! Perfino i nemici capirono che Dio aveva aiutato.",
+  "fact.days": "Le mura di Gerusalemme furono finite dopo 52 giorni.",
+  "fact.help": "Perfino i nemici capirono che Dio aveva aiutato nella costruzione.",
+  "fact.heart": "Tutti lavorarono alle mura con tutto il cuore."
+}

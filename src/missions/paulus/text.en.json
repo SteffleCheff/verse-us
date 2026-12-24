@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Paul",
+  "subtitle": "Everyone ashore!",
+  "description": "Bring everyone safely to the beach on the planks!",
+  "how": "Keep the plank level and steer it to the beach!",
+  "demo.stick": "Lean, steer",
+  "demo.a": "A: Paddle",
+  "demo.b": "B: Hold on",
+  "intro": "The ship is stuck and breaking apart. Paul said that everyone would be saved! 276 people have to get ashore.",
+  "counter": "Ashore: {count} of 276",
+  "hint.hold": "Hold on!",
+  "hint.lean": "Lean to the other side!",
+  "hint.paddle": "Paddle",
+  "hint.climb": "Climb back on!",
+  "ending": "All 276 are safe on land! The people of Malta are very kind and make a fire.",
+  "fact.all": "The ship was lost, but all the people reached land safely.",
+  "fact.kind": "The people of Malta were very kind. They made a fire because it was raining and cold."
+}

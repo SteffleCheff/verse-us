@@ -1,0 +1,18 @@
+{
+  "translationChecked": false,
+  "title": "Ruth and Naomi",
+  "subtitle": "Gathering grain",
+  "description": "Gather the ears of grain that were left in a field.",
+  "how": "Gather the ears that lie on the ground!",
+  "demo.stick": "Walk",
+  "demo.a": "A: Pick up grain",
+  "demo.b": "B: Drink water",
+  "intro": "Ruth wants to gather grain for Naomi and herself. Help her!",
+  "hint.pick": "Pick up grain",
+  "hint.drink": "Drink water",
+  "hint.bundle": "Only gather ears from the ground!",
+  "extra": "Boaz leaves extra grain for Ruth!",
+  "ending": "Ruth brings the barley home to Naomi.",
+  "fact.ephah": "Ruth gathered until evening. In the end she had about 22 liters of barley!",
+  "fact.boas": "Boaz told his workers to leave extra grain for Ruth."
+}

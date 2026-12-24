@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Jericho",
+  "subtitle": "March quietly!",
+  "description": "March to the beat and stay silent until Joshua gives the signal!",
+  "how": "Press to the beat and shout only when Joshua gives the signal!",
+  "demo.stick": "Follow the arrows",
+  "demo.a": "A: Step",
+  "demo.b": "B: Shout at the end",
+  "intro": "Each day everyone walks around Jericho once, on the seventh day seven times. Nobody may shout until Joshua says so!",
+  "day": "Day {day}",
+  "round": "Day 7: Round {round} of 7",
+  "hush": "Shh! Not yet!",
+  "hint.step": "Step inside the yellow ring!",
+  "hint.turn": "Stick like the arrow!",
+  "hint.quiet": "Shh! Press nothing!",
+  "hint.wait": "Wait for Joshua's signal ...",
+  "hint.shout": "Now! Hold and shout!",
+  "ending": "The wall has fallen! It was not the shouting that was so strong: Jehovah gave them the city.",
+  "fact.trust": "The people did everything just as Jehovah had said. Then the wall of Jericho fell.",
+  "fact.gave": "Joshua told the people that Jehovah had given them the city."
+}

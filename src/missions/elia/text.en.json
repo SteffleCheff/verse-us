@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Elijah",
+  "subtitle": "Run in the rain",
+  "description": "Run ahead of Ahab's chariot all the way to Jezreel!",
+  "how": "Jump over puddles and stones, duck under branches!",
+  "demo.stick": "Down: Duck",
+  "demo.a": "A: Jump",
+  "demo.b": "B: Duck",
+  "intro": "It is pouring with rain! Jehovah gives Elijah strength, and he runs ahead of Ahab's chariot.",
+  "hint.jump": "Jump",
+  "hint.duck": "Duck",
+  "goal": "Jezreel",
+  "stage.1": "Keep going! The rain is getting heavier.",
+  "stage.2": "Not far to Jezreel now!",
+  "ending": "Elijah reached Jezreel ahead of Ahab's chariot. The strength for this came from Jehovah.",
+  "fact.run": "Elijah tucked his robe into his belt and ran ahead of Ahab's chariot all the way to Jezreel.",
+  "fact.cloud": "Elijah's servant looked toward the sea seven times. The seventh time he saw a cloud as small as a hand."
+}

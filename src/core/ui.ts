@@ -61,6 +61,13 @@ export function label(scene: Scene, x: number, y: number, text: string, style: T
   return object.setOrigin(options.align === 'left' ? 0 : 0.5, 0.5);
 }
 
+/** A large word with a dark outline, straight on the picture without a frame. */
+export function bigWord(scene: Scene, x: number, y: number, text: string, size: number, color: string = UI.white) {
+  return scene.add
+    .text(x, y, text, { fontFamily: saved.language === 'ru' ? '"Tiny5"' : '"Jersey 20"', fontSize: size, color, stroke: '#160906', strokeThickness: 6 })
+    .setOrigin(0.5);
+}
+
 /** Fills a rectangle whose corners are cut in square steps, as in the pixel frames of the cards. */
 function stepped(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, cut: number, step: number) {
   for (let i = 0; i < cut; i += step) {

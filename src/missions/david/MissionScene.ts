@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
+import { bigWord } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
 import type { DavidState } from './logic.ts';
 import settings from './settings.json';
@@ -25,7 +26,7 @@ export class MissionScene extends MissionView<DavidState> {
   }
 
   private exclamation(size: number) {
-    return this.scene.add.text(0, 0, '!', { fontFamily: '"Jersey 20"', fontSize: size, color: '#FFFFFF', stroke: '#160906', strokeThickness: 5 }).setOrigin(0.5).setDepth(890);
+    return bigWord(this.scene, 0, 0, '!', size).setDepth(890);
   }
 
   update() {

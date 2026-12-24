@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "Gerico",
+  "subtitle": "Marcia in silenzio!",
+  "description": "Marcia a tempo e resta in silenzio finché Giosuè non dà il segnale!",
+  "how": "Premi a tempo e grida solo quando Giosuè dà il segnale!",
+  "demo.stick": "Segui le frecce",
+  "demo.a": "A: Passo",
+  "demo.b": "B: Grida alla fine",
+  "intro": "Ogni giorno tutti girano una volta intorno a Gerico, il settimo giorno sette volte. Nessuno deve gridare finché non lo dice Giosuè!",
+  "day": "Giorno {day}",
+  "round": "Giorno 7: giro {round} di 7",
+  "hush": "Sst! Non ancora!",
+  "hint.step": "Passo nel cerchio giallo!",
+  "hint.turn": "Leva come la freccia!",
+  "hint.quiet": "Sst! Non premere niente!",
+  "hint.wait": "Aspetta il segnale di Giosuè ...",
+  "hint.shout": "Ora! Tieni premuto e grida!",
+  "ending": "Le mura sono crollate! Non è stata la forza del grido: Geova ha dato loro la città.",
+  "fact.trust": "Il popolo fece tutto come aveva detto Geova. Poi le mura di Gerico crollarono.",
+  "fact.gave": "Giosuè disse al popolo che Geova aveva dato loro la città."
+}

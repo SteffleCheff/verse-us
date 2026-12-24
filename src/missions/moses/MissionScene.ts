@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
+import { bigWord } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
 import { BASKET, PATH, PLACES, SHORE, isHidden, type MosesState } from './logic.ts';
 import settings from './settings.json';
@@ -24,7 +25,7 @@ export class MissionScene extends MissionView<MosesState> {
   build() {
     const { add } = this.scene;
     this.backdrop('bank');
-    const word = (text: string, size: number) => add.text(0, 0, text, { fontFamily: '"Jersey 20"', fontSize: size, color: '#FFFFFF', stroke: '#160906', strokeThickness: 6 }).setOrigin(0.5).setDepth(850);
+    const word = (text: string, size: number) => bigWord(this.scene, 0, 0, text, size).setDepth(850);
     this.reeds = PLACES.slice(1).map((x) => this.sprite('reeds', x, SHORE + 12).setDepth(SHORE + 12));
     add.sprite(PLACES[0] - 6, SHORE + 12, 'core/bush').setScale(2).setOrigin(0.5, 1).setDepth(SHORE + 12);
     this.basket = this.sprite('basket', BASKET.x, BASKET.y).setDepth(BASKET.y);

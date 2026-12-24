@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
-import { panel } from '../../core/ui.ts';
+import { bigWord, panel } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
 import { LAPS, dayOf, type JerichoState, type Sign } from './logic.ts';
 import settings from './settings.json';
@@ -52,13 +52,13 @@ export class MissionScene extends MissionView<JerichoState> {
     this.friend = this.sprite('core/woman');
     this.child = this.sprite('core/child');
     this.arrow = add.triangle(0, 0, 0, 0, 20, 0, 10, 14, 0xfcda4f).setStrokeStyle(3, 0x160906).setDepth(890);
-    this.bubble = add.text(0, 0, this.t('hush'), { fontFamily: '"Jersey 20"', fontSize: 30, color: '#FFFFFF', stroke: '#160906', strokeThickness: 6 }).setOrigin(0.5).setDepth(892).setAlpha(0);
+    this.bubble = bigWord(this.scene, 0, 0, this.t('hush'), 30).setDepth(892).setAlpha(0);
 
     this.lane = panel(this.scene, 480, LANE, 860, 62).setDepth(700);
     this.ring = add.circle(RING, LANE, 33).setStrokeStyle(5, 0xfcda4f).setDepth(720);
     this.bar = add.rectangle(280, LANE, 0, 30, 0xf6cf55).setOrigin(0, 0.5).setDepth(720);
     this.night = add.rectangle(480, 270, 960, 540, 0x0a1030, 0).setDepth(680);
-    this.counter = add.text(480, 34, '', { fontFamily: '"Jersey 20"', fontSize: 40, color: '#FFFFFF', stroke: '#160906', strokeThickness: 7 }).setOrigin(0.5).setDepth(880);
+    this.counter = bigWord(this.scene, 480, 34, '', 40).setDepth(880);
   }
 
   update(seconds: number) {

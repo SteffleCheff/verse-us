@@ -1,0 +1,18 @@
+{
+  "translationChecked": false,
+  "title": "La oveja perdida",
+  "subtitle": "¿Dónde estás?",
+  "description": "¡Falta una oveja! Búscala hasta encontrarla.",
+  "how": "¡Falta una oveja! Mira detrás de los arbustos y las rocas.",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Mirar",
+  "demo.b": "B: Llamar",
+  "intro": "Jesús contó este ejemplo: un hombre tiene 100 ovejas y le falta una. ¡Ayúdalo a buscarla!",
+  "hint.look": "Mirar aquí",
+  "hint.call": "Llama: ¡la oveja responde!",
+  "hint.home": "¡Lleva la oveja a casa!",
+  "story.found": "¡Ahí está! El pastor se pone la oveja sobre los hombros y se alegra.",
+  "ending": "En casa reúne a sus amigos y vecinos. ¡Todos se alegran con él!",
+  "fact.joy": "Jesús dijo que en el cielo hay mucha alegría cuando alguien se arrepiente y cambia.",
+  "fact.search": "En el ejemplo, el hombre busca a su oveja hasta que la encuentra."
+}

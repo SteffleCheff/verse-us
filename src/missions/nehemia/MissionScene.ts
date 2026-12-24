@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameEvent } from '../../core/game.ts';
+import { bigWord } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
 import { CART, GROUND, matches, type NehemiaState } from './logic.ts';
 import settings from './settings.json';
@@ -44,7 +45,7 @@ export class MissionScene extends MissionView<NehemiaState> {
     this.builder = this.sprite('core/man');
     this.stone = this.sprite('stones').setOrigin(0.5);
     this.call = this.scene.add.circle(0, 400, 60).setStrokeStyle(6, 0xf6cf55).setDepth(845);
-    this.counter = this.scene.add.text(480, 34, '', { fontFamily: '"Jersey 20"', fontSize: 40, color: '#FFFFFF', stroke: '#160906', strokeThickness: 7 }).setOrigin(0.5).setDepth(880);
+    this.counter = bigWord(this.scene, 480, 34, '', 40).setDepth(880);
   }
 
   update(seconds: number) {
