@@ -1,47 +1,53 @@
 import { expect, test } from 'vitest';
 import { Run } from '../../core/game.ts';
 import { NO_INPUT } from '../../core/input.ts';
-import { COLUMNS, ROWS, SHAPES, fits, logic, turned, type Piece } from './logic.ts';
+import { GRANARY, YEARS, logic } from './logic.ts';
 import settings from './settings.json';
 
+const press = { ...NO_INPUT, a: true, aHit: true };
 const start = () => {
   const run = new Run(logic, 'mittel', 1);
   run.state.story = null;
   return run;
 };
-const drop = { ...NO_INPUT, b: true, bHit: true };
+const pass = (run: ReturnType<typeof start>, years: number) => {
+  for (const goal = run.state.year + years; run.state.year < goal; ) {
+    run.state.story = null;
+    run.step(NO_INPUT, 0.1);
+  }
+  run.state.story = null;
+};
 
-test('four turns bring every shape back', () => {
-  SHAPES.forEach((cells, kind) => {
-    const piece: Piece = { kind, cells, x: 0, y: 0 };
-    const sorted = (p: Piece) => p.cells.map(String).sort();
-    expect(sorted(turned(turned(turned(turned(piece)))))).toEqual(sorted(piece));
-  });
+test('grain is carried into the granary, and what stays in the field is gone after the year', () => {
+  const run = start();
+  Object.assign(run.state.joseph, run.state.sheaves[0]);
+  run.step(press, 0.01);
+  expect(run.state.carried).toBe(1);
+  Object.assign(run.state.joseph, GRANARY);
+  run.step(press, 0.01);
+  expect(run.state.stock).toBe(1);
+  pass(run, 1);
+  expect(run.state.sheaves).toHaveLength(settings.sheaves);
+  expect(run.state.stock).toBe(1);
 });
 
-test('a full row is a year and makes room', () => {
+test('in the famine nothing grows, and only stored grain can be given away', () => {
   const run = start();
-  run.state.store[ROWS - 1] = Array(COLUMNS).fill(0);
-  run.state.store[ROWS - 1][0] = run.state.store[ROWS - 1][1] = null;
-  run.state.piece = { kind: 0, cells: SHAPES[0], x: 0, y: 0 };
-  run.step(drop, 0.02);
-  expect(run.state.full).toEqual([ROWS - 1]);
-  run.step(NO_INPUT, settings.clearSeconds);
-  expect(run.state.year).toBe(1);
-  expect(run.state.store.flat().every((cell) => cell === null)).toBe(true);
+  pass(run, settings.goodYears);
+  expect(run.state.sheaves).toHaveLength(0);
+  Object.assign(run.state.joseph, GRANARY);
+  run.step(press, 0.01);
+  expect(run.state.carried).toBe(0);
+  run.state.stock = 1;
+  run.step(press, 0.01);
+  expect(run.state.carried).toBe(1);
+  Object.assign(run.state.joseph, run.state.families[0], { x: run.state.families[0].x });
+  run.state.joseph.x = run.state.families[0].x = 200;
+  run.step(press, 0.01);
+  expect(run.state.fed).toBe(1);
 });
 
-test('a storehouse that is too high does not end the game', () => {
-  const run = start();
-  for (let i = 0; i < 40; i++) run.step(drop, 0.02);
-  expect(run.state.done).toBe(false);
-  expect(fits(run.state.store, run.state.piece)).toBe(true);
-});
-
-test('a piece stays inside at the wall when it turns', () => {
-  const run = start();
-  run.state.piece = turned({ kind: 1, cells: SHAPES[1], x: COLUMNS - 1, y: 2 });
-  run.step({ ...NO_INPUT, a: true, aHit: true }, 0.02);
-  expect(fits(run.state.store, run.state.piece)).toBe(true);
-  expect(run.state.piece.cells.every(([, y]) => y === 0)).toBe(true);
+test('seven good years, then seven years of famine', () => {
+  expect(settings.goodYears).toBe(7);
+  expect(YEARS).toBe(14);
 });
