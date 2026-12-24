@@ -8,6 +8,7 @@ const PEOPLE = ['man', 'woman', 'harvester', 'child', 'naomi', 'shepherd', 'sist
 const UNDER = rowY(0);
 
 export class MissionScene extends MissionView<ZacchaeusState> {
+  readonly storyY = 116;
   private climber!: Sprite;
   private wood = new Map<Branch, { parts: Phaser.GameObjects.Image[]; tip: Sprite; row: number }>();
   private leaves = new Map<Branch, Sprite>();

@@ -9,6 +9,7 @@ const HEIGHT = { small: 40, medium: 52, large: 64 };
 const OPENING = { small: 16, medium: 20, large: 26 };
 
 export class MissionScene extends MissionView<OilState> {
+  readonly storyY = 116;
   private mother!: Sprite;
   private child!: Sprite;
   private brother!: Sprite;
