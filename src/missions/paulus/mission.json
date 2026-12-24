@@ -3,6 +3,7 @@
   "number": 10,
   "difficulty": "schwer",
   "status": "playable",
+  "forTwo": true,
   "origin": "plan",
   "scripture": "Acts 27",
   "storyChecked": false,

@@ -27,5 +27,9 @@
   "pause.voice": "Read aloud",
   "on": "on",
   "off": "off",
-  "language.name": "English"
+  "language.name": "English",
+  "together.two": "Two players",
+  "together.one": "One player",
+  "together.child": "Child {number}",
+  "together.swap": "Now swap places!"
 }

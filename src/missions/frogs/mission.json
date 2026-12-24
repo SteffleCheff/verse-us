@@ -3,6 +3,7 @@
   "number": 3,
   "difficulty": "mittel",
   "status": "playable",
+  "forTwo": true,
   "origin": "plan",
   "scripture": "Exodus 8",
   "storyChecked": false,

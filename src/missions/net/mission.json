@@ -3,6 +3,7 @@
   "number": 16,
   "difficulty": "mittel",
   "status": "playable",
+  "forTwo": true,
   "origin": "idea",
   "scripture": "John 21",
   "storyChecked": false,

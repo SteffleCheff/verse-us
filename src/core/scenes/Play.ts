@@ -12,6 +12,7 @@ import { arrive, drawPanel, drawnStick, go, label, leaving, panel, roundButton }
 import type { MissionView } from '../view.ts';
 import { Pause } from '../pause.ts';
 import { pin } from '../pin.ts';
+import { children, forTwo, pair } from '../together.ts';
 
 const STEP = 1 / 60;
 const DEMO_SECONDS = 22;
@@ -19,6 +20,8 @@ const DEMO_SEED = 7;
 const TOP = 10_000;
 /** So long the name of the figure stays above it. */
 const TAG_SECONDS = 5;
+/** So long two children see who has the stick and who has the buttons. */
+const ROLES_SECONDS = 4;
 
 /** Runs a mission: first the self-playing demo, then the game with the real stick. */
 export class Play extends Phaser.Scene {
@@ -42,6 +45,7 @@ export class Play extends Phaser.Scene {
   private hintKey = '';
   private bar?: Phaser.GameObjects.Rectangle;
   private pause?: Pause;
+  private roles?: Phaser.GameObjects.Container;
   private moveExtras?: (seconds: number) => void;
   /** "Du bist Noah", above the figure that the player moves. */
   private tag?: Phaser.GameObjects.Container;
@@ -94,7 +98,7 @@ export class Play extends Phaser.Scene {
     this.cameras.main.setScroll(0, 0);
     this.view = new this.ViewClass(this, this.mission.id, this.run.state);
     this.view.build();
-    this.bar = this.tag = undefined;
+    this.bar = this.tag = this.roles = undefined;
     this.moveExtras = demo || !this.view.hero ? undefined : addToGame(this, { mission: this.mission.id, hero: this.view.hero, run: this.run });
     if (!demo) {
       pin(this.add.rectangle(480, 536, 960, 8, UI.dark).setDepth(TOP - 2));
@@ -105,30 +109,43 @@ export class Play extends Phaser.Scene {
     if (!demo) {
       this.overlay?.destroy();
       this.overlay = undefined;
+      if (this.forTwo) this.roles = pin(this.buildControls().setDepth(TOP - 1));
     }
+  }
+
+  private get forTwo() {
+    return pair.on && forTwo(this.mission);
+  }
+
+  /** The bar at the bottom: what the stick and both buttons do, and with two children who does it. */
+  private buildControls() {
+    const g = this.add.graphics();
+    drawPanel(g, 480, 500, 940, 66, { cut: 12, alpha: 0.94 });
+    const stick = drawnStick(this, 62, 502);
+    const a = roundButton(this, 340, 499, 'a', 20);
+    const b = roundButton(this, 600, 499, 'b', 20);
+    const side = (x: number, key: string, width: number) =>
+      label(this, x, 499, translate(this.mission.id, key), 'text', { align: 'left', width, height: 54 });
+    const bar = this.add.container(0, 0, [g, stick, a, b, side(100, 'demo.stick', 200), side(368, 'demo.a', 200), side(628, 'demo.b', 170), ...(this.forTwo ? children(this) : [])]);
+    return Object.assign(bar, { stick, a, b });
   }
 
   private buildDemoOverlay() {
     const text = (key: string) => translate(this.mission.id, key);
     const g = this.add.graphics();
     drawPanel(g, 480, 47, 720, 90, { cut: 10, alpha: 0.94 });
-    drawPanel(g, 480, 500, 940, 66, { cut: 12, alpha: 0.94 });
-    const stick = drawnStick(this, 62, 502);
-    const a = roundButton(this, 340, 499, 'a', 20);
-    const b = roundButton(this, 600, 499, 'b', 20);
-    const side = (x: number, key: string, width: number) =>
-      label(this, x, 499, text(key), 'text', { align: 'left', width, height: 54 });
+    const controls = this.buildControls();
+    const { stick, a, b } = controls;
     this.overlay = this.add.container(0, 0, [
+      controls,
       g,
       label(this, 480, 60, text('how'), 'text', { width: 690, height: 50 }),
       label(this, 480, 20, t('demo'), 'text', { color: UI.gold, width: 690 }),
-      stick,
-      a,
-      b,
-      side(100, 'demo.stick', 200),
-      side(368, 'demo.a', 200),
-      side(628, 'demo.b', 170),
     ]);
+    if (forTwo(this.mission)) {
+      const words = label(this, 14, 0, t(pair.on ? 'together.one' : 'together.two'), 'text', { width: 150 });
+      this.overlay.add(this.add.container(856, 446, [panel(this, 0, 0, 188, 36, { cut: 8 }), this.add.triangle(-76, 0, 0, 0, 18, 0, 9, 12, UI.border), words]));
+    }
     const start = this.add.container(872, 499, [
       roundButton(this, -40, 0, 'a', 14),
       label(this, 14, 0, t('go'), 'text', { color: UI.gold, width: 70 }),
@@ -204,9 +221,18 @@ export class Play extends Phaser.Scene {
     }
     if (input.now.y === -1 && !this.spoken) audio.say(this.mission.id, 'how');
     this.spoken = input.now.y === -1;
+    if (input.now.y === 1 && !this.pushed && forTwo(this.mission)) {
+      pair.on = !pair.on;
+      audio.play('collect');
+      this.overlay!.destroy();
+      this.lasting.delete(this.overlay!);
+      this.buildDemoOverlay();
+    }
+    this.pushed = input.now.y === 1;
     return false;
   }
   private spoken = false;
+  private pushed = true;
 
   private restartDemo() {
     this.begin(true);
@@ -294,7 +320,11 @@ export class Play extends Phaser.Scene {
   private showHint() {
     const { hint, story } = this.run!.state;
     const friend = needsFriend(this.run!.state);
-    const key = story || this.demo || this.run!.finished ? '' : friend ? 'friend' : (hint?.key ?? '');
+    if (this.roles && this.run!.state.time > ROLES_SECONDS) {
+      this.roles.destroy();
+      this.roles = undefined;
+    }
+    const key = story || this.demo || this.roles || this.run!.finished ? '' : friend ? 'friend' : (hint?.key ?? '');
     if (key === this.hintKey) return;
     this.hintKey = key;
     this.hintBox?.destroy();
@@ -339,7 +369,7 @@ export class Play extends Phaser.Scene {
     const { score, state } = this.run!;
     const { stars } = state;
     const result = { score, stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
-    go(this, 'Result', { mission: this.mission.id, ...result });
+    go(this, 'Result', { mission: this.mission.id, ...result, forTwo: this.forTwo });
   }
 }
 

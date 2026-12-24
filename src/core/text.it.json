@@ -27,5 +27,9 @@
   "pause.voice": "Lettura",
   "on": "sì",
   "off": "no",
-  "language.name": "Italiano"
+  "language.name": "Italiano",
+  "together.two": "In due",
+  "together.one": "Da solo",
+  "together.child": "Bimbo {number}",
+  "together.swap": "Ora scambiatevi i posti!"
 }

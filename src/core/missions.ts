@@ -6,6 +6,8 @@ export interface MissionInfo {
   number: number;
   difficulty: Difficulty;
   status: 'planned' | 'playable';
+  /** One child can have the stick and another one the buttons, and both always have something to do. */
+  forTwo?: boolean;
   /** "plan" or "idea": ideas can be switched off in src/extras/config.json. */
   origin: 'plan' | 'idea';
   scripture: string;
