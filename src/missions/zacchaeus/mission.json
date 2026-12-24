@@ -1,0 +1,23 @@
+{
+  "id": "zacchaeus",
+  "number": 19,
+  "difficulty": "mittel",
+  "status": "playable",
+  "origin": "idea",
+  "scripture": "Luke 19",
+  "storyChecked": false,
+  "artStatus": "drawn",
+  "artChecked": false,
+  "music": "run",
+  "facts": [
+    { "textKey": "fact.short", "scripture": "Luke 19:3, 4" },
+    { "textKey": "fact.gives", "scripture": "Luke 19:8" },
+    { "textKey": "fact.lost", "scripture": "Luke 19:10" }
+  ],
+  "inventedForGameplay": [
+    "Wie hoch der Baum ist und wie die Äste wachsen",
+    "Dünne Äste und die Blätter im Weg",
+    "Die Feigen und die Vögel",
+    "Die Punkte"
+  ]
+}

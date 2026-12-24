@@ -1,0 +1,13 @@
+{
+  "rows": 14,
+  "speed": 160,
+  "jumpSeconds": 0.42,
+  "thinSeconds": 2.2,
+  "rowPoints": 10,
+  "leafPoints": 5,
+  "fallCosts": 5,
+  "seconds": 110,
+  "timePoints": 60,
+  "threeStarsFrom": 190,
+  "twoStarsFrom": 150
+}
