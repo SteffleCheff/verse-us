@@ -1,11 +1,11 @@
 import { expect, test } from 'vitest';
 import { trackNames } from './audio.ts';
-import { extraNames } from './extras.ts';
 import { languages, scripture, textsOf } from './i18n.ts';
 import { allMissions } from './missions.ts';
 
 const code = import.meta.glob<string>(['../missions/*/*.ts', './**/*.ts', '../extras/**/*.ts', '!**/*.test.ts'], { eager: true, query: '?raw', import: 'default' });
 const sourceOf = (id: string) => Object.entries(code).filter(([path]) => path.includes(`/missions/${id}/`)).map(([, source]) => source).join('\n');
+const extras = Object.keys(import.meta.glob('../extras/*/text.de.json')).map((path) => path.split('/')[2]);
 const everyPlayable = ['title', 'subtitle', 'description', 'how', 'demo.stick', 'demo.a', 'demo.b'];
 
 test('no two missions share a number', () => {
@@ -33,7 +33,7 @@ test('missions do not import from each other', () => {
 });
 
 test('missing translations are listed', () => {
-  const owners = ['core', ...extraNames.filter((name) => Object.keys(textsOf(name, 'de')).length), ...allMissions.filter((mission) => mission.status === 'playable').map((mission) => mission.id)];
+  const owners = ['core', ...extras, ...allMissions.filter((mission) => mission.status === 'playable').map((mission) => mission.id)];
   const missing: string[] = [];
   for (const owner of owners) {
     const german = textsOf(owner, 'de');
