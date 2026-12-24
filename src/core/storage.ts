@@ -16,12 +16,14 @@ interface Saved {
   hidden: string[];
   /** The games this group has finished. */
   album: string[];
+  /** The best five of each game. An animal stands for the child. */
+  scores: Record<string, { animal: string; score: number }[]>;
   bigText: boolean;
   slow: boolean;
 }
 
 const KEY = 'verse-us';
-const empty = (): Saved => ({ language: 'de', best: {}, lastMission: 'ruth', voice: null, volume: 0.8, hidden: [], album: [], bigText: false, slow: false });
+const empty = (): Saved => ({ language: 'de', best: {}, lastMission: 'ruth', voice: null, volume: 0.8, hidden: [], album: [], scores: {}, bigText: false, slow: false });
 
 function load(): Saved {
   try {

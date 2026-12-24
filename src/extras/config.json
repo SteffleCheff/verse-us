@@ -1,5 +1,8 @@
 {
   "helper": true,
   "easier": true,
+  "turns": true,
+  "scores": true,
+  "more-facts": true,
   "album": true
 }

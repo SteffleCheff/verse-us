@@ -20,11 +20,14 @@ export class Result extends Phaser.Scene {
     super('Result');
   }
 
-  create(data: GameResult) {
+  create(data: GameResult & { factOnly?: boolean }) {
     arrive(this);
     this.result = data;
     this.showingFact = false;
     this.age = 0;
+    audio.loop('menu');
+    audio.setMusicLevel(0.7);
+    if (data.factOnly) return this.showFact();
     landscape(this);
     const g = this.add.graphics();
     drawPanel(g, 480, 262, 620, 400, { cut: 20 });
@@ -39,8 +42,6 @@ export class Result extends Phaser.Scene {
     label(this, 480, 342, `${t('points')}: ${data.score}`, 'name', { size: 42 });
     label(this, 480, 392, t(`praise.${data.stars}`), 'text', { width: 560, color: UI.soft });
     roundButton(this, 480, 494, 'a', 22);
-    audio.loop('menu');
-    audio.setMusicLevel(0.7);
   }
 
   update(_time: number, delta: number) {
