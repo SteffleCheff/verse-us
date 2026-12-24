@@ -6,6 +6,7 @@ import { need, type MannaState, type Patch } from './logic.ts';
 import settings from './settings.json';
 
 const SQUARE = 17;
+const SITTING = 11;
 const NEIGHBOURS = ['core/woman', 'core/man', 'core/shepherd', 'core/naomi'];
 
 export class MissionScene extends MissionView<MannaState> {
@@ -33,9 +34,10 @@ export class MissionScene extends MissionView<MannaState> {
   }
 
   update(seconds: number) {
-    const { child, patches, sun, night, day, story, help } = this.state;
+    const { child, patches, sun, night, day, story, help, done } = this.state;
     this.place(this.child, child.x, child.y);
     this.animate(this.child, child.moving && !story, child.facing, 11);
+    if (done) this.child.setFrame(SITTING);
     this.under.setPosition(child.x, child.y - 2);
 
     // The sun climbs from above the hills to the top.
@@ -63,24 +65,25 @@ export class MissionScene extends MissionView<MannaState> {
       const walking = Math.sin(slow * 2) > 0;
       const px = 330 + i * 160 + Math.round((Math.sin(slow) * 30) / 2) * 2;
       this.place(person, px, 262 + (i % 2) * 10);
-      if (night > 0) person.setFrame(0);
+      if (done) this.place(person, 330 + i * 130, 330 + (i % 2) * 40).setFrame(SITTING).setFlipX(i > 1);
+      else if (night > 0) person.setFrame(0);
       else if (walking) this.animate(person, true, Math.cos(slow) > 0 ? 1 : -1, 5);
       else person.setFrame(6 + (Math.floor(this.clock * 2 + i) % 2));
     });
 
     const goal = night > 0 ? Math.min(0.72, night, settings.nightSeconds - night) : 0;
     this.dark.setAlpha(this.dark.alpha + (goal - this.dark.alpha) * Math.min(1, seconds * 8));
-    this.dayWord.setText(this.t('day', { day: day + 1 })).setVisible(sun < 0.12 || night > 0);
+    this.dayWord.setText(this.t('day', { day: done ? 7 : day + 1 })).setVisible(done || sun < 0.12 || night > 0);
     this.drawSquares();
   }
 
   /** One square for every bit the family needs. Too much is red and has a cross. */
   private drawSquares() {
-    const { child, basket, night } = this.state;
+    const { child, basket, night, done } = this.state;
     const wanted = need(this.state);
     const all = Math.max(wanted, basket);
     const columns = Math.min(all, 7);
-    const g = this.squares.clear().setVisible(night <= 0);
+    const g = this.squares.clear().setVisible(night <= 0 && !done);
     const [w, rows] = [columns * SQUARE + 8, Math.ceil(all / 7)];
     const left = Math.round(Math.min(950 - w, Math.max(10, child.x - w / 2)));
     const top = Math.round(child.y - 88 - rows * SQUARE);

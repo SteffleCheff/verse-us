@@ -35,5 +35,5 @@ test('twice as much is needed on the sixth morning, and then comes the day of re
   const run = start();
   Object.assign(run.state, { day: 5, night: 0.01 });
   run.step(NO_INPUT, 0.02);
-  expect(run.state.done).toBe(true);
+  expect(run.state).toMatchObject({ done: true, patches: [] });
 });
