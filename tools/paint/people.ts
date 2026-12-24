@@ -130,7 +130,7 @@ const poses: Pose[] = [
   { bob: 0, front: [2, 0], back: [-3, 0], hand: [5, 1], bend: 0 },
   { bob: 0, front: [2, 0], back: [-3, 0], hand: [7, -6], bend: 0 },
   { bob: 1, front: [3, 0], back: [-3, 0], hand: [6, 1], bend: 3 },
-  { bob: 9, front: [6, 0], back: [-6, 0], hand: [6, 5], bend: 5 },
+  { bob: 7, front: [6, 0], back: [-6, 0], hand: [6, 5], bend: 5 },
 ];
 
 /** Frames: 0-1 stand, 2-5 walk, 6-8 pick up, 9 arm raised, 10 hand at the mouth, 11 kneeling. */

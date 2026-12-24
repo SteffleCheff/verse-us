@@ -2,5 +2,18 @@
   "translationChecked": true,
   "title": "Gideons 300 Männer",
   "subtitle": "Der Wassertest",
-  "description": "Schau genau, wie die Männer trinken!"
+  "description": "Schau genau, wie die Männer trinken!",
+  "how": "Trinkt der Mann aus der Hand, oder kniet er sich hin?",
+  "demo.stick": "Hingehen",
+  "demo.a": "A: Aus der Hand",
+  "demo.b": "B: Kniet",
+  "intro": "Gideon hat 10.000 Männer. Das sind zu viele! Jehova sagt, dass ein Test am Wasser zeigt, wer mitkommt.",
+  "hint.near": "Geh zu dem Mann hin!",
+  "hint.watch": "Schau genau hin …",
+  "hint.choose": "A: aus der Hand    B: kniet",
+  "was-lapping": "Er trank aus der Hand.",
+  "was-kneeling": "Er kniete sich hin.",
+  "ending": "300 Männer bleiben. Jehova hat sie ausgewählt, und er gibt ihnen den Sieg.",
+  "fact.water": "300 Männer führten das Wasser mit der Hand zum Mund. Alle anderen knieten sich zum Trinken hin.",
+  "fact.chosen": "Nicht Gideon, sondern Jehova hat entschieden, dass genau diese 300 Männer mitkommen."
 }
