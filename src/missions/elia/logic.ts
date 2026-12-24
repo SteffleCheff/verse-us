@@ -13,6 +13,8 @@ export interface EliaState extends BaseState {
   /** Height above the road. */
   height: number;
   rising: number;
+  /** Seconds in which a jump that was pressed too early still counts. */
+  wish: number;
   ducking: boolean;
   stumbling: number;
   stumbles: number;
@@ -29,7 +31,7 @@ export interface EliaState extends BaseState {
 }
 
 export const RUNNER_X = 400;
-const WIDTH: Record<Kind, number> = { puddle: 40, rock: 26, branch: 34 };
+const WIDTH: Record<Kind, number> = { puddle: 30, rock: 20, branch: 26 };
 const NEEDED_HEIGHT: Record<Kind, number> = { puddle: 6, rock: 34, branch: 0 };
 
 export const logic: Logic<EliaState> = {
@@ -38,6 +40,7 @@ export const logic: Logic<EliaState> = {
       ...base,
       height: 0,
       rising: 0,
+      wish: 0,
       ducking: false,
       stumbling: 0,
       stumbles: 0,
@@ -63,7 +66,9 @@ export const logic: Logic<EliaState> = {
 
     const onGround = state.height === 0;
     state.ducking = onGround && (input.y === 1 || input.b);
-    if ((input.aHit || input.y === -1) && onGround && !state.ducking) {
+    state.wish = input.aHit ? settings.wishSeconds : Math.max(0, state.wish - seconds);
+    if ((state.wish > 0 || input.y === -1) && onGround && !state.ducking) {
+      state.wish = 0;
       state.rising = settings.jumpSpeed;
       emit(state, { sound: 'jump', x: RUNNER_X, y: 420, effect: 'dust' });
     }
@@ -94,7 +99,9 @@ function moveObstacles(state: EliaState, seconds: number) {
     if (obstacle.passed) continue;
     const touching = Math.abs(obstacle.x - RUNNER_X) < WIDTH[obstacle.kind];
     const safe = obstacle.kind === 'branch' ? state.ducking : state.height > NEEDED_HEIGHT[obstacle.kind];
-    if (touching && !safe) {
+    // After a stumble he is safe for a moment, so that one mistake does not lead to the next.
+    if (touching && state.stumbling > 0) obstacle.passed = true;
+    else if (touching && !safe) {
       obstacle.passed = true;
       state.stumbling = settings.stumbleSeconds;
       state.stumbles++;

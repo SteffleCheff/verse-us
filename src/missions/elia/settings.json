@@ -6,8 +6,9 @@
   "jumpSpeed": 640,
   "gravity": 1650,
   "stumbleSeconds": 0.9,
+  "wishSeconds": 0.2,
   "points": 10,
   "stumbleCosts": 5,
   "threeStarsUpTo": 3,
-  "twoStarsUpTo": 9
+  "twoStarsUpTo": 14
 }
