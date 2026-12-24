@@ -49,6 +49,9 @@ function nextDay(state: MannaState) {
   if (state.day === settings.need.length - 1) {
     state.stars = state.exact >= settings.threeStars ? 3 : state.exact >= settings.twoStars ? 2 : 1;
     state.done = true;
+    // The seventh day: no manna, and everybody rests.
+    state.patches = [];
+    state.sun = 0.3;
     return tell(state, 'ending', 9);
   }
   state.day++;

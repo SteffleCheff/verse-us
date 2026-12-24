@@ -56,11 +56,13 @@ export class MissionScene extends MissionView<MosesState> {
     this.reeds.forEach((reed, i) => reed.setFrame((sway + i) % 2));
     this.frontReeds.setFrame(sway % 2);
 
+    const searchOver = arrival !== null;
     this.watchers.forEach(({ sprite, sight, mark }, i) => {
+      sight.setVisible(!searchOver);
       const watcher = this.state.watchers[i];
       this.place(sprite, watcher.x, PATH);
       this.animate(sprite, watcher.mode === 'walking' && !story, watcher.facing, 7);
-      mark.setPosition(watcher.x, PATH - 88).setVisible(watcher.mode === 'warn');
+      mark.setPosition(watcher.x, PATH - 88).setVisible(watcher.mode === 'warn' && !searchOver);
       sight.clear();
       if (watcher.mode !== 'watching') return;
       // The light patch shows exactly where someone looks.

@@ -70,9 +70,10 @@ export class MissionScene extends MissionView<NehemiaState> {
       mark.setVisible(!gap.filled && horn === null && (near || Boolean(tip))).setAlpha(tip || (stone && matches(gap, stone)) ? this.glow : 0.55);
     });
     this.people(seconds);
+    if (done) this.rejoice();
 
-    // Evening comes with every stone; then a new day begins.
-    this.evening = Math.max(done ? 0.32 : 0, this.evening - seconds * 0.16);
+    // Evening comes with every stone; then a new day begins. The last day ends bright.
+    this.evening = Math.max(0, this.evening - seconds * (done ? 0.6 : 0.16));
     this.dusk.setAlpha(1).setFillStyle(0x26205a, this.evening);
     this.stars.forEach((star, i) => star.setFillStyle(0xfff6d0, Math.max(0, this.evening * 2.6 - (i % 5) * 0.12)));
     this.fox.setVisible(placed < gaps.length);
@@ -106,6 +107,17 @@ export class MissionScene extends MissionView<NehemiaState> {
     this.place(this.blower, spot === 884 ? 926 : spot + 72, 456).setFrame(horn === null ? 0 : 10).setFlipX(true);
     this.horn.setVisible(horn !== null).setFlipX(true).setOrigin(1, 0.5).setPosition(spot + 62, 410).setDepth(460);
     this.call.setVisible(horn !== null).setPosition(spot, 420).setScale(0.8 + ((this.clock * 1.4) % 1) * 1.6).setAlpha(1 - ((this.clock * 1.4) % 1));
+  }
+
+  /** The wall is finished: everybody stands on it, arms up, and hops for joy. */
+  private rejoice() {
+    const all = [this.builder, ...this.helpers.map(({ sprite }) => sprite), this.nehemiah, this.blower];
+    all.forEach((one, i) => {
+      const hop = Math.round((Math.abs(Math.sin(this.clock * 5 + i * 1.3)) * 12) / 2) * 2;
+      this.place(one, 226 + i * 88, WALL_TOP - hop, -848).setFrame(hop > 4 ? 9 : 0).setFlipX(i % 2 === 1);
+    });
+    this.under.setVisible(false);
+    this.guards.forEach(({ sprite }) => sprite.setFrame(9));
   }
 
   onEvent(event: GameEvent) {

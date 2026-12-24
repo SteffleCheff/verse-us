@@ -84,7 +84,7 @@ export class MissionScene extends MissionView<EliaState> {
       if (drop.x < -10) drop.x += 980;
     });
     const whole = settings.speeds.length;
-    this.marker.setPosition(250 + 460 * Math.min(1, (state.stage + state.stageTime / settings.stageSeconds) / whole), 112);
+    this.marker.setPosition(250 + 460 * (state.done ? 1 : Math.min(1, (state.stage + state.stageTime / settings.stageSeconds) / whole)), 112);
     this.gone.width = this.marker.x - 250;
     this.marker.setFrame(this.runner.frame.name);
     if (state.done) this.town.x += (640 - this.town.x) * Math.min(1, seconds * 2.5);
