@@ -40,8 +40,30 @@ function front(c: Canvas, x: number, y: number, w: number, h: number, seed: numb
   // Light that falls out of the windows onto the street.
   for (let i = 0; i < 5; i++) for (let y = 0; y < 16; y++) if (y % 3 !== 2) c.on(path, (p) => p.rect(20 + i * 92.5 - y * 0.6, 199 + y, 36 + y * 1.2, 1, '#D9AE86'));
   for (const x of [4, 96, 476]) bush(c, x, 204, 16, x, ['#16283A', '#1E3A48', '#2C5458', '#3F6E66', '#5C8C78']);
+  // Every house has something of its own beside the door.
+  for (const [x, color] of [[14, '#A8604A'], [23, '#7E4640'], [292, '#A8604A'], [388, '#7E4640']] as const) jarOf(c, x, 197, color);
+  for (const x of [114, 206, 300]) {
+    c.rect(x - 5, 191, 10, 7, '#7E4640').rect(x - 6, 190, 12, 2, '#A8604A');
+    for (let i = -4; i <= 4; i++) c.line(x, 190, x + i * 1.6, 180 + Math.abs(i), i % 2 ? '#3F6E66' : '#5C8C78');
+    c.rect(x - 4, 182, 2, 2, '#E88AB4').rect(x + 3, 183, 2, 2, '#F6CF55').rect(x, 179, 2, 2, '#E88AB4');
+  }
   c.save(`${ART}/street.png`);
 }
+/** A cat: four steps, then sitting. */
+saveSheet(ART, 'cat', [0, 1, 2, 3, 4, 5].map((i) => {
+  const c = new Canvas(26, 20);
+  const [fur, dark, light] = ['#D08A48', '#A8622E', '#F0C088'];
+  if (i < 4) {
+    const s = [2, 0, -2, 0][i];
+    for (const [x, d] of [[7, s], [10, -s], [16, -s], [18, s]]) c.line(x, 13, x + d, 18, d === s ? fur : dark, 2);
+    c.ellipse(13, 11, 7, 3, fur).rect(10, 9, 2, 3, dark).rect(14, 9, 2, 3, dark).line(6, 10, 2, 4 + (i % 2), fur, 2);
+    c.ellipse(20, 8, 3, 3, fur).poly([[18, 6], [18, 2], [20, 5]], fur).poly([[21, 5], [23, 2], [23, 6]], fur).px(21, 8, '#1C121C').rect(22, 9, 2, 1, light);
+  } else {
+    c.ellipse(12, 14, 5, 5, fur).rect(14, 11, 3, 8, light).line(8, 18, i === 4 ? 3 : 2, i === 4 ? 17 : 14, fur, 2).rect(9, 11, 2, 3, dark);
+    c.ellipse(15, 7, 3, 3, fur).poly([[13, 5], [13, 1], [15, 4]], fur).poly([[16, 4], [18, 1], [18, 5]], fur).px(16, 7, '#1C121C').rect(17, 8, 2, 1, light);
+  }
+  return c.outline();
+}));
 {
   const c = new Canvas(22, 42);
   c.rect(0, 0, 22, 42, C.wood[2]);
