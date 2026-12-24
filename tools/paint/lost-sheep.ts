@@ -8,19 +8,19 @@ const ART = 'src/missions/lost-sheep/art';
 const grass = ['#4C7A2A', '#6B9A34', '#8DB944', '#A9CE5C', '#CBE384'];
 
 {
-  const c = new Canvas(1440, 270);
+  const c = new Canvas(1920, 270);
   sky(c, 100, C.sky, 6);
-  for (let i = 0; i < 9; i++) cloud(c, 60 + i * 158, 18 + (i % 3) * 12, 36 + (i % 4) * 8);
+  for (let i = 0; i < 12; i++) cloud(c, 60 + i * 158, 18 + (i % 3) * 12, 36 + (i % 4) * 8);
   hills(c, 96, 40, ['#8E8FC4', '#A9A6D2', '#C4BEE0'], 11, 120);
   hills(c, 108, 26, ['#5E9040', '#7CAB4E', '#9CC563'], 14, 130);
   ground(c, 106, 270, grass, 9, 0.045);
   const random = randomFrom(5);
   // Far from home the land gets dry: more and more patches of sand.
-  const sandy = new Canvas(1440, 270);
+  const sandy = new Canvas(1920, 270);
   ground(sandy, 106, 270, ['#A07A48', '#BF9558', '#D6B06C', '#E6C888', '#F4E0AE'], 12, 0.045);
   for (let y = 106; y < 270; y += 2) {
     const edge = 900 + Math.sin(y / 13) * 34;
-    for (let x = 700; x < 1440; x += 6) {
+    for (let x = 700; x < 1920; x += 6) {
       if (random() * 300 > x - edge + 60) continue;
       for (let j = 0; j < 2; j++) for (let i = 0; i < 6; i++) c.rect(x + i, y + j, 1, 1, sandy.get(x + i, y + j) ?? grass[2]);
     }
@@ -38,16 +38,16 @@ const grass = ['#4C7A2A', '#6B9A34', '#8DB944', '#A9CE5C', '#CBE384'];
     for (let i = 0; i < 3; i++) c.ellipse(x + 5 + i * 12, y + (i % 2) * 5, 6, 3, C.line).ellipse(x + 5 + i * 12, y + (i % 2) * 5, 5, 2, '#B4B2C0').rect(x + 2 + i * 12, y - 1 + (i % 2) * 5, 5, 1, '#DAD8E2');
   }
   for (let i = 0; i < 420; i++) {
-    const [x, y] = [random() * 1440, 116 + random() * 150];
+    const [x, y] = [random() * 1920, 116 + random() * 150];
     if ((x > 560 && x < 660) || (x > 960 && i % 3)) continue;
     c.rect(x, y - 3, 1, 3, grass[1]).rect(x + 2, y - 4, 1, 4, grass[0]).rect(x + 4, y - 2, 1, 2, grass[1]);
     if (i % 9 === 0) c.rect(x + 2, y - 5, 2, 2, ['#FFFFFF', '#F6CF55', '#E8705A'][i % 3]);
   }
   for (let i = 0; i < 26; i++) if (i < 16 || i % 4 === 0) tree(c, 180 + i * 50 + random() * 20, 118, i < 16 ? 18 + random() * 14 : 14, i);
   // A stony middle part, then a dry slope at the right.
-  for (let i = 0; i < 26; i++) rock(c, 520 + random() * 860, 122 + random() * 20, 10 + random() * 12, 6 + random() * 6, i);
+  for (let i = 0; i < 40; i++) rock(c, 520 + random() * 1340, 122 + random() * 20, 10 + random() * 12, 6 + random() * 6, i);
   // Rocks with a dark cave stand in the wilderness.
-  const cave = new Canvas(1440, 270);
+  const cave = new Canvas(1920, 270);
   cave.poly([[1170, 124], [1182, 92], [1204, 78], [1236, 74], [1262, 88], [1284, 100], [1296, 124]], '#A07858');
   cave.on(['#A07858'], (p) => {
     for (let i = 0; i < 260; i++) p.rect(1170 + random() * 124, 74 + random() * 50, 5 + random() * 9, 1 + random() * 2, ['#7E5A42', '#B98F6A', '#D2AC82'][i % 3]);
@@ -62,6 +62,9 @@ const grass = ['#4C7A2A', '#6B9A34', '#8DB944', '#A9CE5C', '#CBE384'];
       c.rect(x, y - 4, 1, 5, grass[0]).rect(x + 1, y - 3, 1, 4, grass[4]);
       if (i % 3 === 0) c.rect(x - 1, y - 6, 3, 3, ['#FFFFFF', '#F6CF55', '#E8705A', '#B58AE0'][(i / 3 + mx) % 4 | 0]);
     }
+  // Far out only a few palms and dry bushes grow.
+  for (const [x, y, h] of [[1400, 128, 44], [1424, 124, 34], [1640, 130, 50], [1850, 126, 40]] as const) palm(c, x, y, h, x);
+  for (const x of [1480, 1560, 1730, 1790]) bush(c, x, 124, 18, x);
   house(c, 30, 122, 78, 58, 4);
   house(c, 118, 114, 44, 34, 5);
   palm(c, 18, 130, 66, 1);

@@ -96,7 +96,7 @@ const lighter = (name: 'sheep' | 'cow' | 'elephant' | 'bear' | 'gazelle' | 'rabb
     return c;
   });
 };
-for (const name of ['sheep', 'cow', 'elephant', 'bear', 'gazelle', 'donkey'] as const) saveSheet(ART, `${name}-female`, lighter(name));
+for (const name of ['sheep', 'cow', 'elephant', 'bear', 'gazelle', 'donkey', 'rabbit'] as const) saveSheet(ART, `${name}-female`, lighter(name));
 
 saveCard(
   'noah',
