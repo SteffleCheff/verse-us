@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import type { BaseState, DemoBot, GameEvent, Logic } from '../game.ts';
 import { Run, clamp } from '../game.ts';
+import { showResult } from '../extras.ts';
 import { t, translate } from '../i18n.ts';
 import { Edges, NO_INPUT, input, type Controls } from '../input.ts';
 import { botOf, logicOf, missionById, viewOf, type MissionInfo } from '../missions.ts';
@@ -272,7 +273,7 @@ export class Play extends Phaser.Scene {
     const { score, stars } = this.run!.state;
     const result = { score: Math.round(score), stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
     saveBest(this.mission.id, result);
-    go(this, 'Result', { mission: this.mission.id, ...result });
+    showResult(this, { mission: this.mission.id, ...result });
   }
 }
 

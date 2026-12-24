@@ -15,6 +15,18 @@ Ein Pixel-Art-Spiel mit kleinen Bibel-Abenteuern für Kinder. Alles lässt sich 
 | B | X oder Rücktaste | Knopf 1 |
 | Pause | P, oder A und B 1,5 Sekunden halten | Start |
 
+## Extras
+
+| Extra | Wie es geht |
+|---|---|
+| Menü für Helfer | auf dem Titelbild A und B 5 Sekunden halten: neue Gruppe, Lautstärke, Sprache, welche Spiele zu sehen sind, größere Schrift, langsamer spielen, Punkte löschen |
+| Gruppenalbum | in der Übersicht den Stick nach oben. Jedes geschaffte Spiel füllt einen Platz |
+| Zu zweit | in der Übersicht den Stick nach unten. Zwei Kinder spielen nacheinander und zählen ihre Sterne zusammen |
+| Die besten Fünf | nach mittleren und schweren Spielen. Das Kind wählt ein Tier statt eines Namens |
+| „Wusstest du das?“ | ein Fakt aus einem anderen Spiel, wenn man ein Spiel noch einmal spielt |
+
+Jedes Extra lässt sich in `src/extras/config.json` mit `false` ausschalten.
+
 ## Mitmachen
 
 | Befehl | Was er tut |

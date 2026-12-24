@@ -8,6 +8,8 @@ export interface GameResult {
   mission: string;
   score: number;
   stars: number;
+  /** Two children played this together. */
+  together?: boolean;
 }
 
 /** What a folder in src/extras can add to the game. Everything is optional. */
@@ -16,6 +18,10 @@ export interface Extra {
   /** Called when the title or the carousel is built. The answer is called every frame. */
   title?: (scene: Phaser.Scene) => (seconds: number) => void;
   carousel?: (scene: Phaser.Scene) => (seconds: number) => void;
+  /** A screen that comes before a game. It starts the game itself. */
+  beforeGame?: () => string | null;
+  /** A screen that comes in place of the stars. */
+  beforeResult?: (result: GameResult) => string | null;
   /** The screen to show after a game and its fact, or null for none. It ends with goOn(). */
   afterGame?: (result: GameResult) => string | null;
 }
@@ -38,6 +44,16 @@ export const extraScenes = active.flatMap(({ extra }) => extra.scenes ?? []);
 export function addExtras(screen: 'title' | 'carousel', scene: Phaser.Scene) {
   const parts = active.map(({ extra }) => extra[screen]?.(scene));
   return (seconds: number) => parts.forEach((move) => move?.(seconds));
+}
+
+export function startGame(scene: Phaser.Scene, mission: string) {
+  const first = active.map(({ extra }) => extra.beforeGame?.()).find(Boolean);
+  go(scene, first ?? 'Play', { mission });
+}
+
+export function showResult(scene: Phaser.Scene, result: GameResult) {
+  const first = active.map(({ extra }) => extra.beforeResult?.(result)).find(Boolean);
+  go(scene, first ?? 'Result', result);
 }
 
 /** Shows the next extra after a game, or the carousel when there is no more. */

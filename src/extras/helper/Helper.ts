@@ -51,7 +51,7 @@ export class Helper extends Phaser.Scene {
             { key: 'slow', value: () => onOff(saved.slow), act: () => save({ slow: !saved.slow }) },
           ]
         : []),
-      { key: 'scores', hold: true, act: () => save({ best: {} }) },
+      { key: 'scores', hold: true, act: () => save({ best: {}, scores: {} }) },
     ];
     const g = this.add.graphics();
     drawPanel(g, 480, 246, 760, 456, { cut: 18 });
