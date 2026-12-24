@@ -1,0 +1,23 @@
+{
+  "id": "oil",
+  "number": 14,
+  "difficulty": "leicht",
+  "status": "playable",
+  "origin": "idea",
+  "scripture": "2 Kings 4",
+  "storyChecked": false,
+  "artStatus": "drawn",
+  "artChecked": false,
+  "music": "calm",
+  "facts": [
+    { "textKey": "fact.jars", "scripture": "2 Kings 4:6" },
+    { "textKey": "fact.debt", "scripture": "2 Kings 4:7" }
+  ],
+  "inventedForGameplay": [
+    "Acht Gefäße in drei Größen",
+    "Der Sohn hilft beim Eingießen und hört am Rand auf",
+    "Der Bruder kommt, wenn man ihn ruft",
+    "Wie das Zimmer aussieht",
+    "Die Punkte"
+  ]
+}
