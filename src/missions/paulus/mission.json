@@ -1,0 +1,14 @@
+{
+  "id": "paulus",
+  "number": 10,
+  "difficulty": "schwer",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Acts 27",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "run",
+  "facts": [],
+  "inventedForGameplay": []
+}

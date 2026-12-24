@@ -1,0 +1,14 @@
+{
+  "id": "moses",
+  "number": 2,
+  "difficulty": "mittel",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Exodus 2",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "night",
+  "facts": [],
+  "inventedForGameplay": []
+}

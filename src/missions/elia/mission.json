@@ -1,0 +1,14 @@
+{
+  "id": "elia",
+  "number": 8,
+  "difficulty": "schwer",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "1 Kings 18",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "run",
+  "facts": [],
+  "inventedForGameplay": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "gideon",
+  "number": 5,
+  "difficulty": "mittel",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Judges 7",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "calm",
+  "facts": [],
+  "inventedForGameplay": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "frogs",
+  "number": 3,
+  "difficulty": "mittel",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Exodus 8",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "run",
+  "facts": [],
+  "inventedForGameplay": []
+}

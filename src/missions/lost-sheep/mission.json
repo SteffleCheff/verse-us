@@ -1,0 +1,14 @@
+{
+  "id": "lost-sheep",
+  "number": 11,
+  "difficulty": "leicht",
+  "status": "planned",
+  "origin": "plan",
+  "scripture": "Luke 15",
+  "storyChecked": false,
+  "artStatus": "missing",
+  "artChecked": false,
+  "music": "calm",
+  "facts": [],
+  "inventedForGameplay": []
+}
