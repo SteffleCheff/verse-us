@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../../core/audio.ts';
 import { cardPicture } from '../../core/card.ts';
-import { goOn, shownMissions, type GameResult } from '../../core/extras.ts';
+import { goOn, isOn, shownMissions, type GameResult } from '../../core/extras.ts';
 import { clamp } from '../../core/game.ts';
 import { t, translate } from '../../core/i18n.ts';
 import { input } from '../../core/input.ts';
@@ -11,6 +11,7 @@ import { pin } from '../../core/pin.ts';
 import { save, saved } from '../../core/storage.ts';
 import { arrive, buttonBar, go, label, leaving, panel } from '../../core/ui.ts';
 import { PERSON } from '../../core/view.ts';
+import { Hiding } from './hiding.ts';
 import spots from './spots.json';
 
 type Moving = Phaser.GameObjects.GameObject & Phaser.GameObjects.Components.Transform;
@@ -35,6 +36,7 @@ export class Album extends Phaser.Scene {
   private child!: Phaser.GameObjects.Sprite;
   private name!: Phaser.GameObjects.Text;
   private nameBox!: Phaser.GameObjects.Graphics;
+  private hiding?: Hiding;
   private result?: GameResult;
   /** Seconds in which the new picture drops in and the child waits. */
   private wait = 0;
@@ -60,6 +62,7 @@ export class Album extends Phaser.Scene {
     const start = fresh ?? { x: 330, y: 380 };
     this.child = this.add.sprite(clamp(start.x - 100, 40, WORLD - 40), start.y + 20, 'core/child').setScale(2).setOrigin(0.5, 1);
     this.cameras.main.setBounds(0, 0, WORLD, 540).startFollow(this.child, true, 0.12, 0.12);
+    this.hiding = isOn('hidden-animals') ? new Hiding(this, () => this.celebrate('found')) : undefined;
     this.nameBox = this.add.graphics().setDepth(2000);
     this.name = label(this, 0, 0, ' ', 'text').setDepth(2001);
     pin(buttonBar(this, 112, 510, 'b', t(this.result ? 'pause.resume' : 'back'), 190).setDepth(3000));
@@ -119,7 +122,7 @@ export class Album extends Phaser.Scene {
       audio.play(place.sound);
       audio.play('success');
       this.sparkle(place.x, place.y - 30);
-      if (this.showCount() === this.places.length) this.celebrate();
+      if (this.showCount() === this.places.length) this.celebrate('full');
     });
   }
 
@@ -131,13 +134,13 @@ export class Album extends Phaser.Scene {
     }
   }
 
-  /** The album is full: everyone jumps and coloured paper rains. */
-  private celebrate() {
+  /** The album is full, or all animals are found: everyone jumps and coloured paper rains. */
+  private celebrate(words: 'full' | 'found') {
     this.wait = 3;
-    const words = label(this, 480, 200, translate('album', 'full'), 'name', { size: 64, width: 860, color: UI.gold }).setStroke('#0B1B4D', 12).setDepth(2950);
-    pin(words);
-    this.tweens.add({ targets: words, scale: { from: 0.4, to: 1 }, duration: 500, ease: 'Back.out' });
-    this.time.delayedCall(5000, () => words.destroy());
+    const line = label(this, 480, 200, translate('album', words), 'name', { size: 64, width: 860, color: UI.gold }).setStroke('#0B1B4D', 12).setDepth(2950);
+    pin(line);
+    this.tweens.add({ targets: line, scale: { from: 0.4, to: 1 }, duration: 500, ease: 'Back.out' });
+    this.time.delayedCall(5000, () => line.destroy());
     this.time.addEvent({ delay: 420, repeat: 8, callback: () => this.places.forEach((place) => Math.random() < 0.5 && this.jump(place)) });
     for (let i = 0; i < 90; i++) {
       const paper = pin(this.add.rectangle((i * 137) % 960, -20 - ((i * 53) % 500), 8, 12, [0xfbbd28, 0xe0412f, 0x57b9f2, 0x8db944, 0xffffff][i % 5]).setDepth(2940));
@@ -170,14 +173,17 @@ export class Album extends Phaser.Scene {
       if (filled) parts.forEach((part) => part instanceof Phaser.GameObjects.Sprite && part.texture.frameTotal > 6 && part.setFrame(Math.floor(time / 600 + i * 0.4) % 2));
     });
 
+    this.hiding?.update(time);
     const near = this.places
       .map((place) => ({ place, far: Math.hypot(place.x - this.child.x, (place.y - this.child.y) * 1.4) }))
       .filter(({ far }) => far < REACH)
       .sort((a, b) => a.far - b.far)[0]?.place;
-    this.showName(near);
+    this.showName(this.wait > 0 || this.hiding?.near(this.child.x, this.child.y) ? undefined : near);
     if (leaving(this)) return;
     if (aHit && this.wait === 0) {
-      if (near?.filled) {
+      if (this.hiding?.look(this.child.x, this.child.y)) {
+        // The child looked into a bush.
+      } else if (near?.filled) {
         this.jump(near);
         audio.play(near.sound);
         this.sparkle(near.x, near.y - 40, 8);

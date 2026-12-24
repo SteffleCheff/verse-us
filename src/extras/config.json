@@ -7,5 +7,6 @@
   "turns": true,
   "scores": true,
   "more-facts": true,
-  "album": true
+  "album": true,
+  "hidden-animals": true
 }
