@@ -89,7 +89,7 @@ export class MissionScene extends MissionView<ZacchaeusState> {
       if (done && this.since >= 2.4) one.setFlipX(goal > TRUNK - 90);
     });
     const loop = (this.clock * 90) % 1500;
-    this.place(this.bird, loop - 200, rowY(tree.length * 0.55) + Math.sin(this.clock) * 60, -780).setFrame(2 + (Math.floor(this.clock * 8) % 2));
+    this.place(this.bird, loop - 200, rowY(tree.length * 0.55) + Math.sin(this.clock) * 60, -780).setFrame(Math.floor(this.clock * 8) % 3);
     this.scroll(Math.min(1, seconds * (done ? 5 : 3.5)));
   }
 
