@@ -2,5 +2,20 @@
   "translationChecked": true,
   "title": "Moses im Schilf",
   "subtitle": "Gut bewacht",
-  "description": "Bleib im Schilf versteckt und behalte das Körbchen im Auge."
+  "description": "Bleib im Schilf versteckt und behalte das Körbchen im Auge.",
+  "how": "Geh nur weiter, wenn niemand schaut!",
+  "demo.stick": "Schleichen",
+  "demo.a": "A: Rennen",
+  "demo.b": "B: Zum Körbchen schauen",
+  "intro": "Das Baby Moses liegt im Körbchen im Schilf am Nil. Du bist seine Schwester. Bleib in der Nähe, aber versteckt!",
+  "cry": "Wäää!",
+  "hint.look": "Zum Körbchen schauen",
+  "hint.run": "Schnell ins Schilf!",
+  "hint.wait": "Warte, jemand schaut!",
+  "hint.go": "Jetzt weiter!",
+  "hint.back": "Zurück ins Schilf!",
+  "hint.stay": "Pst! Die Tochter des Pharaos kommt.",
+  "ending": "Die Tochter des Pharaos hat das Körbchen gefunden. Als sie sah, dass das Baby weinte, hatte sie Mitleid.",
+  "fact.basket": "Die Mutter von Moses machte das Körbchen mit Pech dicht und stellte es ins Schilf am Ufer vom Nil.",
+  "fact.sister": "Die Schwester von Moses blieb in einiger Entfernung stehen und passte auf, was passiert."
 }

@@ -10,4 +10,5 @@ import './paulus.ts';
 import './nehemia.ts';
 import './jericho.ts';
 import './frogs.ts';
+import './moses.ts';
 console.log('All pictures are painted.');
