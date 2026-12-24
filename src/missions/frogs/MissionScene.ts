@@ -7,6 +7,9 @@ import settings from './settings.json';
 /** Colours of the sky from one afternoon to the next morning. */
 const SKY = [0x57b9f2, 0xe8a070, 0x4a3a78, 0x141f55, 0x141f55, 0x4a5ca8, 0xf0b890, 0x8cc8f4];
 
+/** Where frogs sit in the grass behind the two doors. */
+const DOORS = [[208, 220], [246, 212], [226, 196], [702, 212], [740, 220], [722, 194]];
+
 export class MissionScene extends MissionView<FrogsState> {
   private servant!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
@@ -19,10 +22,13 @@ export class MissionScene extends MissionView<FrogsState> {
   private broom!: Phaser.GameObjects.Arc;
   private pause!: Phaser.GameObjects.Rectangle;
 
+  private outside: Sprite[] = [];
+
   build() {
     const { add } = this.scene;
     this.sky = add.rectangle(480, 130, 960, 260, SKY[0]).setDepth(-1010);
     this.light = add.circle(0, 0, 13, 0xfff8d8).setDepth(-1005);
+    this.outside = DOORS.map(([x, y], i) => this.sprite('core/frog', x, y).setDepth(-850).setTint(0xb8d0b0).setFlipX(i % 2 === 1));
     this.backdrop('room');
     this.dark = add.rectangle(480, 270, 960, 540, 0x141f55, 0).setDepth(800);
     this.places = PLACES.map((place) => add.image(place.x, place.y, this.key(place.name)).setScale(2).setOrigin(0.5, 1).setDepth(place.y - 8));
@@ -34,6 +40,11 @@ export class MissionScene extends MissionView<FrogsState> {
   }
 
   update() {
+    // Outside the doors it is full of frogs, too. They do not come in.
+    this.outside.forEach((frog, i) => {
+      const jump = Math.max(0, Math.sin(this.clock * 3 + i * 1.9));
+      frog.setY(DOORS[i][1] - Math.round(jump * 7) * 2).setFrame(jump > 0.2 ? 2 : 0);
+    });
     const { servant, cover, story, time, done } = this.state;
     this.place(this.servant, servant.x, servant.y);
     this.under.setPosition(servant.x, servant.y - 2);
