@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "La red llena",
+  "subtitle": "¡Todos juntos!",
+  "description": "¡Echa la red y lleva los peces a la playa!",
+  "how": "¡Pulsa A cuando se cierre el anillo!",
+  "demo.stick": "Apuntar, guiar",
+  "demo.a": "A: Echar, tirar",
+  "demo.b": "B: Todos juntos",
+  "intro": "Pedro y sus amigos no pescaron nada en toda la noche. Por la mañana, Jesús está en la playa. Deben echar la red a la derecha de la barca.",
+  "full": "¡Cuántos peces! La red pesa demasiado para subirla a la barca. Pedro salta al agua, y los demás arrastran la red hasta la playa.",
+  "beach": "¡Llegaron a la playa! Allí hay un fuego, con pescado y pan. ¡Ahora saquen la red a tierra!",
+  "counter": "{count} peces",
+  "hint.cast": "¡Apunta a los peces y echa la red!",
+  "hint.row": "¡Rema cuando se cierre el anillo!",
+  "hint.haul": "¡Tira cuando se cierre el anillo!",
+  "hint.together": "¡Ahora todos juntos!",
+  "ending": "¡153 peces grandes, y la red no se rompió! Después desayunan con Jesús en la playa.",
+  "fact.count": "En la red había 153 peces grandes. Aun así, no se rompió.",
+  "fact.breakfast": "En la playa había un fuego de carbón con pescado y pan. Jesús invitó a sus discípulos a desayunar.",
+  "fact.peter": "Cuando Pedro oyó que era Jesús, saltó al agua. Los demás llegaron en la barca."
+}

@@ -14,5 +14,6 @@ import './moses.ts';
 import './who-am-i.ts';
 import './oil.ts';
 import './manna.ts';
+import './net.ts';
 import './album.ts';
 console.log('All pictures are painted.');
