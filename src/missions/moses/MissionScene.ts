@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import type { GameEvent } from '../../core/game.ts';
+import { clamp, type GameEvent } from '../../core/game.ts';
 import { bigWord } from '../../core/ui.ts';
 import { MissionView, type Sprite } from '../../core/view.ts';
 import { BASKET, PATH, PLACES, SHORE, isHidden, type MosesState } from './logic.ts';
@@ -22,6 +22,8 @@ export class MissionScene extends MissionView<MosesState> {
   private birds: Sprite[] = [];
   private cry!: Phaser.GameObjects.Text;
 
+  private dragonflies: Sprite[] = [];
+
   build() {
     const { add } = this.scene;
     this.backdrop('bank');
@@ -42,6 +44,7 @@ export class MissionScene extends MissionView<MosesState> {
     this.princess = this.sprite('core/princess').setVisible(false);
     this.maids = [0, 1].map(() => this.sprite('core/woman').setVisible(false));
     this.birds = [0, 1].map(() => this.sprite('core/bird').setDepth(-400));
+    this.dragonflies = [0, 1, 2].map(() => this.sprite('dragonfly'));
     this.cry = word('', 30);
   }
 
@@ -85,6 +88,14 @@ export class MissionScene extends MissionView<MosesState> {
     }
     this.breath.setVisible(sister.breath < 0.98 && arrival === null).setPosition(sister.x - 24, SHORE + 22).setSize(48 * sister.breath, 7);
     this.birds.forEach((bird, i) => this.place(bird, ((this.clock * (44 + i * 13) + i * 500) % 1100) - 60, 66 + i * 26 + Math.sin(this.clock * 1.4 + i) * 8, -400).setFrame(Math.floor(this.clock * 7 + i) % 3));
+    // Dragonflies hover, then dart to the next place.
+    this.dragonflies.forEach((fly, i) => {
+      const time = this.clock * 0.35 + i * 1.7;
+      const spot = (n: number) => 120 + ((n * 277 + i * 190) % 620);
+      const part = clamp((time % 1) * 4, 0, 1);
+      const [from, to] = [spot(Math.floor(time)), spot(Math.floor(time) + 1)];
+      this.place(fly, from + (to - from) * part, 434 + i * 14 + Math.sin(this.clock * 3 + i) * 6, 500).setFrame(Math.floor(this.clock * 18) % 2).setFlipX(to < from);
+    });
     this.showPrincess();
   }
 

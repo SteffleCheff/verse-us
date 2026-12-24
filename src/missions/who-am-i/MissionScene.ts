@@ -11,6 +11,7 @@ const LINE_WIDTH = 590;
 
 export class MissionScene extends MissionView<WhoState> {
   private child!: Sprite;
+  private cat!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
   private light!: Phaser.GameObjects.Arc;
   private houses: { shadow: Sprite; door: Phaser.GameObjects.Image; person: Sprite }[] = [];
@@ -40,6 +41,7 @@ export class MissionScene extends MissionView<WhoState> {
     this.light = add.circle(0, 0, 90, 0xfcda4f, 0.12).setDepth(300);
     this.under = this.shadow(34);
     this.child = this.sprite('child');
+    this.cat = this.sprite('cat');
   }
 
   update(seconds: number) {
@@ -48,6 +50,13 @@ export class MissionScene extends MissionView<WhoState> {
     this.under.setPosition(child.x, child.y - 2);
     this.animate(this.child, child.moving && !story, child.facing, 11);
     this.light.setPosition(child.x + child.facing * 14, child.y - 34).setScale(1 + this.glow * 0.06);
+
+    // A cat strolls along the street and sits down now and then.
+    const trip = (this.clock * 0.045 + 0.1) % 2;
+    const [part, way] = [trip % 1, trip < 1 ? 1 : -1];
+    const sits = part > 0.45 && part < 0.62;
+    const far = sits ? 0.45 : part < 0.45 ? part : part - 0.17;
+    this.place(this.cat, 480 + way * (far * 1300 - 540), 446, 446).setFlipX(way < 0).setFrame(sits ? 4 + (Math.floor(this.clock * 1.5) % 2) : Math.floor(this.clock * 7) % 4);
 
     this.round.setText(this.t('round', { round: Math.min(round + 1, settings.rounds), rounds: settings.rounds }));
     this.lines.forEach((line, i) => {
