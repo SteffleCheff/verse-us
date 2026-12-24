@@ -15,9 +15,11 @@ export interface GameResult {
 /** What a folder in src/extras can add to the game. Everything is optional. */
 export interface Extra {
   scenes?: (new () => Phaser.Scene)[];
-  /** Called when the title or the carousel is built. The answer is called every frame. */
+  /** Called when the title, the carousel or the stars are built. The answer is called every frame. */
   title?: (scene: Phaser.Scene) => (seconds: number) => void;
   carousel?: (scene: Phaser.Scene) => (seconds: number) => void;
+  /** The GameResult is in scene.scene.settings.data. */
+  result?: (scene: Phaser.Scene) => (seconds: number) => void;
   /** A screen that comes before a game. It starts the game itself. */
   beforeGame?: () => string | null;
   /** A screen that comes in place of the stars. */
@@ -41,7 +43,7 @@ const active = Object.entries(found)
 export const extraScenes = active.flatMap(({ extra }) => extra.scenes ?? []);
 
 /** Lets all extras build their part of a screen, and returns one function that moves them. */
-export function addExtras(screen: 'title' | 'carousel', scene: Phaser.Scene) {
+export function addExtras(screen: 'title' | 'carousel' | 'result', scene: Phaser.Scene) {
   const parts = active.map(({ extra }) => extra[screen]?.(scene));
   return (seconds: number) => parts.forEach((move) => move?.(seconds));
 }

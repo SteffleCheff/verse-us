@@ -24,6 +24,7 @@ Ein Pixel-Art-Spiel mit kleinen Bibel-Abenteuern für Kinder. Alles lässt sich 
 | Zu zweit | in der Übersicht den Stick nach unten. Zwei Kinder spielen nacheinander und zählen ihre Sterne zusammen |
 | Die besten Fünf | nach mittleren und schweren Spielen. Das Kind wählt ein Tier statt eines Namens |
 | „Wusstest du das?“ | ein Fakt aus einem anderen Spiel, wenn man ein Spiel noch einmal spielt |
+| Jubel | nach einem Spiel kommen seine Figuren zu den Sternen und freuen sich mit |
 | Parade | wenn auf dem Titelbild niemand drückt, laufen nach 6 Sekunden Figuren aus den Spielen vorbei |
 | Tageszeit | die Landschaft hinter Titel und Übersicht folgt der Uhr des Computers: Morgen, Tag, Abend und Nacht |
 
