@@ -1,10 +1,10 @@
 import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import { Card } from '../card.ts';
+import { addExtras, shownMissions } from '../extras.ts';
 import { t } from '../i18n.ts';
 import { input } from '../input.ts';
 import { smallLogo } from '../logo.ts';
-import { allMissions } from '../missions.ts';
 import { Ring, pose } from '../ring.ts';
 import { save, saved } from '../storage.ts';
 import { UI } from '../palette.ts';
@@ -16,6 +16,7 @@ export class Carousel extends Phaser.Scene {
   private dots: Phaser.GameObjects.Arc[] = [];
   private start!: Phaser.GameObjects.Container;
   private shake = 0;
+  private moveExtras!: (seconds: number) => void;
 
   constructor() {
     super('Carousel');
@@ -24,7 +25,7 @@ export class Carousel extends Phaser.Scene {
   create() {
     arrive(this);
     landscape(this);
-    const missions = allMissions;
+    const missions = shownMissions();
     const first = Math.max(0, missions.findIndex((mission) => mission.id === saved.lastMission));
     this.ring = new Ring(missions.length, first);
     this.cards = missions.map((mission) => new Card(this, mission));
@@ -37,6 +38,7 @@ export class Carousel extends Phaser.Scene {
     this.dots = missions.map((_, i) =>
       this.add.circle(480 + (i - (missions.length - 1) / 2) * gap, 512, 7, 0x26407a).setStrokeStyle(3, UI.dark).setDepth(200),
     );
+    this.moveExtras = addExtras('carousel', this);
     audio.loop('menu');
     audio.setMusicLevel(1);
   }
@@ -58,6 +60,7 @@ export class Carousel extends Phaser.Scene {
     const playable = mission.status === 'playable';
     this.start.setAlpha(playable ? 1 : 0.45);
 
+    this.moveExtras(seconds);
     if (leaving(this)) return;
     if (input.now.aHit) {
       if (playable) {

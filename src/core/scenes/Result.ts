@@ -1,22 +1,17 @@
 import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import { cardPicture } from '../card.ts';
+import { goOn, type GameResult } from '../extras.ts';
 import { scripture, t, translate } from '../i18n.ts';
 import { input } from '../input.ts';
 import { missionById } from '../missions.ts';
 import { UI } from '../palette.ts';
 import { saved } from '../storage.ts';
-import { arrive, drawPanel, go, label, landscape, leaving, roundButton } from '../ui.ts';
-
-interface ResultData {
-  mission: string;
-  score: number;
-  stars: number;
-}
+import { arrive, drawPanel, label, landscape, leaving, roundButton } from '../ui.ts';
 
 /** Stars and score, then the "Wusstest du?" fact. */
 export class Result extends Phaser.Scene {
-  private result!: ResultData;
+  private result!: GameResult;
   private showingFact = false;
   private age = 0;
   private static nextFact: Record<string, number> = {};
@@ -25,7 +20,7 @@ export class Result extends Phaser.Scene {
     super('Result');
   }
 
-  create(data: ResultData) {
+  create(data: GameResult) {
     arrive(this);
     this.result = data;
     this.showingFact = false;
@@ -52,7 +47,7 @@ export class Result extends Phaser.Scene {
     this.age += delta / 1000;
     if (leaving(this) || !input.now.aHit || this.age < 0.8) return;
     audio.play('confirm');
-    if (this.showingFact) go(this, 'Carousel');
+    if (this.showingFact) goOn(this, this.result);
     else this.showFact();
   }
 

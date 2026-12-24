@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Menu per chi guida",
+  "group": "Nuovo gruppo",
+  "volume": "Volume",
+  "language": "Lingua",
+  "games": "Mostra e controlla i giochi",
+  "bigText": "Testo più grande",
+  "slow": "Gioca più lentamente",
+  "scores": "Cancella punti e stelle",
+  "hold": "Per “Nuovo gruppo” e “Cancella”: tieni premuto A",
+  "change": "Cambia",
+  "show": "Mostra",
+  "check.story": "Storia:",
+  "check.art": "Immagine:",
+  "check.translation": "Traduzione:",
+  "checked": "controllato",
+  "unchecked": "non ancora controllato"
+}
