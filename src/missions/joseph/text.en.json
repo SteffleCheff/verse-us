@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Joseph stores grain",
+  "subtitle": "Stack!",
+  "description": "Fill the storehouses in the seven good years!",
+  "how": "Fill the rows and leave no gaps!",
+  "demo.stick": "Move",
+  "demo.a": "A: Turn",
+  "demo.b": "B: Drop",
+  "intro": "Egypt will have seven good years and then seven years of hunger. Joseph has grain collected. Help to store it!",
+  "hint.turn": "Turn",
+  "hint.drop": "Drop",
+  "year": "Year {year} of {years}",
+  "hint.high": "Too high! The helpers tidy up.",
+  "ending": "The seven good years are over and the storehouses are full. When the hunger comes, Joseph opens them. So there is bread in Egypt.",
+  "fact.sand": "Joseph collected so much grain that nobody could measure it anymore. It was like the sand of the sea.",
+  "fact.opens": "When the people were hungry, Joseph opened the storehouses and sold them grain.",
+  "fact.lands": "People from many lands came to Egypt to buy grain from Joseph."
+}

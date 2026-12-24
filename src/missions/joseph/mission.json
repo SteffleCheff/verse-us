@@ -1,0 +1,32 @@
+{
+  "id": "joseph",
+  "number": 20,
+  "difficulty": "mittel",
+  "status": "playable",
+  "origin": "idea",
+  "scripture": "Genesis 41",
+  "storyChecked": false,
+  "artStatus": "drawn",
+  "artChecked": false,
+  "music": "work",
+  "facts": [
+    {
+      "textKey": "fact.sand",
+      "scripture": "Genesis 41:49"
+    },
+    {
+      "textKey": "fact.opens",
+      "scripture": "Genesis 41:56"
+    },
+    {
+      "textKey": "fact.lands",
+      "scripture": "Genesis 41:57"
+    }
+  ],
+  "inventedForGameplay": [
+    "Dass ein volles Regal für ein gutes Jahr steht",
+    "Säcke, Körbe, Krüge und Garben als Formen, die herunterkommen",
+    "Wie die Speicher aussehen",
+    "Die Punkte"
+  ]
+}

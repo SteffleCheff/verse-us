@@ -1,0 +1,19 @@
+{
+  "translationChecked": false,
+  "title": "Giuseppe raccoglie il grano",
+  "subtitle": "Impila!",
+  "description": "Riempi i depositi nei sette anni buoni!",
+  "how": "Completa le file senza lasciare buchi!",
+  "demo.stick": "Sposta",
+  "demo.a": "A: Gira",
+  "demo.b": "B: Lascia cadere",
+  "intro": "In Egitto ci saranno sette anni buoni e poi sette anni di fame. Giuseppe fa raccogliere il grano. Aiuta a metterlo da parte!",
+  "hint.turn": "Gira",
+  "hint.drop": "Lascia cadere",
+  "year": "Anno {year} di {years}",
+  "hint.high": "Troppo in alto! Gli aiutanti riordinano.",
+  "ending": "I sette anni buoni sono finiti e i depositi sono pieni. Quando arriva la fame, Giuseppe li apre. Così in Egitto c'è pane.",
+  "fact.sand": "Giuseppe raccolse così tanto grano che non si poteva più misurare. Era come la sabbia del mare.",
+  "fact.opens": "Quando la gente ebbe fame, Giuseppe aprì i depositi e vendette il grano.",
+  "fact.lands": "Da molti paesi la gente andò in Egitto per comprare il grano da Giuseppe."
+}

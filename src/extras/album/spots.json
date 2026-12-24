@@ -16,6 +16,7 @@
   "bread": { "x": 1540, "y": 470, "sound": "bird", "things": [["bread/full", -44, 6], ["core/man", 0, 0], ["bread/full", 44, 8]] },
   "wells": { "x": 1300, "y": 296, "sound": "splash", "things": [["wells/well", 14, 2], ["wells/isaac", -42, 0]] },
   "zacchaeus": { "x": 1650, "y": 300, "sound": "rustle", "things": [["zacchaeus/tip", -34, -28], ["zacchaeus/tip", 30, -34], ["zacchaeus/zacchaeus", 0, 0]] },
+  "joseph": { "x": 556, "y": 286, "sound": "wood", "things": [["joseph/granary", 24, 0], ["joseph/joseph", -22, 4]] },
   "net": { "x": 1760, "y": 470, "sound": "splash", "things": [["net/full", 0, 10], ["net/peter", 70, -4]] },
   "paulus": { "x": 1630, "y": 370, "sound": "splash", "things": [["paulus/fire", 30, 8], ["core/paul", -26, 0]] }
 }

@@ -1,0 +1,19 @@
+{
+  "translationChecked": true,
+  "title": "Joseph sammelt Getreide",
+  "subtitle": "Stapeln!",
+  "description": "Fülle in den sieben guten Jahren die Speicher!",
+  "how": "Mach Reihen voll, ohne Lücken!",
+  "demo.stick": "Schieben",
+  "demo.a": "A: Drehen",
+  "demo.b": "B: Fallen lassen",
+  "intro": "In Ägypten kommen sieben gute Jahre und danach sieben Jahre Hunger. Joseph lässt Getreide sammeln. Hilf beim Einlagern!",
+  "hint.turn": "Drehen",
+  "hint.drop": "Fallen lassen",
+  "year": "Jahr {year} von {years}",
+  "hint.high": "Zu hoch! Die Helfer räumen auf.",
+  "ending": "Die sieben guten Jahre sind vorbei, und die Speicher sind voll. Als der Hunger kommt, öffnet Joseph sie. So gibt es in Ägypten Brot.",
+  "fact.sand": "Joseph sammelte so viel Getreide, dass man es nicht mehr messen konnte. Es war wie Sand am Meer.",
+  "fact.opens": "Als die Menschen Hunger hatten, öffnete Joseph die Speicher und verkaufte ihnen Getreide.",
+  "fact.lands": "Menschen aus vielen Ländern kamen nach Ägypten, um bei Joseph Getreide zu kaufen."
+}

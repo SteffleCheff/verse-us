@@ -19,6 +19,7 @@ const GUESTS: Record<string, string[]> = {
   oil: ['naomi', 'child', 'sister', 'woman'],
   bread: ['man', 'child', 'woman', 'sister'],
   net: ['shepherd', 'man', 'fish', 'harvester2'],
+  joseph: ['servant', 'harvester', 'woman', 'child'],
   zacchaeus: ['man', 'woman', 'child', 'harvester'],
   wells: ['harvester2', 'sheep', 'sheep', 'shepherd'],
 };

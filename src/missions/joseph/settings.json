@@ -1,0 +1,13 @@
+{
+  "years": 7,
+  "fallSeconds": 0.8,
+  "fastSeconds": 0.06,
+  "repeatAfter": 0.24,
+  "repeatSeconds": 0.09,
+  "clearSeconds": 0.5,
+  "rowPoints": 20,
+  "doublePoints": 10,
+  "tooHighCosts": 15,
+  "threeStarsFrom": 130,
+  "twoStarsFrom": 100
+}
