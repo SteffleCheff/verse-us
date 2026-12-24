@@ -42,7 +42,7 @@ export class Title extends Phaser.Scene {
   update(_time: number, delta: number) {
     this.age += delta / 1000;
     this.moveLogo(this.age);
-    this.prompt.setScale(1 + 0.03 * Math.sin(this.age * 4));
+    this.prompt.setAlpha(this.age % 1 < 0.7 ? 1 : 0.5);
     if (leaving(this)) return;
     this.moveExtras(delta / 1000);
     this.choose(input.now, delta / 1000);

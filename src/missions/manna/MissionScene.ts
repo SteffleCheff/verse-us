@@ -33,7 +33,11 @@ export class MissionScene extends MissionView<MannaState> {
     this.squares = add.graphics().setDepth(870);
     this.heat = add.rectangle(480, 270, 960, 540, 0xffb040, 1).setDepth(860).setAlpha(0);
     this.dark = add.rectangle(480, 270, 960, 540, 0x0a1030, 1).setDepth(880).setAlpha(0);
-    this.dayWord = bigWord(this.scene, 480, 116, '', 34).setDepth(885);
+    this.dayWord = bigWord(this.scene, 480, 116, '').setDepth(885);
+  }
+
+  get hero() {
+    return this.child;
   }
 
   update(seconds: number) {
@@ -111,7 +115,7 @@ export class MissionScene extends MissionView<MannaState> {
       this.scene.tweens.add({ targets: drop, y: event.y! - 30, alpha: 0, duration: 700, onComplete: () => drop.destroy() });
     }
     if (event.type === 'shared') {
-      const words = bigWord(this.scene, 480, 220, this.t('shared'), 36, '#F6CF55').setDepth(890);
+      const words = bigWord(this.scene, 480, 220, this.t('shared'), '#F6CF55').setDepth(890);
       this.scene.tweens.add({ targets: words, alpha: 0, delay: 1500, duration: 400, onComplete: () => words.destroy() });
     }
   }

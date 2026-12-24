@@ -35,9 +35,9 @@ test('holding the stick turns about every 0.4 seconds', () => {
   expect(ring.selected).toBeLessThanOrEqual(6);
 });
 
-test('the middle card is the biggest and brightest', () => {
+test('the middle card is the brightest', () => {
   expect(pose(0)).toMatchObject({ x: 480, scale: 1, shade: 0, visible: true });
-  expect(pose(1).x).toBe(800);
-  expect(pose(-1).x).toBe(160);
+  expect(pose(1).x).toBe(900);
+  expect(pose(-1).x).toBe(60);
   expect(pose(3).visible).toBe(false);
 });

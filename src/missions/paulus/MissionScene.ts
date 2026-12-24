@@ -46,7 +46,11 @@ export class MissionScene extends MissionView<PaulusState> {
     this.raft = this.scene.add.container(0, 0, [this.scene.add.image(0, 0, this.key('plank')).setScale(2), ...this.riders]);
     this.swimmers = [0, 1, 2].map((i) => this.sprite('swimmers', 0, 0, i));
     this.wind = Array.from({ length: 16 }, (_, i) => this.scene.add.rectangle(0, 60 + i * 28, 70 + (i % 4) * 30, 4, 0xffffff, 0.7).setDepth(850));
-    this.counter = bigWord(this.scene, 480, 34, '', 40).setDepth(880);
+    this.counter = bigWord(this.scene, 480, 34, '').setDepth(880);
+  }
+
+  get hero() {
+    return this.riders[1];
   }
 
   update(seconds: number) {

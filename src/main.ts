@@ -11,8 +11,9 @@ import { Title } from './core/scenes/Title.ts';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
-  width: WIDTH,
-  height: HEIGHT,
+  // One picture point is 2 x 2 points of the layout. Drawing at this size keeps everything on one grid.
+  width: WIDTH / 2,
+  height: HEIGHT / 2,
   backgroundColor: '#000000',
   pixelArt: true,
   banner: false,

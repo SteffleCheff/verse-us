@@ -27,6 +27,11 @@ export abstract class MissionView<State extends BaseState> {
   /** Called for every event that the rules emitted with a type. */
   onEvent(_event: GameEvent): void {}
 
+  /** The figure that the player moves. At the start its name (text "hero") stands above it. */
+  get hero(): Sprite | undefined {
+    return undefined;
+  }
+
   /** Own pictures by name ("field"), pictures of the core as "core/tree". */
   protected key(name: string) {
     return name.includes('/') ? name : `${this.id}/${name}`;

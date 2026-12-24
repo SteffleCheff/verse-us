@@ -25,7 +25,7 @@ export class MissionScene extends MissionView<WhoState> {
   build() {
     const { add } = this.scene;
     this.backdrop('street');
-    const word = (x: number, y: number, size: number, color = '#FFFFFF') => bigWord(this.scene, x, y, '', size, color);
+    const word = (x: number, y: number, color = '#FFFFFF') => bigWord(this.scene, x, y, '', color);
     this.houses = DOORS.map((x) => ({
       shadow: this.sprite('shadows', x - 74, 318).setDepth(-900),
       person: this.sprite('core/noah', x, STREET).setVisible(false),
@@ -33,11 +33,11 @@ export class MissionScene extends MissionView<WhoState> {
     }));
     // The clues float over the street; one more line for every clue.
     panel(this.scene, 480, 112, 760, 132, { alpha: 0.92 }).setDepth(500);
-    this.round = word(480, 66, 24, '#F6CF55').setDepth(510);
-    this.lines = LINES.map((y) => word(480, y, 28).setDepth(510));
+    this.round = word(480, 66, '#F6CF55').setDepth(510);
+    this.lines = LINES.map((y) => word(480, y).setDepth(510));
     this.lamps = LINES.map((y) => add.circle(130, y, 8, 0xf6cf55).setStrokeStyle(3, 0x160906).setDepth(510));
     this.picture = this.sprite('pictures', 816, 112).setOrigin(0.5).setDepth(511);
-    this.name = word(0, 0, 34, '#F6CF55').setDepth(520);
+    this.name = word(0, 0, '#F6CF55').setDepth(520);
     this.light = add.circle(0, 0, 90, 0xfcda4f, 0.12).setDepth(300);
     this.under = this.shadow(34);
     this.child = this.sprite('child');

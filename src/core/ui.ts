@@ -3,16 +3,10 @@ import { saved } from './storage.ts';
 import { HEIGHT, UI, WIDTH } from './palette.ts';
 import type { Difficulty } from './game.ts';
 import type { Stick } from './input.ts';
+import { FONTS, PixelText, type FontName } from './pixel-text.ts';
 
 type Scene = Phaser.Scene;
-export type TextStyle = 'name' | 'text' | 'small';
-
-/** Jersey has no Russian letters, so Russian uses Tiny5 for everything. */
-const styles: Record<TextStyle, { font: string; size: number; russianSize: number }> = {
-  name: { font: 'Jersey 20', size: 34, russianSize: 34 },
-  text: { font: 'Jersey 15', size: 27, russianSize: 27 },
-  small: { font: 'Jersey 10', size: 22, russianSize: 20 },
-};
+export type TextStyle = 'huge' | 'name' | 'text';
 
 const fontFiles = import.meta.glob<string>('./fonts/*.ttf', { eager: true, query: '?url', import: 'default' });
 const families: Record<string, string> = {
@@ -33,48 +27,42 @@ export async function loadFonts() {
 
 export interface LabelOptions {
   color?: string;
-  /** The text wraps at this width and shrinks if a word or the height does not fit. */
+  /** The text wraps at this width. */
   width?: number;
   height?: number;
-  size?: number;
   align?: 'left' | 'center';
   russian?: boolean;
 }
 
-/** Text that always fits: long translations get smaller instead of being cut off. */
+/** Text on the pixel grid. A name that does not fit is drawn with the smaller letters. */
 export function label(scene: Scene, x: number, y: number, text: string, style: TextStyle, options: LabelOptions = {}) {
-  const { font, size, russianSize } = styles[style];
-  const russian = options.russian ?? saved.language === 'ru';
-  let pixels = options.size ?? (russian ? russianSize : size);
-  if (saved.bigText && options.width) pixels = Math.round(pixels * 1.2);
-  const object = scene.add.text(Math.round(x), Math.round(y), text, {
-    // A family name that ends in a number is only valid in quotes.
-    fontFamily: `"${russian ? 'Tiny5' : font}"`,
-    fontSize: pixels,
-    color: options.color ?? UI.white,
-    align: options.align ?? 'center',
-    wordWrap: options.width ? { width: options.width } : undefined,
-    padding: { top: 2, bottom: 2 },
-  });
-  const tooBig = () =>
-    (options.width && object.width > options.width + 1) || (options.height && object.height > options.height + 1);
-  while (tooBig() && pixels > 14) object.setFontSize(--pixels);
+  const { width, height, color = UI.white, align = 'center', russian = saved.language === 'ru' } = options;
+  const big = style === 'name' || (saved.bigText && width);
+  const fonts: FontName[] = russian ? (style === 'huge' ? ['hugeRussian', 'russian'] : ['russian']) : style === 'huge' ? ['huge', 'big', 'normal'] : big ? ['big', 'normal'] : ['normal'];
+  let object!: PixelText;
+  for (const font of fonts) {
+    object?.destroy();
+    object = new PixelText(scene, x, y, text, font, { color, align, wordWrap: width ? { width: width / 2 } : undefined });
+    const { letter, line } = FONTS[font];
+    const tall = 2 * ((object.getWrappedText().length - 1) * line + letter);
+    if ((!width || object.displayWidth <= width) && (!height || tall <= height)) break;
+    if (import.meta.env.DEV && font === fonts.at(-1)) console.warn(`does not fit: ${text} (${object.displayWidth} x ${tall} in ${width} x ${height})`);
+  }
   // Lines of about the same length: no single word is left alone in the last one.
   const lines = object.getWrappedText().length;
-  if (options.width && lines > 1) {
-    let width = options.width;
-    while (width > 100 && object.setWordWrapWidth(width - 16).getWrappedText().length === lines && object.width <= width - 15) width -= 16;
-    object.setWordWrapWidth(width);
+  if (width && lines > 1) {
+    let half = width / 2;
+    while (half > 50 && object.setWordWrapWidth(half - 8).getWrappedText().length === lines && object.width <= half - 8) half -= 8;
+    object.setWordWrapWidth(half);
+    // Without the space at the end of each line, which would push it out of the middle.
+    const wrapped = object.getWrappedText().map((one) => one.trim());
+    object.setWordWrapWidth(null).setText(wrapped);
   }
-  return object.setOrigin(options.align === 'left' ? 0 : 0.5, 0.5);
+  return object.setOrigin(align === 'left' ? 0 : 0.5, 0.5);
 }
 
 /** A large word with a dark outline, straight on the picture without a frame. */
-export function bigWord(scene: Scene, x: number, y: number, text: string, size: number, color: string = UI.white) {
-  return scene.add
-    .text(x, y, text, { fontFamily: saved.language === 'ru' ? '"Tiny5"' : '"Jersey 20"', fontSize: size, color, stroke: '#160906', strokeThickness: 6 })
-    .setOrigin(0.5);
-}
+export const bigWord = (scene: Scene, x: number, y: number, text: string, color: string = UI.white) => label(scene, x, y, text, 'name', { color }).setStroke('#160906', 6);
 
 /** Fills a rectangle whose corners are cut in square steps, as in the pixel frames of the cards. */
 function stepped(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, cut: number, step: number) {
@@ -96,22 +84,23 @@ export interface PanelOptions {
 /** The blue frame of cards, buttons and text boxes. x and y are the centre. */
 export function drawPanel(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, options: PanelOptions = {}) {
   const { fill = UI.card, border = UI.border, cut = 12, alpha = 1, shadow = true } = options;
-  const left = Math.round(x - w / 2);
-  const top = Math.round(y - h / 2);
+  // Everything starts on a full point of the picture.
+  const left = Math.round((x - w / 2) / 2) * 2;
+  const top = Math.round((y - h / 2) / 2) * 2;
   const layer = (color: number, inset: number, opacity = alpha) => {
     g.fillStyle(color, opacity);
     stepped(g, left + inset, top + inset, w - 2 * inset, h - 2 * inset, Math.max(2, cut - (inset >> 1)), 2);
   };
   if (shadow) {
     g.fillStyle(0x000000, 0.3);
-    stepped(g, left + 5, top + 6, w, h, cut, 2);
+    stepped(g, left + 4, top + 6, w, h, cut, 2);
   }
   layer(UI.dark, 0);
   layer(border, 2);
   // The light comes from the top left: a pale line on the upper edge.
   g.fillStyle(UI.edge, alpha).fillRect(left + cut + 2, top + 2, w - 2 * cut - 4, 2);
-  layer(UI.navy, 5);
-  layer(fill, 7);
+  layer(UI.navy, 4);
+  layer(fill, 6);
 }
 
 export function panel(scene: Scene, x: number, y: number, w: number, h: number, options?: PanelOptions) {
@@ -125,19 +114,18 @@ export function roundButton(scene: Scene, x: number, y: number, button: 'a' | 'b
   const g = scene.add.graphics();
   const cap = scene.add.container(0, 0);
   const color = button === 'a' ? UI.red : UI.yellow;
-  g.fillStyle(UI.dark).fillCircle(0, 3, radius + 2);
+  g.fillStyle(UI.dark).fillCircle(0, 4, radius + 2);
   const top = scene.add.graphics();
   top.fillStyle(UI.dark).fillCircle(0, 0, radius + 1);
   top.fillStyle(color).fillCircle(0, 0, radius - 1);
   top.fillStyle(0xffffff, 0.35).fillRect(-radius / 2, -radius * 0.7, radius * 0.7, 3);
-  const letter = label(scene, 1, 0, button.toUpperCase(), 'name', {
+  const letter = label(scene, 1, 0, button.toUpperCase(), radius > 18 ? 'name' : 'text', {
     color: button === 'a' ? '#FFFFFF' : '#3A2503',
-    size: Math.round(radius * 1.5),
     russian: false,
   });
   cap.add([top, letter]);
   const whole = scene.add.container(x, y, [g, cap]);
-  return Object.assign(whole, { press: (down: boolean) => cap.setY(down ? 3 : 0).setScale(down ? 0.94 : 1) });
+  return Object.assign(whole, { press: (down: boolean) => cap.setY(down ? 4 : 0) });
 }
 
 /** The drawn stick of the demo screen. */
@@ -188,7 +176,7 @@ export function go(scene: Scene, next: string, data: object = {}) {
 
 export function arrive(scene: Scene) {
   scene.data.set('leaving', false);
-  scene.cameras.main.fadeIn(200, 0, 0, 0);
+  scene.cameras.main.setOrigin(0).setZoom(0.5).fadeIn(200, 0, 0, 0);
 }
 
 export const leaving = (scene: Scene) => Boolean(scene.data.get('leaving'));

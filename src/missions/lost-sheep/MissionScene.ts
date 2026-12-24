@@ -19,7 +19,7 @@ export class MissionScene extends MissionView<SheepState> {
     this.scene.add.image(0, 0, this.key('hills')).setOrigin(0).setScale(2).setDepth(-1000);
     this.flock = Array.from({ length: 13 }, (_, i) => this.place(this.sprite('core/sheep'), 330 + (i % 5) * 46 + (i % 2) * 14, 268 + Math.floor(i / 5) * 24));
     this.friends = ['woman', 'man', 'naomi', 'child'].map((name, i) => this.place(this.sprite(`core/${name}`), 90 + i * 62, 330 + (i % 2) * 34).setVisible(false));
-    this.state.places.forEach((place) => this.places.set(place, this.place(this.sprite(`core/${place.kind}`), place.x, place.y).setScale(place.kind === 'bush' ? 2.5 : 3) as Phaser.GameObjects.Image));
+    this.state.places.forEach((place) => this.places.set(place, this.place(this.sprite(`core/${place.kind}-big`), place.x, place.y) as Phaser.GameObjects.Image));
     this.tracks();
     this.shadowUnder = this.shadow(40);
     this.shepherd = this.sprite('core/shepherd');
@@ -34,6 +34,10 @@ export class MissionScene extends MissionView<SheepState> {
       const x = from + i * 70;
       this.scene.add.image(x, 360 + Math.sin(i * 0.8) * 26 + ((hiding.y - 360) * i) / steps, this.key('tracks')).setScale(2).setDepth(-900).setAlpha(0.8);
     }
+  }
+
+  get hero() {
+    return this.shepherd;
   }
 
   update(seconds: number) {
@@ -88,7 +92,7 @@ export class MissionScene extends MissionView<SheepState> {
     this.shaking.set(place, 0.6);
     if (place === this.state.hiding) return;
     const index = [...this.places.keys()].indexOf(place) % 4;
-    const guest = this.sprite('surprise', place.x, place.y - 30, index).setDepth(place.y + 1).setScale(3);
+    const guest = this.sprite('surprise', place.x, place.y - 30, index).setDepth(place.y + 1);
     const flies = index === 0;
     this.scene.tweens.add({ targets: guest, y: place.y - (flies ? 260 : 74), x: place.x + (flies ? 200 : 0), duration: flies ? 1500 : 320, ease: 'Quad.out' });
   }

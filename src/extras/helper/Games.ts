@@ -88,7 +88,7 @@ export class Games extends Phaser.Scene {
     this.lines = [
       label(this, 480, 360, translate(mission.id, 'title'), 'name', { width: 860, height: 40 }),
       ...checks.map(({ key, done }, i) =>
-        label(this, 190 + i * 290, 420, `${say(key)}\n${say(done ? 'checked' : 'unchecked')}`, 'text', { width: 280, height: 64, size: 24, color: done ? UI.soft : UI.gold }),
+        label(this, 190 + i * 290, 420, `${say(key)}\n${say(done ? 'checked' : 'unchecked')}`, 'text', { width: 280, height: 64, color: done ? UI.soft : UI.gold }),
       ),
     ];
   }

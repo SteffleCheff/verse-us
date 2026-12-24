@@ -21,15 +21,19 @@ export class MissionScene extends MissionView<DavidState> {
     this.sun = this.scene.add.container(0, 0, [this.scene.add.rectangle(0, 0, 40, 40, 0xfae8a0), this.scene.add.rectangle(-2, -2, 28, 28, 0xffffff)]).setDepth(-999);
     this.under = this.shadow(40);
     this.david = this.sprite('david');
-    this.sheep = this.state.sheep.map(() => ({ sprite: this.sprite('core/sheep'), mark: this.exclamation(30) }));
+    this.sheep = this.state.sheep.map(() => ({ sprite: this.sprite('core/sheep'), mark: this.exclamation() }));
     this.raider = this.sprite('core/lion').setVisible(false);
-    this.warning = this.scene.add.container(0, 0, [this.scene.add.circle(0, 0, 26, 0xe0412f).setStrokeStyle(4, 0x160906), this.exclamation(38)]).setDepth(900).setVisible(false);
+    this.warning = this.scene.add.container(0, 0, [this.scene.add.circle(0, 0, 26, 0xe0412f).setStrokeStyle(4, 0x160906), this.exclamation()]).setDepth(900).setVisible(false);
     this.evening = this.scene.add.rectangle(480, 270, 960, 540, 0xe8702a, 0).setDepth(800);
     this.butterflies = [0xffffff, 0xf6cf55, 0x9fd0ff].map((color) => [0, 1].map(() => this.scene.add.rectangle(0, 0, 6, 8, color).setDepth(790)));
   }
 
-  private exclamation(size: number) {
-    return bigWord(this.scene, 0, 0, '!', size).setDepth(890);
+  private exclamation() {
+    return bigWord(this.scene, 0, 0, '!').setDepth(890);
+  }
+
+  get hero() {
+    return this.david;
   }
 
   update() {

@@ -28,12 +28,12 @@ export class MissionScene extends MissionView<MosesState> {
   build() {
     const { add } = this.scene;
     this.backdrop('bank');
-    const word = (text: string, size: number) => bigWord(this.scene, 0, 0, text, size).setDepth(850);
+    const word = (text: string) => bigWord(this.scene, 0, 0, text).setDepth(850);
     this.reeds = PLACES.slice(1).map((x) => this.sprite('reeds', x, SHORE + 12).setDepth(SHORE + 12));
     add.sprite(PLACES[0] - 6, SHORE + 12, 'core/bush').setScale(2).setOrigin(0.5, 1).setDepth(SHORE + 12);
     this.basket = this.sprite('basket', BASKET.x, BASKET.y).setDepth(BASKET.y);
     this.frontReeds = this.sprite('front-reeds', BASKET.x - 4, BASKET.y + 26).setDepth(BASKET.y + 20);
-    this.watchers = this.state.watchers.map(({ look }) => ({ sprite: this.sprite(`core/${look}`), sight: add.graphics().setDepth(300), mark: word('?', 40) }));
+    this.watchers = this.state.watchers.map(({ look }) => ({ sprite: this.sprite(`core/${look}`), sight: add.graphics().setDepth(300), mark: word('?') }));
     this.gaze = add.graphics().setDepth(820);
     this.eye = add.image(0, 0, this.key('eye')).setScale(2).setDepth(851);
     this.under = this.shadow(32);
@@ -41,12 +41,16 @@ export class MissionScene extends MissionView<MosesState> {
     this.breath = add.rectangle(0, 0, 0, 7, 0x4ec9f2).setStrokeStyle(2, 0x160906).setOrigin(0, 0.5).setDepth(840);
     // She is hard to see among the reeds, so an arrow shows where she is.
     this.arrow = add.triangle(0, 0, 0, 0, 20, 0, 10, 14, 0xfcda4f).setStrokeStyle(3, 0x160906).setDepth(849);
-    this.surprise = word('!', 54).setAlpha(0);
+    this.surprise = word('!').setAlpha(0);
     this.princess = this.sprite('core/princess').setVisible(false);
     this.maids = [0, 1].map(() => this.sprite('core/woman').setVisible(false));
     this.birds = [0, 1].map(() => this.sprite('core/bird').setDepth(-400));
     this.dragonflies = [0, 1, 2].map(() => this.sprite('dragonfly'));
-    this.cry = word('', 30);
+    this.cry = word('');
+  }
+
+  get hero() {
+    return this.sister;
   }
 
   update() {

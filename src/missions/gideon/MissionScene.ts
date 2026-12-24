@@ -4,7 +4,6 @@ import { label, panel, roundButton } from '../../core/ui.ts';
 import { MissionView, PERSON, type Sprite } from '../../core/view.ts';
 import type { GideonState, Man } from './logic.ts';
 
-const BIG = 3;
 const LOOKS = ['harvester', 'man', 'harvester2', 'soldier', 'nehemiah'];
 const MOUTH = 10;
 const KNEEL = 11;
@@ -25,8 +24,8 @@ export class MissionScene extends MissionView<GideonState> {
   build() {
     this.backdrop('spring');
     this.under = this.shadow(56);
-    this.gideon = this.sprite('core/gideon').setScale(BIG);
-    this.drinker = this.sprite('core/man').setScale(BIG);
+    this.gideon = this.sprite('core/gideon');
+    this.drinker = this.sprite('core/man');
     this.ripple = this.scene.add.ellipse(0, 0, 60, 14).setStrokeStyle(3, 0xabd0f9).setDepth(395);
     // Waiting men at the back, and a place on each side for those who have drunk.
     for (let i = 0; i < 7; i++) this.place(this.sprite(`core/${LOOKS[i % 5]}`), 370 + i * 36, 184 + (i % 2) * 10).setFlipX(i % 2 === 0);
@@ -44,6 +43,10 @@ export class MissionScene extends MissionView<GideonState> {
     this.signs = ([['b', KNEEL, 110], ['a', MOUTH, 850]] as const).map(([button, frame, x]) =>
       this.scene.add.container(x, 118, [panel(this.scene, 0, 0, 148, 96), roundButton(this.scene, -40, 0, button, 20), this.sprite('core/man', 28, 34, frame)]).setDepth(800),
     );
+  }
+
+  get hero() {
+    return this.gideon;
   }
 
   update(seconds: number) {
