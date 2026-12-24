@@ -1,0 +1,20 @@
+{
+  "translationChecked": true,
+  "title": "Isaaks Brunnen",
+  "subtitle": "Such das Wasser!",
+  "description": "Lausche nach Wasser und grab einen Weg um die Felsen!",
+  "how": "Viele Tropfen: Das Wasser ist nah!",
+  "demo.stick": "Laufen",
+  "demo.a": "A: Graben",
+  "demo.b": "B: Lauschen",
+  "intro": "Isaak hat viele Tiere, und sie brauchen Wasser. Seine Diener graben im Tal einen Brunnen. Hilf ihnen!",
+  "well.0": "Frisches Wasser! Aber Hirten aus Gerar rufen: Das gehört uns! Isaak nennt den Brunnen Esek. Dann lässt er woanders graben.",
+  "well.1": "Wieder gibt es Streit um das Wasser. Isaak nennt den Brunnen Sitna und zieht weiter. Er will Frieden.",
+  "hint.listen": "Lauschen: Wo ist Wasser?",
+  "hint.dig": "Stick zeigt, wohin du gräbst",
+  "counter": "Brunnen {count} von {all}",
+  "ending": "Diesmal streitet niemand! Isaak nennt den Brunnen Rehoboth. Er sagt, dass Jehova ihnen genug Platz gegeben hat.",
+  "fact.names": "Isaak grub auch die alten Brunnen seines Vaters Abraham wieder auf. Er gab ihnen dieselben Namen wie sein Vater.",
+  "fact.room": "Der dritte Brunnen hieß Rehoboth. Dort hatten endlich alle genug Platz.",
+  "fact.peace": "Später kam König Abimelech zu Isaak. Sie aßen zusammen und gingen in Frieden auseinander."
+}

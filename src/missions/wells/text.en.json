@@ -1,0 +1,20 @@
+{
+  "translationChecked": false,
+  "title": "Isaac's Wells",
+  "subtitle": "Find the water!",
+  "description": "Listen for water and dig a way around the rocks!",
+  "how": "Many drops: the water is near!",
+  "demo.stick": "Walk",
+  "demo.a": "A: Dig",
+  "demo.b": "B: Listen",
+  "intro": "Isaac has many animals, and they need water. His servants are digging a well in the valley. Help them!",
+  "well.0": "Fresh water! But shepherds from Gerar call out that it is theirs. Isaac names the well Esek. Then he has another one dug.",
+  "well.1": "Again there is a quarrel over the water. Isaac names the well Sitnah and moves on. He wants peace.",
+  "hint.listen": "Listen: where is water?",
+  "hint.dig": "The stick shows where you dig",
+  "counter": "Well {count} of {all}",
+  "ending": "This time nobody quarrels! Isaac names the well Rehoboth. He says that Jehovah has given them enough room.",
+  "fact.names": "Isaac also dug out the old wells of his father Abraham again. He gave them the same names as his father had.",
+  "fact.room": "The third well was called Rehoboth. There, everyone finally had enough room.",
+  "fact.peace": "Later King Abimelech came to Isaac. They ate together and parted in peace."
+}

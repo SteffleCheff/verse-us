@@ -1,0 +1,20 @@
+{
+  "translationChecked": false,
+  "title": "I pozzi di Isacco",
+  "subtitle": "Trova l'acqua!",
+  "description": "Ascolta dov'è l'acqua e scava intorno alle rocce!",
+  "how": "Tante gocce: l'acqua è vicina!",
+  "demo.stick": "Cammina",
+  "demo.a": "A: Scava",
+  "demo.b": "B: Ascolta",
+  "intro": "Isacco ha tanti animali, che hanno bisogno d'acqua. I suoi servitori scavano un pozzo nella valle. Aiutali!",
+  "well.0": "Acqua fresca! Ma i pastori di Gherar gridano che è loro. Isacco chiama il pozzo Esec. Poi fa scavare da un'altra parte.",
+  "well.1": "Di nuovo si litiga per l'acqua. Isacco chiama il pozzo Sitna e va via. Vuole la pace.",
+  "hint.listen": "Ascolta: dov'è l'acqua?",
+  "hint.dig": "La leva indica dove scavi",
+  "counter": "Pozzo {count} di {all}",
+  "ending": "Questa volta nessuno litiga! Isacco chiama il pozzo Reobot. Dice che Geova ha dato loro abbastanza spazio.",
+  "fact.names": "Isacco riaprì anche i vecchi pozzi di suo padre Abraamo. Diede loro gli stessi nomi che aveva dato suo padre.",
+  "fact.room": "Il terzo pozzo si chiamava Reobot. Lì finalmente tutti avevano abbastanza spazio.",
+  "fact.peace": "Più tardi il re Abimelec andò da Isacco. Mangiarono insieme e si lasciarono in pace."
+}

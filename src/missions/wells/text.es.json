@@ -1,0 +1,20 @@
+{
+  "translationChecked": false,
+  "title": "Los pozos de Isaac",
+  "subtitle": "¡Busca el agua!",
+  "description": "¡Escucha dónde hay agua y cava alrededor de las rocas!",
+  "how": "Muchas gotas: ¡el agua está cerca!",
+  "demo.stick": "Caminar",
+  "demo.a": "A: Cavar",
+  "demo.b": "B: Escuchar",
+  "intro": "Isaac tiene muchos animales, y necesitan agua. Sus siervos cavan un pozo en el valle. ¡Ayúdalos!",
+  "well.0": "¡Agua fresca! Pero unos pastores de Guerar gritan que es suya. Isaac llama al pozo Ésec. Luego manda cavar en otro lugar.",
+  "well.1": "Otra vez hay una discusión por el agua. Isaac llama al pozo Sitná y se va a otro lugar. Quiere la paz.",
+  "hint.listen": "Escucha: ¿dónde hay agua?",
+  "hint.dig": "La palanca indica dónde cavas",
+  "counter": "Pozo {count} de {all}",
+  "ending": "¡Esta vez nadie discute! Isaac llama al pozo Rehobot. Dice que Jehová les ha dado suficiente espacio.",
+  "fact.names": "Isaac también volvió a abrir los viejos pozos de su padre Abrahán. Les puso los mismos nombres que su padre.",
+  "fact.room": "El tercer pozo se llamaba Rehobot. Allí por fin todos tenían suficiente espacio.",
+  "fact.peace": "Más tarde, el rey Abimélec fue a ver a Isaac. Comieron juntos y se despidieron en paz."
+}

@@ -1,0 +1,13 @@
+{
+  "stones": [10, 15, 20],
+  "stepSeconds": 0.13,
+  "digSeconds": 0.2,
+  "listenSeconds": 0.8,
+  "near": 3,
+  "middle": 7,
+  "wellPoints": 40,
+  "bonus": 40,
+  "digCost": 2,
+  "threeStarsFrom": 170,
+  "twoStarsFrom": 130
+}
