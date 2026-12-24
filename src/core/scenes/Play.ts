@@ -225,10 +225,12 @@ export class Play extends Phaser.Scene {
     this.storyBox?.destroy();
     this.storyBox = undefined;
     if (!key) return audio.hush();
-    this.storyBox = this.add.container(480, this.view!.storyY, [
-      panel(this, 0, 0, 800, 100, { cut: 14 }),
-      label(this, -26, -1, translate(this.mission.id, key), 'text', { width: 660, height: 84 }),
-      roundButton(this, 358, 16, 'a', 17),
+    // Large letters need a larger box.
+    const [width, height] = saved.bigText ? [920, 126] : [800, 100];
+    this.storyBox = this.add.container(480, Math.min(this.view!.storyY, 532 - height / 2), [
+      panel(this, 0, 0, width, height, { cut: 14 }),
+      label(this, -26, -1, translate(this.mission.id, key), 'text', { width: width - 140, height: height - 16 }),
+      roundButton(this, width / 2 - 42, height / 2 - 34, 'a', 17),
     ]).setDepth(TOP);
     pin(this.storyBox);
     if (saved.voice ?? this.mission.difficulty === 'leicht') audio.say(this.mission.id, key);
