@@ -128,11 +128,12 @@ const poses: Pose[] = [
   { bob: 1, front: [3, 0], back: [-3, 0], hand: [5, 7], bend: 3 },
   { bob: 2, front: [4, 0], back: [-4, 0], hand: [6, 9], bend: 6 },
   { bob: 0, front: [2, 0], back: [-3, 0], hand: [5, 1], bend: 0 },
-  // Extra: both for "arms up" and for joy.
   { bob: 0, front: [2, 0], back: [-3, 0], hand: [7, -6], bend: 0 },
+  { bob: 1, front: [3, 0], back: [-3, 0], hand: [6, 1], bend: 3 },
+  { bob: 9, front: [6, 0], back: [-6, 0], hand: [6, 5], bend: 5 },
 ];
 
-/** Frames: 0-1 stand, 2-5 walk, 6-8 pick up, 9 arm raised. */
+/** Frames: 0-1 stand, 2-5 walk, 6-8 pick up, 9 arm raised, 10 hand at the mouth, 11 kneeling. */
 export const personFrames = (look: Look) => poses.map((pose) => person(look, pose));
 
 export const looks = {
@@ -141,7 +142,7 @@ export const looks = {
   boaz: { robe: C.linen, scarf: C.linen, beard: C.brown, cloak: C.purple },
   harvester: { robe: C.olive, scarf: C.linen, beard: C.brown },
   harvester2: { robe: C.brown, scarf: C.teal, beard: C.gray },
-  shepherd: { robe: C.brown, scarf: C.linen, beard: C.brown },
+  shepherd: { robe: C.brown, scarf: C.teal, beard: C.brown },
   noah: { robe: C.linen, scarf: C.brown, beard: C.linen, cloak: C.brown },
   david: { robe: C.linen, hair: C.brown, cloak: C.red, short: true },
   elijah: { robe: C.brown, hair: C.brown, beard: C.brown, short: true, belt: C.wood },

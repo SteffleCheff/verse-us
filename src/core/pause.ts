@@ -5,6 +5,7 @@ import { t } from './i18n.ts';
 import { missionById } from './missions.ts';
 import { UI } from './palette.ts';
 import { save, saved } from './storage.ts';
+import { pin } from './pin.ts';
 import { drawPanel, label } from './ui.ts';
 
 const rows = ['resume', 'restart', 'overview', 'title', 'voice'] as const;
@@ -31,6 +32,7 @@ export class Pause {
       this.box.add([mark, words]);
       return words;
     });
+    pin(this.box);
     this.voiceLabel = labels[4];
     this.show();
   }

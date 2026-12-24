@@ -10,6 +10,7 @@ import { UI } from '../palette.ts';
 import { arrive, drawPanel, drawnStick, go, label, leaving, panel, roundButton } from '../ui.ts';
 import type { MissionView } from '../view.ts';
 import { Pause } from '../pause.ts';
+import { pin } from '../pin.ts';
 
 const STEP = 1 / 60;
 const DEMO_SECONDS = 22;
@@ -54,7 +55,7 @@ export class Play extends Phaser.Scene {
     if (!this.mission.storyChecked || !this.languageChecked()) {
       const box = panel(this, 0, 0, 92, 28, { cut: 6, alpha: 0.85, shadow: false });
       const words = label(this, 0, -1, t('draft'), 'small', { width: 84, color: UI.gold });
-      this.add.container(906, 20, [box, words]).setDepth(TOP + 5);
+      pin(this.add.container(906, 20, [box, words]).setDepth(TOP + 5));
     }
   }
 
@@ -75,6 +76,7 @@ export class Play extends Phaser.Scene {
     this.rest = 0;
     this.edges = new Edges();
     this.run = new Run(this.logic, this.mission.difficulty, demo ? DEMO_SEED : Math.floor(Math.random() * 1e9), demo);
+    this.cameras.main.setScroll(0, 0);
     const before = new Set(this.children.list);
     this.view = new this.ViewClass(this, this.mission.id, this.run.state);
     this.view.build();
@@ -114,7 +116,7 @@ export class Play extends Phaser.Scene {
       label(this, 14, 0, t('go'), 'text', { color: UI.gold, width: 70 }),
     ]);
     this.overlay.add(start);
-    this.overlay.setDepth(TOP);
+    pin(this.overlay.setDepth(TOP));
     this.showStick = (controls) => {
       stick.show(controls);
       a.press(controls.a);
@@ -181,6 +183,7 @@ export class Play extends Phaser.Scene {
 
   private showGo() {
     const words = label(this, 480, 240, t('go'), 'name', { size: 110, color: UI.gold }).setStroke('#0B1B4D', 14).setDepth(TOP);
+    pin(words);
     this.tweens.add({ targets: words, scale: { from: 0.5, to: 1.15 }, alpha: { from: 1, to: 0 }, duration: 900, ease: 'Quad.in', onComplete: () => words.destroy() });
   }
 
@@ -226,6 +229,7 @@ export class Play extends Phaser.Scene {
       label(this, -26, -1, translate(this.mission.id, key), 'text', { width: 660, height: 84 }),
       roundButton(this, 358, 16, 'a', 17),
     ]).setDepth(TOP);
+    pin(this.storyBox);
     if (saved.voice ?? this.mission.difficulty === 'leicht') audio.say(this.mission.id, key);
   }
 
@@ -241,7 +245,7 @@ export class Play extends Phaser.Scene {
     const width = words.width + (hint.button ? 80 : 40);
     const parts: Phaser.GameObjects.GameObject[] = [panel(this, 0, 0, width, 42, { cut: 9, alpha: 0.92 }), words];
     if (hint.button) parts.push(roundButton(this, -width / 2 + 26, -1, hint.button, 13));
-    this.hintBox = this.add.container(480, 510, parts).setDepth(TOP);
+    this.hintBox = pin(this.add.container(480, 510, parts).setDepth(TOP));
   }
 
   private openPause() {
