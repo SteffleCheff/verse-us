@@ -1,11 +1,11 @@
 # Credits
 
-| Was | Woher | Lizenz |
+| What | Where from | Licence |
 |---|---|---|
-| Spiel-Engine Phaser 4.3.0 | https://phaser.io | MIT |
-| Schriften Jersey 10, 15 und 20 | Google Fonts | SIL Open Font License, `src/core/fonts/OFL-jersey.txt` |
-| Schrift Tiny5 | Google Fonts | SIL Open Font License, `src/core/fonts/OFL-tiny5.txt` |
-| Alle Geräusche und die Musik | im Code erzeugt, `src/core/audio.ts` | eigene Arbeit |
-| Alle Figuren und Bilder | im Code gemalt, `tools/paint/` | eigene Arbeit |
+| Game engine Phaser 4.3.0 | https://phaser.io | MIT |
+| Fonts Jersey 10, 15 and 20 | Google Fonts | SIL Open Font License, `src/core/fonts/OFL-jersey.txt` |
+| Font Tiny5 | Google Fonts | SIL Open Font License, `src/core/fonts/OFL-tiny5.txt` |
+| All sounds and the music | made in code, `src/core/audio.ts` | our own work |
+| All figures and pictures | painted in code, `tools/paint/` | our own work |
 
-Aus jw.org, wol.jw.org und JW Library ist nichts übernommen: kein Text, kein Bild, keine Musik und kein Logo.
+Nothing is taken from jw.org, wol.jw.org or JW Library: no text, no picture, no music and no logo.

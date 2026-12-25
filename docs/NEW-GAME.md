@@ -1,71 +1,71 @@
-# Ein neues Spiel bauen
+# Building a new game
 
-Jedes Spiel (im Code „Mission“) liegt in einem eigenen Ordner unter `src/missions`. Für ein neues Spiel änderst du nur Dateien in diesem Ordner.
+Every game (called "mission" in the code) has its own folder in `src/missions`. For a new game you only change files in that folder.
 
-## 1. Anlegen
+## 1. Create it
 
 ```bash
-npm run new-mission -- 14 jona
+npm run new-mission -- 22 jonah
 ```
 
-Die Zahl ist die Nummer auf der Karte, das Wort ist der Name des Ordners. Danach gibt es schon ein kleines Spiel, das läuft. So siehst du es: `npm run dev` starten und `/?mission=jona` an die Adresse hängen.
+The number decides the place in the menu, the word is the name of the folder. After that there is already a small game that runs. To see it, start `npm run dev` and add `/?mission=jonah` to the address.
 
-## 2. Die Dateien
+## 2. The files
 
-| Datei | Was darin steht |
+| File | What is in it |
 |---|---|
-| `mission.json` | Nummer, Schwierigkeit, Bibelstelle, Musik, Fakten, was erfunden ist |
-| `text.de.json` | alle deutschen Texte; ebenso `text.en.json`, `text.it.json`, `text.es.json`, `text.ru.json` |
-| `settings.json` | alle Zahlen zum Einstellen: Tempo, Zeit, Punkte |
-| `logic.ts` | die Regeln, ohne Bilder |
-| `MissionScene.ts` | die Bilder; sie zeigen nur, was in den Regeln passiert |
-| `demo.ts` | spielt das Spiel von allein, für die Vorführung und für die Tests |
-| `logic.test.ts` | prüft die Regeln |
-| `art/` | die Bilder, siehe [BILDER.md](BILDER.md) |
-| `voice/` | gesprochene Sätze, zum Beispiel `intro.de.mp3` |
+| `mission.json` | number, difficulty, scripture, music, facts, what is invented |
+| `text.de.json` | all German texts; the same in `text.en.json`, `text.it.json`, `text.es.json` and `text.ru.json` |
+| `settings.json` | all numbers for fine-tuning: speed, time, points |
+| `logic.ts` | the rules, without pictures |
+| `MissionScene.ts` | the pictures; they only show what happens in the rules |
+| `demo.ts` | plays the game by itself, for the demo and for the tests |
+| `logic.test.ts` | checks the rules |
+| `art/` | the pictures, see [PICTURES.md](PICTURES.md) |
+| `voice/` | spoken sentences, for example `intro.de.mp3` |
 
-### Wichtige Felder in `mission.json`
+### Important fields in `mission.json`
 
-- `difficulty`: `leicht`, `mittel` oder `schwer`. Jedes Spiel hat genau eine Stufe.
-- `status`: `planned` zeigt „Bald verfügbar“, `playable` macht das Spiel spielbar.
-- `music`: `calm`, `run`, `work`, `night`, `menu` oder leer.
-- `facts`: Sätze, die nach dem Spiel kommen, jeder mit Bibelstelle. Die Namen der Bibelbücher stehen englisch darin, zum Beispiel `Ruth 2:17`. Das Spiel übersetzt sie.
-- `inventedForGameplay`: alles, was nicht in der Bibel steht und nur für das Spiel erfunden ist.
-- `storyChecked`: bleibt `false`, bis ein Mensch die Geschichte mit der Bibel verglichen hat. So lange steht „Entwurf“ auf dem Bildschirm.
+- `difficulty`: `easy`, `medium` or `hard`. It is also the group in the menu. Every group shows five games, and a test checks this. For a new game, switch another one off in `src/extras/config.json`.
+- `status`: `playable` shows the game in the menu, `planned` hides it.
+- `music`: `calm`, `run`, `work`, `night`, `menu` or empty.
+- `facts`: sentences that come after the game, each with a scripture. The names of the Bible books are in English, for example `Ruth 2:17`. The game translates them.
+- `inventedForGameplay`: everything that is not in the Bible and is only invented for the game.
+- `storyChecked`: stays `false` until a person has compared the story with the Bible. Until then the screen shows "Draft".
 
-## 3. Der Ablauf
+## 3. How a game runs
 
-1. Das Spiel führt sich selbst vor. Man sieht dabei, wie sich Stick und Knöpfe bewegen.
-2. Mit A geht es los. Zuerst kommt ein kurzer Text (`intro`). Über der Spielfigur steht, wer man ist: `hero` in den Texten und `get hero()` in `MissionScene.ts`.
-3. Das Kind spielt.
-4. Am Ende kommt ein Text (`ending`), dann Sterne, dann ein Fakt mit Bibelstelle.
+1. The game shows itself. You can see how the stick and the buttons move.
+2. A starts it. First there is a short text (`intro`). Above the player's figure stands who you are: `hero` in the texts and `get hero()` in `MissionScene.ts`.
+3. The child plays.
+4. At the end there is a text (`ending`), then stars, then a fact with its scripture.
 
-Um die Texte, Sterne, Pause, Ton und Sprachen kümmert sich `src/core`. In `logic.ts` setzt du am Ende nur `state.stars` (1 bis 3), `state.done = true` und rufst `tell(state, 'ending')` auf. Bei weniger als drei Sternen zeigt das Ergebnis den Text `tip`: Schreib dort, wie man mehr Sterne bekommt.
+`src/core` takes care of texts, stars, pause, sound and languages. At the end, `logic.ts` only sets `state.stars` (1 to 3) and `state.done = true`, and calls `tell(state, 'ending')`. With fewer than three stars, the result shows the text `tip`: say there how to get more stars.
 
-## 4. Regeln, die immer gelten
+## 4. Rules that always apply
 
-- Nur ein Stick und zwei Knöpfe. Stick, A und B kommen alle in der Vorführung vor.
-- Man erkennt die Geschichte sofort: Die Person oder das Ereignis steht im Titel, der Anfangstext sagt, was man tut und warum.
-- Das Spielen selbst zeigt etwas aus der Geschichte, zum Beispiel wie mühsam das Suchen war. Ein Geschicklichkeitsspiel ohne Bezug gehört nicht hinein.
-- Jedes Spiel geht von allein zu Ende, auch wenn niemand mehr spielt.
-- Alle Bilder sind so einfach wie die kleinen Figuren im Spiel: wenige Farben, keine feinen Schatten, ein Bildpunkt ist immer gleich groß.
-- Nur schwere Spiele kann man verlieren, nach drei Fehlern (`mistake(state)`). Die Texte `lost.title` und `lost` sagen, wie es wirklich war. Bei den anderen geht es nach einem Fehler ein kleines Stück zurück.
-- Leichte Spiele haben keine Uhr und gehen auch ohne Lesen.
-- Alles, was in der Bibel steht, stimmt. Vergleiche mit der Neuen-Welt-Übersetzung. Erfundenes kommt auf die Liste `inventedForGameplay`.
-- Jehova und Jesus sind nie Spielfiguren und bekommen keine erfundenen Worte. Gott wird nicht gezeichnet, auch keine Hand und kein Gesicht.
-- Keine Verse abschreiben, sondern eigene, einfache Sätze. Nichts aus jw.org oder wol.jw.org kopieren.
-- Kein Blut, kein Töten im Bild.
+- Only one stick and two buttons. The demo uses the stick, A and B.
+- The story is recognized at once: the person or the event is in the title, and the first text says what you do and why.
+- Playing itself shows something from the story, for example how much work the search was. A game of skill without this connection does not belong here.
+- Every game comes to an end by itself, even when nobody is playing any more.
+- All pictures are as simple as the small figures in the game: few colours, no fine shading, and one pixel always has the same size.
+- Only hard games can be lost, after three mistakes (`mistake(state)`). The texts `lost.title` and `lost` say what really happened. In the other games, a mistake takes you back a little.
+- Easy games have no clock and work without reading.
+- Everything that is in the Bible is correct. Compare it with the New World Translation. Invented things go on the list `inventedForGameplay`.
+- Jehovah and Jesus are never figures that you play, and they get no invented words. God is not drawn, not even a hand or a face.
+- Do not copy verses. Write your own simple sentences. Copy nothing from jw.org or wol.jw.org.
+- No blood and no killing in the pictures.
 
-## 5. Prüfen
+## 5. Check it
 
 ```bash
 npm run check
 ```
 
-Die Tests lassen `demo.ts` das ganze Spiel fünfmal spielen. Sie melden, wenn es nicht zu Ende geht, zu kurz oder zu lang ist (20 Sekunden bis 3,5 Minuten), oder wenn ein Text fehlt.
+In the tests, `demo.ts` plays the whole game five times. They fail when the game does not end, when it is too short or too long (20 seconds to 3.5 minutes), or when a text is missing.
 
-`npm run story` schreibt alle Texte und Bibelstellen auf eine Seite. Damit vergleicht jemand die Geschichte mit der Bibel. Stimmt alles, setzt diese Person `storyChecked` auf `true`.
+`npm run story` prints all texts and scriptures on one page, so that somebody can compare the story with the Bible. When everything is correct, this person sets `storyChecked` to `true`.
 
-## 6. Eine Übersetzung prüfen
+## 6. Check a translation
 
-`npm run story -- it` zeigt Italienisch neben Deutsch (`en`, `es` und `ru` gehen genauso). Wenn jemand mit dieser Muttersprache alles gelesen und verbessert hat, setzt er `translationChecked` in der Textdatei auf `true`.
+`npm run story -- it` shows Italian next to German (`en`, `es` and `ru` work the same way). When a native speaker has read and corrected everything, they set `translationChecked` in the text file to `true`.

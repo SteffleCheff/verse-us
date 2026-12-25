@@ -1,46 +1,46 @@
-# Bilder hinzufügen oder ersetzen
+# Adding or replacing pictures
 
-Jedes Bild ist eine PNG-Datei. Zum Ersetzen reicht es, die Datei mit demselben Namen zu überschreiben. Am Code ändert sich nichts. Fehlt eine Karte, zeigt das Spiel „Bild folgt“.
+Every picture is a PNG file. To replace one, overwrite the file and keep its name. The code stays the same. If a game has no card picture, the menu shows "Picture coming soon".
 
-## Die Karte eines Spiels
+## The card of a game
 
-- Datei: `src/missions/<name>/art/card.png`
-- Größe: **156 × 74** Pixel. Größere Bilder im gleichen Verhältnis gehen auch. Sehr große macht `npm run art` kleiner.
-- Bewegte Karte: mehrere Bilder untereinander in einer Datei, zum Beispiel vier Bilder = 156 × 296.
-- Die wichtigste Figur ist groß, unten abgeschnitten, und schaut freundlich.
+- File: `src/missions/<name>/art/card.png`
+- Size: **234 × 111** pixels. Larger pictures with the same proportions work too. `npm run art` makes very large ones smaller.
+- Moving card: several frames below each other in one file. Our cards have eight frames, so the file is 234 × 888.
+- The most important figure is easy to see and looks friendly.
 
-## Bilder im Spiel
+## Pictures in the game
 
-| Bild | Größe |
+| Picture | Size |
 |---|---|
-| Hintergrund | 480 × 270, im Spiel doppelt so groß |
-| Mensch | 24 × 34 für jedes Einzelbild |
-| Tier | je nach Tier; die Größe steht im Dateinamen |
+| Background | 480 × 270, shown twice as large in the game |
+| Person | 24 × 34 for each frame |
+| Animal | depends on the animal; the size is in the file name |
 
-Eine Datei mit mehreren Einzelbildern heißt `name.BREITExHÖHE.png`, zum Beispiel `ruth.24x34.png`. Die Einzelbilder stehen nebeneinander.
+A file with several frames is called `name.WIDTHxHEIGHT.png`, for example `ruth.24x34.png`. The frames stand side by side.
 
-Die Reihenfolge bei Menschen:
+The order for people:
 
-| Nummer | Bewegung |
+| Number | Movement |
 |---|---|
-| 0 bis 1 | stehen |
-| 2 bis 5 | gehen |
-| 6 bis 8 | bücken und aufheben |
-| 9 | Arm heben |
-| 10 | Hand am Mund |
-| 11 | knien |
+| 0 to 1 | standing |
+| 2 to 5 | walking |
+| 6 to 8 | bending down and picking up |
+| 9 | raising an arm |
+| 10 | hand at the mouth |
+| 11 | kneeling |
 
-Bei Tieren: 0 bis 1 stehen, 2 bis 5 gehen. Alle schauen nach rechts, das Spiel dreht sie selbst um.
+For animals: 0 to 1 standing, 2 to 5 walking. All of them look to the right. The game turns them around.
 
-## Woher die jetzigen Bilder kommen
+## Where the present pictures come from
 
-Fast alle Bilder malt ein Programm: `tools/paint`. Nach einer Änderung dort malt `npm run paint` alles neu. Karten von Spielen mit `"artStatus": "final"` bleiben dabei, wie sie sind. **Achtung:** Alle anderen Bilder überschreibt der Befehl. Wer ein Bild im Spiel ersetzt, löscht deshalb den passenden Teil in `tools/paint/<name>.ts`.
+A program paints almost all pictures: `tools/paint`. After a change there, `npm run paint` paints everything again. Cards of games with `"artStatus": "final"` stay as they are. **Careful:** the command overwrites all other pictures. If you replace a picture in the game, delete the matching part in `tools/paint/<name>.ts`.
 
-## Danach
+## Afterwards
 
-1. `npm run art` zeigt, welche Bilder fertig, gezeichnet oder noch offen sind.
-2. In `mission.json` steht bei `artStatus`: `missing`, `drawn` (erste Fassung) oder `final`.
-3. Ein Mensch vergleicht das Bild mit der Bibel und setzt dann `artChecked` auf `true`. Stimmen Kleidung, Ort, Zahl der Personen und das, was sie tun?
-4. Kommt das Bild von einer KI oder von jemand anderem? Dann gehört es in `CREDITS.md`, mit Herkunft und Lizenz.
+1. `npm run art` shows which pictures are final, drawn or missing.
+2. `artStatus` in `mission.json` is `missing`, `drawn` (first version) or `final`.
+3. A person compares the picture with the Bible and then sets `artChecked` to `true`. Are the clothes, the place, the number of people and what they do correct?
+4. Was the picture made by an AI or by somebody else? Then list it in `CREDITS.md` with its source and licence.
 
-Wie die Bilder aussehen sollen, steht in [STYLE.md](STYLE.md).
+[STYLE.md](STYLE.md) describes what the pictures should look like.
