@@ -1,7 +1,7 @@
 {
-  "id": "nehemia",
+  "id": "nehemiah",
   "number": 13,
-  "difficulty": "schwer",
+  "difficulty": "hard",
   "status": "playable",
   "forTwo": true,
   "origin": "plan",
@@ -25,10 +25,10 @@
     }
   ],
   "inventedForGameplay": [
-    "Dass Nehemia selbst Steine trägt",
-    "Wo genau und wie oft die Feinde an die Mauer kommen",
-    "Dass sechs Mauerstücke mit je vier Reihen fehlen",
-    "Die Punkte",
-    "Dass man nach drei Fehlern verliert"
+    "That Nehemiah carries stones himself",
+    "Where exactly and how often the enemies come to the wall",
+    "That six parts of the wall with four rows each are missing",
+    "The points",
+    "That three mistakes lose the game"
   ]
 }

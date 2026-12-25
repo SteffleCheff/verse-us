@@ -5,7 +5,7 @@ import { PLACES, logic } from './logic.ts';
 import settings from './settings.json';
 
 const start = () => {
-  const run = new Run(logic, 'mittel', 6);
+  const run = new Run(logic, 'medium', 6);
   run.state.story = null;
   return run;
 };

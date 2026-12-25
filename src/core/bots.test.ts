@@ -73,7 +73,7 @@ test.each(playable.map((mission) => mission.id))('%s always ends, also for a pla
       expect(run.finished, `${kind}, seed ${seed}: not finished after ${run.state.time.toFixed(0)} s`).toBe(true);
       expect(run.state.time, `${kind}, seed ${seed}`).toBeLessThan(400);
       // Only hard games can be lost.
-      if (run.state.lost) expect(playable.find((one) => one.id === id)!.difficulty).toBe('schwer');
+      if (run.state.lost) expect(playable.find((one) => one.id === id)!.difficulty).toBe('hard');
       else expect(run.progress).toBe(1);
     }
   }

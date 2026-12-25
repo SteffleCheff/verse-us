@@ -5,7 +5,7 @@ import { logic } from './logic.ts';
 
 /** Decides about every man, the first ones wrongly. */
 function answer(wrong: number) {
-  const run = new Run(logic, 'mittel', 4);
+  const run = new Run(logic, 'medium', 4);
   run.state.story = null;
   while (!run.finished && !run.state.done) {
     const { man, gideon } = run.state;

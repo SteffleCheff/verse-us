@@ -43,9 +43,9 @@ export interface Logic<State extends BaseState> {
 /** Plays the mission by looking at its state: for the demo screen and for the tests. */
 export type DemoBot<State> = (state: State, demo: boolean) => Stick;
 
-export type Difficulty = 'leicht' | 'mittel' | 'schwer';
+export type Difficulty = 'easy' | 'medium' | 'hard';
 
-const HELP_AFTER: Record<Difficulty, number> = { leicht: 5, mittel: 15, schwer: 25 };
+const HELP_AFTER: Record<Difficulty, number> = { easy: 5, medium: 15, hard: 25 };
 const STORY_MIN = 0.4;
 
 /**

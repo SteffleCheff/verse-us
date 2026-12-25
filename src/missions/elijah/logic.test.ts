@@ -4,7 +4,7 @@ import { NO_INPUT } from '../../core/input.ts';
 import { RUNNER_X, logic, type Kind } from './logic.ts';
 
 function meet(kind: Kind, input = NO_INPUT) {
-  const run = new Run(logic, 'schwer', 1);
+  const run = new Run(logic, 'hard', 1);
   run.state.story = null;
   run.state.obstacles = [{ x: RUNNER_X + 60, kind, passed: false }];
   run.state.nextObstacle = 99;
@@ -20,7 +20,7 @@ test('jumping clears puddles and stones, ducking clears branches', () => {
 });
 
 test('after a stumble the chariot comes close, after the third one the game is lost', () => {
-  const run = new Run(logic, 'schwer', 1);
+  const run = new Run(logic, 'hard', 1);
   run.state.story = null;
   while (!run.finished) {
     run.step(NO_INPUT, 1 / 60);
@@ -30,7 +30,7 @@ test('after a stumble the chariot comes close, after the third one the game is l
 });
 
 test('a jump pressed just before landing still counts', () => {
-  const run = new Run(logic, 'schwer', 1);
+  const run = new Run(logic, 'hard', 1);
   run.state.story = null;
   Object.assign(run.state, { height: 20, rising: -300, nextObstacle: 99 });
   run.step({ ...NO_INPUT, a: true, aHit: true }, 1 / 60);
@@ -39,7 +39,7 @@ test('a jump pressed just before landing still counts', () => {
 });
 
 test('one mistake does not lead to the next', () => {
-  const run = new Run(logic, 'schwer', 1);
+  const run = new Run(logic, 'hard', 1);
   run.state.story = null;
   run.state.nextObstacle = 99;
   run.state.obstacles = [60, 160].map((away) => ({ x: RUNNER_X + away, kind: 'rock', passed: false }));

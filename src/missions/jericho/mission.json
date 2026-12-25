@@ -1,7 +1,7 @@
 {
   "id": "jericho",
   "number": 11,
-  "difficulty": "schwer",
+  "difficulty": "hard",
   "status": "playable",
   "forTwo": true,
   "origin": "plan",
@@ -21,10 +21,10 @@
     }
   ],
   "inventedForGameplay": [
-    "Die Zeichen im Takt",
-    "Kurze Runden statt eines ganzen Weges",
-    "Der Mann, der im Zug mitgeht",
-    "Der lange Moment vor dem Zeichen",
-    "Dass man nach drei Fehlern verliert"
+    "The signs in time with the steps",
+    "Short rounds instead of the whole way",
+    "The man who walks along in the procession",
+    "The long moment before the signal",
+    "That three mistakes lose the game"
   ]
 }

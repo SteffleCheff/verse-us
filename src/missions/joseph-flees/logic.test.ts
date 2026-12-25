@@ -4,7 +4,7 @@ import { NO_INPUT } from '../../core/input.ts';
 import { logic, type Kind } from './logic.ts';
 
 function meet(kind: Kind, input = NO_INPUT, lanes: number[] = []) {
-  const run = new Run(logic, 'schwer', 1);
+  const run = new Run(logic, 'hard', 1);
   run.state.story = null;
   run.state.things = [{ kind, away: 90, lanes, side: 1, passed: false }];
   for (let i = 0; i < 24; i++) run.step({ ...input, aHit: i === 0 && input.aHit }, 1 / 60);
@@ -28,7 +28,7 @@ test('at a corner the stick turns, and without it he stumbles round it', () => {
 });
 
 test('three stumbles and the game is lost', () => {
-  const run = new Run(logic, 'schwer', 1);
+  const run = new Run(logic, 'hard', 1);
   run.state.story = null;
   while (!run.finished && run.state.time < 200) run.step(NO_INPUT, 1 / 60);
   expect(run.state).toMatchObject({ mistakes: 3, lost: true, done: false });

@@ -4,7 +4,7 @@ import { NO_INPUT } from '../../core/input.ts';
 import { LAPS, dayOf, logic } from './logic.ts';
 
 const start = () => {
-  const run = new Run(logic, 'schwer', 3);
+  const run = new Run(logic, 'hard', 3);
   run.state.story = null;
   return run;
 };

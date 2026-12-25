@@ -32,9 +32,9 @@
   "together.child": "Игрок {number}",
   "together.swap": "А теперь поменяйтесь!",
   "choose.group": "Как хочешь играть?",
-  "group.leicht": "Легко",
-  "group.mittel": "Средне",
-  "group.schwer": "Сложно",
+  "group.easy": "Легко",
+  "group.medium": "Средне",
+  "group.hard": "Сложно",
   "choose.story": "Какая история?",
   "lost.again": "Ещё раз",
   "lost.other": "Другая история"

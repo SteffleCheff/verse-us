@@ -2,7 +2,7 @@ export const WIDTH = 960;
 export const HEIGHT = 540;
 
 /** The colours of the three groups in the menu. */
-export const GROUP = { leicht: 0x3fa34d, mittel: 0xe0a020, schwer: 0xd2452f } as const;
+export const GROUP = { easy: 0x3fa34d, medium: 0xe0a020, hard: 0xd2452f } as const;
 
 /** Colours of the interface. Pictures may use any colours. */
 export const UI = {

@@ -3,7 +3,7 @@ import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { person } from './people.ts';
 import { bush, cloud, ground, hills, sky, tree } from './scenery.ts';
 
-const ART = 'src/missions/elia/art';
+const ART = 'src/missions/elijah/art';
 const storm = ['#1D2440', '#2E3A5E', '#46557E', '#6C7C9E'];
 const mud = ['#3E2A1E', '#5E4230', '#7C5A40', '#96714F', '#B08B64'];
 const wet = ['#0F2C1C', '#1C4426', '#2F6432', '#4C8340', '#7AA656'];

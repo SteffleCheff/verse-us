@@ -1,7 +1,7 @@
 {
   "id": "lost-sheep",
   "number": 4,
-  "difficulty": "leicht",
+  "difficulty": "easy",
   "status": "playable",
   "origin": "plan",
   "scripture": "Luke 15",
@@ -20,9 +20,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Büsche, Felsen und Verstecke",
-    "Die Spuren und das Rufen",
-    "Vogel, Eidechse, Blumen und Schildkröte",
-    "Die Punkte"
+    "Bushes, rocks and hiding places",
+    "The tracks and the calling",
+    "Bird, lizard, flowers and tortoise",
+    "The points"
   ]
 }

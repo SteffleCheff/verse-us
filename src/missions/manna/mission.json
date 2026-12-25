@@ -1,7 +1,7 @@
 {
   "id": "manna",
   "number": 19,
-  "difficulty": "mittel",
+  "difficulty": "medium",
   "status": "playable",
   "origin": "idea",
   "scripture": "Exodus 16",
@@ -24,10 +24,10 @@
     }
   ],
   "inventedForGameplay": [
-    "Das Kind und seine Familie",
-    "Die genaue Zahl der Felder im Krug",
-    "Etwas zurücklegen, wenn es zu viel ist",
-    "Dass die Nachbarn teilen, wenn die Sonne schneller war",
-    "Die Punkte"
+    "The child and the family",
+    "The exact number of marks in the jar",
+    "Putting some back when it is too much",
+    "That the neighbors share when the sun was faster",
+    "The points"
   ]
 }

@@ -6,13 +6,13 @@ import { logic } from './logic.ts';
 import settings from './settings.json';
 
 test('seven of each clean kind come, and two of the others', () => {
-  const { groups } = new Run(logic, 'leicht', 1).state;
+  const { groups } = new Run(logic, 'easy', 1).state;
   expect(groups.map((group) => [group.kind, group.animals.length])).toEqual([['sheep', 7], ['elephant', 2]]);
   expect(settings.groups.filter((group) => group.clean)).toHaveLength(3);
 });
 
 test('an animal that nibbles waits until it is called', () => {
-  const run = new Run(logic, 'leicht', 1);
+  const run = new Run(logic, 'easy', 1);
   const edges = new Edges();
   let sawNibbling = false;
   for (let i = 0; i < 60 * 200 && !run.finished; i++) {

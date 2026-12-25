@@ -32,9 +32,9 @@
   "together.child": "Niño {number}",
   "together.swap": "¡Ahora cambiad de sitio!",
   "choose.group": "¿Cómo quieres jugar?",
-  "group.leicht": "Fácil",
-  "group.mittel": "Medio",
-  "group.schwer": "Difícil",
+  "group.easy": "Fácil",
+  "group.medium": "Medio",
+  "group.hard": "Difícil",
   "choose.story": "¿Qué historia?",
   "lost.again": "Otra vez",
   "lost.other": "Otra historia"

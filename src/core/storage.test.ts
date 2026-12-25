@@ -13,3 +13,8 @@ test('damaged data never stops the game', () => {
   }
   expect(clean({ scores: { noah: [null, { animal: 'lion' }, { animal: 'frog', score: 3 }, { animal: 'lion', score: 9 }] } }).scores.noah).toEqual([{ animal: 'lion', score: 9 }, { animal: 'frog', score: 3 }]);
 });
+
+test('results saved under an old name stay', () => {
+  const list = [{ animal: 'lion', score: 90 }];
+  expect(clean({ lastMission: 'elia', hidden: ['paulus'], scores: { nehemia: list } })).toMatchObject({ lastMission: 'elijah', hidden: ['paul'], scores: { nehemiah: list } });
+});

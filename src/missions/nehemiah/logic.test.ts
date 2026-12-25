@@ -7,7 +7,7 @@ import settings from './settings.json';
 const pressA = { ...NO_INPUT, a: true, aHit: true };
 const pressB = { ...NO_INPUT, b: true, bHit: true };
 const start = () => {
-  const run = new Run(logic, 'mittel', 2);
+  const run = new Run(logic, 'medium', 2);
   run.state.story = null;
   return run;
 };

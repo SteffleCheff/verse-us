@@ -5,7 +5,7 @@ import { logic } from './logic.ts';
 
 const press = { ...NO_INPUT, a: true, aHit: true };
 const start = () => {
-  const run = new Run(logic, 'leicht', 3);
+  const run = new Run(logic, 'easy', 3);
   run.state.story = null;
   return run;
 };

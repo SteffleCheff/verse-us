@@ -2,7 +2,7 @@ import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { looks, person } from './people.ts';
 import { bush, cloud, ground, hills, rock, sky, water } from './scenery.ts';
 
-const ART = 'src/missions/paulus/art';
+const ART = 'src/missions/paul/art';
 const gray = ['#6E7C92', '#8D9BAE', '#AEBAC8', '#D0D8DF'];
 const sea = ['#1F5876', '#2F7796', '#55A0B8', '#B5DCE4'];
 const sand = ['#B8896F', '#D9A878', '#F0CB97', '#F8DDAE', '#FFF0CC'];

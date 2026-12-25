@@ -16,12 +16,12 @@ test('no two missions share a number', () => {
 });
 
 test('every group of the menu has five stories', () => {
-  expect(['leicht', 'mittel', 'schwer'].map((group) => allMissions.filter(({ id, difficulty }) => isOn(id) && difficulty === group).length)).toEqual([5, 5, 5]);
+  expect(['easy', 'medium', 'hard'].map((group) => allMissions.filter(({ id, difficulty }) => isOn(id) && difficulty === group).length)).toEqual([5, 5, 5]);
 });
 
 test.each(allMissions)('$id has complete German texts, facts and music', (mission) => {
   const texts = textsOf(mission.id, 'de');
-  const wanted = mission.status === 'playable' ? [...everyPlayable, ...(mission.difficulty === 'leicht' ? [] : ['tip']), ...(mission.difficulty === 'schwer' && isOn(mission.id) ? ['lost', 'lost.title'] : []), ...mission.facts.map((fact) => fact.textKey)] : ['title', 'subtitle', 'description'];
+  const wanted = mission.status === 'playable' ? [...everyPlayable, ...(mission.difficulty === 'easy' ? [] : ['tip']), ...(mission.difficulty === 'hard' && isOn(mission.id) ? ['lost', 'lost.title'] : []), ...mission.facts.map((fact) => fact.textKey)] : ['title', 'subtitle', 'description'];
   const source = sourceOf(mission.id);
   for (const [, key] of source.matchAll(/(?:\bt\(|\btell\(state, |\bkey: )'([\w.-]+)'/g)) wanted.push(key);
   expect(wanted.filter((key) => !texts[key])).toEqual([]);

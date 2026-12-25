@@ -1,7 +1,7 @@
 {
   "id": "david",
   "number": 6,
-  "difficulty": "mittel",
+  "difficulty": "medium",
   "status": "playable",
   "origin": "plan",
   "scripture": "1 Samuel 17",
@@ -20,9 +20,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Löwe und Bär kommen je zweimal",
-    "Das Rufen der Schafe",
-    "Schafe laufen von der Weide weg",
-    "Die Punkte und der Sonnenlauf"
+    "The lion and the bear come twice each",
+    "The calling of the sheep",
+    "Sheep wander away from the pasture",
+    "The points and the path of the sun"
   ]
 }

@@ -175,7 +175,7 @@ cover('ruth', (c, f) => {
 });
 
 // Elijah runs through the rain, ahead of the horses.
-cover('elia', (c, f) => {
+cover('elijah', (c, f) => {
   const flash = f === 5;
   bands(c, 0, 13, flash ? ['#8A94B8', '#A6B0CC', '#C4CCE0'] : ['#262C48', '#363F60', '#4A5678']);
   c.rect(0, 0, 46, 8, '#1A1E34').rect(30, 0, 50, 5, '#1A1E34').rect(84, 0, W, 9, '#1A1E34');
@@ -193,7 +193,7 @@ cover('elia', (c, f) => {
 });
 
 // The wall grows, and the horn calls everybody together.
-cover('nehemia', (c, f) => {
+cover('nehemiah', (c, f) => {
   bands(c, 0, 10, ['#F2A0A0', '#F8C0A4', '#FCE0B4']);
   c.rect(0, 46, W, 10, '#C99A5C').rect(0, 46, W, 1, '#E6C080');
   const stone = (b: Canvas, x: number, y: number) => b.rect(x, y, 14, 7, '#E8D2A8').rect(x, y + 5, 14, 2, '#C4A67C');
@@ -211,7 +211,7 @@ cover('nehemia', (c, f) => {
 });
 
 // The ship breaks, and Paul and the others reach the land on planks.
-cover('paulus', (c, f) => {
+cover('paul', (c, f) => {
   bands(c, 0, 9, ['#1E3A4C', '#2C5466', '#407286']);
   const up = wave[f];
   c.draw(shape((b) => {

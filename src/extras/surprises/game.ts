@@ -6,7 +6,7 @@ import { PERSON } from '../../core/view.ts';
 
 const STILL_SECONDS = 5;
 /** In these games a bird sits down on whoever stands still. In Pharaoh's house it is a frog, as Exodus 8:4 says. */
-const PERCH: Record<string, string> = { frogs: 'frog', noah: 'bird', ruth: 'bird', david: 'bird', 'lost-sheep': 'bird', manna: 'bird', bread: 'bird', joseph: 'bird', wells: 'bird', nehemia: 'bird' };
+const PERCH: Record<string, string> = { frogs: 'frog', noah: 'bird', ruth: 'bird', david: 'bird', 'lost-sheep': 'bird', manna: 'bird', bread: 'bird', joseph: 'bird', wells: 'bird', nehemiah: 'bird' };
 
 type Move = (seconds: number) => void;
 
@@ -62,7 +62,7 @@ const ONCE: Record<string, (scene: Phaser.Scene, game: RunningGame) => Move> = {
   // Two snails set out early and reach the ark just in time.
   noah: (scene, { run }) => visitor(scene, 'surprises/snails', 372, [-30, 640], 11, 372, 'tick', () => run.progress > 0.02),
   // Nehemiah 4:3: the enemies joked that even a fox could break this wall. It holds.
-  nehemia: (scene, { run }) => visitor(scene, 'core/fox', 226, [-30, 990], 190, -500, 'step', () => run.state.done),
+  nehemiah: (scene, { run }) => visitor(scene, 'core/fox', 226, [-30, 990], 190, -500, 'step', () => run.state.done),
   // A rabbit lives in the barley that is still standing.
   ruth: (scene, { hero }) => visitor(scene, 'core/rabbit', 330, [880, -40], 260, 330, 'rustle', () => hero.x > 800),
   // Late in the march a lamb comes along.

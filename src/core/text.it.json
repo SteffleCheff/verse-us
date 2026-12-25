@@ -32,9 +32,9 @@
   "together.child": "Bimbo {number}",
   "together.swap": "Ora scambiatevi i posti!",
   "choose.group": "Come vuoi giocare?",
-  "group.leicht": "Facile",
-  "group.mittel": "Medio",
-  "group.schwer": "Difficile",
+  "group.easy": "Facile",
+  "group.medium": "Medio",
+  "group.hard": "Difficile",
   "choose.story": "Quale storia?",
   "lost.again": "Riprova",
   "lost.other": "Un'altra storia"

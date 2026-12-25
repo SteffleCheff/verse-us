@@ -1,7 +1,7 @@
 {
   "id": "moses",
   "number": 2,
-  "difficulty": "leicht",
+  "difficulty": "easy",
   "status": "playable",
   "origin": "plan",
   "scripture": "Exodus 2",
@@ -24,9 +24,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Schilf, Leute und Tiere, die im Weg sind",
-    "Dass die Schwester hin und her geht, klatscht und auf Zehenspitzen steht",
-    "Wo das Haus der Familie steht",
-    "Die Punkte"
+    "Reeds, people and animals that are in the way",
+    "That the sister walks to and fro, claps and stands on tiptoe",
+    "Where the family's house stands",
+    "The points"
   ]
 }

@@ -81,4 +81,4 @@ export function shownMissions() {
 
 export const missionsOf = (group: Difficulty) => shownMissions().filter(({ difficulty }) => difficulty === group);
 /** Easy, medium and hard, without a group that has no game. */
-export const groups = () => (['leicht', 'mittel', 'schwer'] as const).filter((group) => missionsOf(group).length);
+export const groups = () => (['easy', 'medium', 'hard'] as const).filter((group) => missionsOf(group).length);

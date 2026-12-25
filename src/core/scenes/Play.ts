@@ -109,7 +109,7 @@ export class Play extends Phaser.Scene {
     this.moveExtras = demo || !this.view.hero ? undefined : addToGame(this, { mission: this.mission.id, hero: this.view.hero, run: this.run });
     if (!demo) {
       pin(this.add.rectangle(480, 536, 960, 8, UI.dark).setDepth(TOP - 2));
-      if (this.mission.difficulty === 'schwer') this.hearts = Array.from({ length: MISTAKES }, (_, i) => heart(this, 28 + i * 34, 28).setDepth(TOP - 1));
+      if (this.mission.difficulty === 'hard') this.hearts = Array.from({ length: MISTAKES }, (_, i) => heart(this, 28 + i * 34, 28).setDepth(TOP - 1));
       this.bar = pin(this.add.rectangle(0, 536, 0, 8, 0xffd95a).setOrigin(0, 0.5).setDepth(TOP - 1));
     }
     audio.setMusicLevel(demo ? 0.35 : 1);
@@ -326,7 +326,7 @@ export class Play extends Phaser.Scene {
       roundButton(this, width / 2 - 42, height / 2 - 34, 'a', 17),
     ]).setDepth(TOP);
     pin(this.storyBox);
-    if (saved.voice ?? this.mission.difficulty === 'leicht') audio.say(this.mission.id, key);
+    if (saved.voice ?? this.mission.difficulty === 'easy') audio.say(this.mission.id, key);
   }
 
   private showHint(friend: boolean) {
@@ -410,7 +410,7 @@ export class Play extends Phaser.Scene {
     if (this.closing < 0.5) return;
     const { score, state } = this.run!;
     const { stars } = state;
-    const result = { score, stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
+    const result = { score, stars: clamp(this.mission.difficulty === 'easy' ? Math.max(2, stars) : stars, 1, 3) };
     go(this, 'Result', { mission: this.mission.id, ...result, forTwo: this.forTwo });
   }
 }

@@ -20,7 +20,7 @@ test('every place belongs to a game, is on its map and has a name and a scriptur
 });
 
 test('towns are as far from each other as in "Insight on the Scriptures"', () => {
-  const { jericho, ruth, nehemia } = data.places;
-  expect(Math.abs(kilometres(jericho, nehemia) - 22)).toBeLessThan(3);
-  expect(Math.abs(kilometres(ruth, nehemia) - 9)).toBeLessThan(2);
+  const { jericho, ruth, nehemiah } = data.places;
+  expect(Math.abs(kilometres(jericho, nehemiah) - 22)).toBeLessThan(3);
+  expect(Math.abs(kilometres(ruth, nehemiah) - 9)).toBeLessThan(2);
 });

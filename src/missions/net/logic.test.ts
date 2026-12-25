@@ -6,7 +6,7 @@ import { FISH, logic, type NetState } from './logic.ts';
 const a = { ...NO_INPUT, a: true, aHit: true };
 const b = { ...NO_INPUT, b: true, bHit: true };
 const start = (change: Partial<NetState> = {}) => {
-  const run = new Run(logic, 'mittel', 3);
+  const run = new Run(logic, 'medium', 3);
   Object.assign(run.state, { story: null }, change);
   return run;
 };

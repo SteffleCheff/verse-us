@@ -1,7 +1,7 @@
 {
   "id": "joseph-flees",
   "number": 15,
-  "difficulty": "schwer",
+  "difficulty": "hard",
   "status": "playable",
   "forTwo": true,
   "origin": "idea",
@@ -25,10 +25,10 @@
     }
   ],
   "inventedForGameplay": [
-    "Die Gänge und Ecken im Haus und wie es aussieht",
-    "Krüge, Bänke und Tücher im Weg",
-    "Das Sonnenlicht, das den Weg zeigt",
-    "Das Stolpern und die Punkte",
-    "Dass man nach drei Fehlern verliert"
+    "The halls and corners of the house and what it looks like",
+    "Jars, benches and cloths in the way",
+    "The sunlight that shows the way",
+    "The stumbling and the points",
+    "That three mistakes lose the game"
   ]
 }
