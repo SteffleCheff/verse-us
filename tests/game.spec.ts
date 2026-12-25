@@ -24,15 +24,16 @@ test.beforeEach(({ page }) => {
   });
 });
 
-test('from the title through Ruth and back to the carousel, with stick and two buttons', async ({ page }) => {
+test('from the title through Ruth and back to the stories, with stick and two buttons', async ({ page }) => {
   await page.goto('/?bot=10');
   await expect(page).toHaveTitle('Verse Us');
   await expect.poll(() => screen(page)).toBe('Title');
-  await pressUntil(page, 'Carousel');
+  await pressUntil(page, 'Groups');
+  await pressUntil(page, 'Stories');
   await pressUntil(page, 'Play');
   await pressUntil(page, 'Result');
   await pressUntil(page, 'Scores');
-  await pressUntil(page, 'Carousel');
+  await pressUntil(page, 'Stories');
 });
 
 test('the language choice is kept', async ({ page }) => {

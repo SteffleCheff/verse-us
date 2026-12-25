@@ -14,7 +14,7 @@ export class Title extends Phaser.Scene {
   /** How long A or B is down, and whether both were down together. */
   private held = 0;
   private both = false;
-  private pressed: 'Carousel' | 'Language' | null = null;
+  private pressed: 'Groups' | 'Language' | null = null;
   private moveExtras!: (seconds: number) => void;
 
   constructor() {
@@ -54,7 +54,7 @@ export class Title extends Phaser.Scene {
   private choose({ a, b, aHit, bHit }: Controls, seconds: number) {
     if (aHit || bHit) {
       audio.unlock();
-      this.pressed = aHit ? 'Carousel' : 'Language';
+      this.pressed = aHit ? 'Groups' : 'Language';
     }
     if (a && b) this.both = true;
     this.held = a || b ? this.held + seconds : 0;

@@ -5,7 +5,6 @@
   "language": "Язык",
   "back": "Назад",
   "start": "Старт",
-  "soon": "Скоро",
   "picture.missing": "Скоро будет картинка",
   "draft": "Черновик",
   "demo": "Показ",
@@ -31,5 +30,12 @@
   "together.two": "Вдвоём",
   "together.one": "Один",
   "together.child": "Игрок {number}",
-  "together.swap": "А теперь поменяйтесь!"
+  "together.swap": "А теперь поменяйтесь!",
+  "choose.group": "Как хочешь играть?",
+  "group.leicht": "Легко",
+  "group.mittel": "Средне",
+  "group.schwer": "Сложно",
+  "choose.story": "Какая история?",
+  "lost.again": "Ещё раз",
+  "lost.other": "Другая история"
 }

@@ -5,7 +5,6 @@
   "language": "Lingua",
   "back": "Indietro",
   "start": "Inizia",
-  "soon": "In arrivo",
   "picture.missing": "Immagine in arrivo",
   "draft": "Bozza",
   "demo": "Esempio",
@@ -31,5 +30,12 @@
   "together.two": "In due",
   "together.one": "Da solo",
   "together.child": "Bimbo {number}",
-  "together.swap": "Ora scambiatevi i posti!"
+  "together.swap": "Ora scambiatevi i posti!",
+  "choose.group": "Come vuoi giocare?",
+  "group.leicht": "Facile",
+  "group.mittel": "Medio",
+  "group.schwer": "Difficile",
+  "choose.story": "Quale storia?",
+  "lost.again": "Riprova",
+  "lost.other": "Un'altra storia"
 }

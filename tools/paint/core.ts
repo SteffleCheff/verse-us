@@ -79,23 +79,8 @@ function word(text: string, ramp: string[], block = 3) {
   });
   return c.outline('#0B1B4D').outline('#0B1B4D').outline('#060D2B');
 }
-word('Verse', ['#0D5FA8', '#2FA5E8', '#57CDFF', '#C8F3FF']).save(`${ART}/logo-verse.png`);
-word('Us', ['#8A4A0C', '#E09A22', '#F9CB45', '#FFF3B0']).save(`${ART}/logo-us.png`);
-
-// The same letters larger, for the title: made of more points, not of larger ones.
 word('Verse', ['#0D5FA8', '#2FA5E8', '#57CDFF', '#C8F3FF'], 5).save(`${ART}/logo-verse-large.png`);
 word('Us', ['#8A4A0C', '#E09A22', '#F9CB45', '#FFF3B0'], 6).save(`${ART}/logo-us-large.png`);
-
-// Stone banner behind the small logo.
-{
-  const c = new Canvas(236, 42);
-  c.rect(12, 4, 212, 34, '#0B1B4D').rect(16, 7, 204, 28, '#102F7D').rect(16, 7, 204, 2, '#2FC4FF').rect(16, 33, 204, 2, '#2FC4FF');
-  stones(c, 2, 2, 20, 38, 10, 9, 3);
-  stones(c, 214, 2, 20, 38, 10, 9, 5);
-  stones(c, 20, 0, 34, 6, 9, 6, 6);
-  stones(c, 182, 0, 34, 6, 9, 6, 7);
-  c.outline().save(`${ART}/banner.png`);
-}
 
 const star = (full: boolean, k = 1) => {
   const c = new Canvas(17 * k, 17 * k);
@@ -111,16 +96,8 @@ const star = (full: boolean, k = 1) => {
 saveSheet(ART, 'star', [star(true), star(false)]);
 saveSheet(ART, 'star-big', [star(true, 2), star(false, 2)]);
 
-// A small sheep that looks at you, for the difficulty sign.
-new Canvas(15, 13).text(
-  [
-    '....www........', '..wwwwwwww.....', '.wwwwwwwwwwff..', '.wwwwwwwwwffff.', 'wwwwwwwwwffoff.', 'wwgwwwgwwwffff.',
-    '.wwwwwwwwwwff..', '.wgwwwgwwwww...', '..wwwwwwwww....', '...f...f.......', '...f...f.......',
-  ],
-  { w: '#FBF9F2', g: '#C4A89B', f: '#5C4640', o: '#FFFFFF' },
-  0,
-  1,
-).outline().save(`${ART}/sheep-sign.png`);
+// How many mistakes a hard game still allows.
+new Canvas(13, 12).text(['.rr...rr.', 'rlrr.rrrr', 'rlrrrrrrr', 'rrrrrrrrd', '.rrrrrrd.', '..rrrrd..', '...rrd...', '....d....'], { r: '#E0412F', l: '#FFB3A6', d: '#A32418' }, 2, 2).outline().save(`${ART}/heart.png`);
 
 for (const [name, look] of Object.entries(looks)) saveSheet(`${ART}`, name, personFrames(look));
 for (const [name, beast] of Object.entries(animals)) saveSheet(`${ART}`, name, beastFrames(beast));

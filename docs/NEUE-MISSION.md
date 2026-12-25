@@ -49,7 +49,7 @@ Um die Texte, Sterne, Pause, Ton und Sprachen kümmert sich `src/core`. In `logi
 - Das Spielen selbst zeigt etwas aus der Geschichte, zum Beispiel wie mühsam das Suchen war. Ein Geschicklichkeitsspiel ohne Bezug gehört nicht hinein.
 - Jedes Spiel geht von allein zu Ende, auch wenn niemand mehr spielt.
 - Alle Bilder sind so einfach wie die kleinen Figuren im Spiel: wenige Farben, keine feinen Schatten, ein Bildpunkt ist immer gleich groß.
-- Niemand verliert. Bei einem Fehler geht es ein kleines Stück zurück.
+- Nur schwere Spiele kann man verlieren, nach drei Fehlern (`mistake(state)`). Die Texte `lost.title` und `lost` sagen, wie es wirklich war. Bei den anderen geht es nach einem Fehler ein kleines Stück zurück.
 - Leichte Spiele haben keine Uhr und gehen auch ohne Lesen.
 - Alles, was in der Bibel steht, stimmt. Vergleiche mit der Neuen-Welt-Übersetzung. Erfundenes kommt auf die Liste `inventedForGameplay`.
 - Jehova und Jesus sind nie Spielfiguren und bekommen keine erfundenen Worte. Gott wird nicht gezeichnet, auch keine Hand und kein Gesicht.

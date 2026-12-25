@@ -1,14 +1,14 @@
 import Phaser from 'phaser';
 import { audio } from '../audio.ts';
 import type { BaseState, DemoBot, GameEvent, Logic } from '../game.ts';
-import { Run, clamp, needsFriend } from '../game.ts';
+import { MISTAKES, Run, clamp, needsFriend } from '../game.ts';
 import { addToGame } from '../extras.ts';
 import { t, translate } from '../i18n.ts';
-import { Edges, NO_INPUT, input, type Controls } from '../input.ts';
+import { Edges, NO_INPUT, Patient, input, type Controls } from '../input.ts';
 import { botOf, logicOf, missionById, viewOf, type MissionInfo } from '../missions.ts';
 import { save, saved } from '../storage.ts';
 import { UI } from '../palette.ts';
-import { arrive, drawPanel, drawnStick, go, label, leaving, panel, roundButton } from '../ui.ts';
+import { arrive, buttonBar, drawPanel, drawnStick, heart, go, label, leaving, panel, roundButton } from '../ui.ts';
 import type { MissionView } from '../view.ts';
 import { Pause } from '../pause.ts';
 import { pin } from '../pin.ts';
@@ -21,6 +21,8 @@ const DEMO_SEED = 7;
 const TOP = 10_000;
 /** So long the name of the figure stays above it. */
 const TAG_SECONDS = 5;
+/** So long one sees what happened before the words about it come. */
+const LOST_SECONDS = 1.2;
 /** So long two children see who has the stick and who has the buttons. */
 const ROLES_SECONDS = 4;
 
@@ -36,6 +38,9 @@ export class Play extends Phaser.Scene {
   private lasting = new Set<Phaser.GameObjects.GameObject>();
   private edges = new Edges();
   private demo = true;
+  /** One heart for each mistake that a hard game allows. */
+  private hearts: Phaser.GameObjects.Image[] = [];
+  private lost?: Patient;
   /** Seconds since the child last touched the stick or a button. */
   private quiet = 0;
   private closing = 0;
@@ -89,7 +94,8 @@ export class Play extends Phaser.Scene {
     this.tweens.killAll();
     this.time.removeAllEvents();
     this.children.list.filter((object) => !this.lasting.has(object)).forEach((object) => object.destroy());
-    this.hintBox = this.storyBox = undefined;
+    this.hintBox = this.storyBox = this.lost = undefined;
+    this.hearts = [];
     this.storyKey = this.hintKey = '';
     this.demo = demo;
     if (!demo) save({ lastMission: this.mission.id });
@@ -103,6 +109,7 @@ export class Play extends Phaser.Scene {
     this.moveExtras = demo || !this.view.hero ? undefined : addToGame(this, { mission: this.mission.id, hero: this.view.hero, run: this.run });
     if (!demo) {
       pin(this.add.rectangle(480, 536, 960, 8, UI.dark).setDepth(TOP - 2));
+      if (this.mission.difficulty === 'schwer') this.hearts = Array.from({ length: MISTAKES }, (_, i) => heart(this, 28 + i * 34, 28).setDepth(TOP - 1));
       this.bar = pin(this.add.rectangle(0, 536, 0, 8, 0xffd95a).setOrigin(0, 0.5).setDepth(TOP - 1));
     }
     audio.setMusicLevel(demo ? 0.35 : 1);
@@ -203,9 +210,10 @@ export class Play extends Phaser.Scene {
     this.showStory();
     this.showHint(friend);
     this.bar?.setSize(960 * run.progress, 8);
+    this.hearts.forEach((one, i) => one.setAlpha(i < MISTAKES - run.state.mistakes ? 1 : 0.25));
 
     if (this.demo && (run.state.time > DEMO_SECONDS || run.finished)) this.restartDemo();
-    if (!this.demo && run.finished) this.finish(seconds);
+    if (!this.demo && run.finished) run.state.lost ? this.showLost(seconds) : this.finish(seconds);
   }
 
   /** In the demo the buttons belong to the guide: A starts, B goes back, up speaks. */
@@ -220,7 +228,7 @@ export class Play extends Phaser.Scene {
     if (input.now.bHit) {
       audio.play('back');
       audio.hush();
-      go(this, 'Carousel');
+      go(this, 'Stories');
       return true;
     }
     if (input.now.y === -1 && !this.spoken) audio.say(this.mission.id, 'how');
@@ -362,8 +370,39 @@ export class Play extends Phaser.Scene {
     input.now = NO_INPUT;
     audio.setMusicLevel(1);
     if (choice === 'restart') this.begin(false);
-    if (choice === 'overview') go(this, 'Carousel');
+    if (choice === 'overview') go(this, 'Stories');
     if (choice === 'title') go(this, 'Title');
+  }
+
+  /** After three mistakes: what really happened, then once more or another story. */
+  private showLost(seconds: number) {
+    this.closing += seconds;
+    if (this.closing < LOST_SECONDS) return;
+    if (!this.lost) {
+      const text = (key: string) => translate(this.mission.id, key);
+      const g = this.add.graphics();
+      g.fillStyle(0x000000, 0.45).fillRect(0, 0, 960, 540);
+      drawPanel(g, 480, 236, 760, 280, { cut: 18 });
+      const parts = [
+        g,
+        label(this, 480, 142, text('lost.title'), 'name', { color: UI.gold, width: 700, height: 50 }),
+        label(this, 480, 226, text('lost'), 'text', { width: 690, height: 114 }),
+        buttonBar(this, 300, 330, 'b', t('lost.other'), 320),
+        buttonBar(this, 660, 330, 'a', t('lost.again'), 320),
+      ];
+      pin(this.add.container(0, 0, parts).setDepth(TOP + 4));
+      this.lost = new Patient();
+      audio.play('retry');
+      audio.setMusicLevel(0.5);
+      if (saved.voice) audio.say(this.mission.id, 'lost');
+    }
+    if (input.now.bHit) {
+      audio.play('back');
+      go(this, 'Stories');
+    } else if (this.lost.ready(input.now.aHit, seconds)) {
+      audio.play('confirm');
+      this.begin(false);
+    }
   }
 
   private finish(seconds: number) {

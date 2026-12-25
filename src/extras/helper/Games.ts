@@ -14,7 +14,7 @@ const WIDTH = 142;
 const LINE = 82;
 const say = (key: string) => translate('helper', key);
 
-/** All games at once: which ones the carousel shows, and what nobody has checked yet. */
+/** All games at once: which ones the menu shows, and what nobody has checked yet. */
 export class Games extends Phaser.Scene {
   private missions = allMissions;
   private chosen = 0;

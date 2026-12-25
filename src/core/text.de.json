@@ -5,7 +5,6 @@
   "language": "Sprache",
   "back": "Zurück",
   "start": "Start",
-  "soon": "Bald verfügbar",
   "picture.missing": "Bild folgt",
   "draft": "Entwurf",
   "demo": "Vorführung",
@@ -31,5 +30,12 @@
   "together.two": "Zu zweit",
   "together.one": "Allein",
   "together.child": "Kind {number}",
-  "together.swap": "Tauscht jetzt die Plätze!"
+  "together.swap": "Tauscht jetzt die Plätze!",
+  "choose.group": "Wie möchtest du spielen?",
+  "group.leicht": "Leicht",
+  "group.mittel": "Mittel",
+  "group.schwer": "Schwer",
+  "choose.story": "Welche Geschichte?",
+  "lost.again": "Noch einmal",
+  "lost.other": "Andere Geschichte"
 }

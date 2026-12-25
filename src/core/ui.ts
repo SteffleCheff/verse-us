@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import { saved } from './storage.ts';
 import { HEIGHT, UI, WIDTH } from './palette.ts';
-import type { Difficulty } from './game.ts';
 import type { Stick } from './input.ts';
 import { FONTS, PixelText, type FontName } from './pixel-text.ts';
 
@@ -155,14 +154,13 @@ export function buttonBar(scene: Scene, x: number, y: number, button: 'a' | 'b',
   return scene.add.container(x, y, [frame, round, words]);
 }
 
-const SHEEP: Record<Difficulty, number> = { leicht: 1, mittel: 2, schwer: 3 };
+/** A small heart: hard games show how many mistakes are left. */
+export const heart = (scene: Scene, x: number, y: number) => scene.add.image(x, y, 'core/heart').setScale(2);
 
-/** One sheep for easy, two for medium, three for hard. */
-export function difficultySheep(scene: Scene, x: number, y: number, difficulty: Difficulty) {
-  const count = SHEEP[difficulty];
-  const row = scene.add.container(x, y);
-  for (let i = 0; i < count; i++) row.add(scene.add.image(i * 32, 0, 'core/sheep-sign').setScale(2));
-  return row;
+/** The golden frame around the chosen card. It shines a little. */
+export function selection(g: Phaser.GameObjects.Graphics, card: { x: number; y: number }, size: { width: number; height: number }, time: number) {
+  const { width, height } = size;
+  g.clear().lineStyle(8, 0xf6cf55, 0.8 + 0.2 * Math.sin(time / 180)).strokeRect(card.x - width / 2 - 5, card.y - height / 2 - 5, width + 10, height + 10);
 }
 
 /** Fades to black, then starts the next scene. */
@@ -181,7 +179,7 @@ export function arrive(scene: Scene) {
 
 export const leaving = (scene: Scene) => Boolean(scene.data.get('leaving'));
 
-/** The sunny landscape with slow clouds, behind title, language choice and carousel. */
+/** The sunny landscape with slow clouds, behind title, language choice and menus. */
 export function landscape(scene: Scene) {
   scene.add.image(WIDTH / 2, HEIGHT / 2, 'core/background').setDisplaySize(WIDTH, HEIGHT).setDepth(-1000);
 }

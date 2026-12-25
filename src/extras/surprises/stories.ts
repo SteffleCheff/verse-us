@@ -1,6 +1,5 @@
 import type Phaser from 'phaser';
 import { audio } from '../../core/audio.ts';
-import { input } from '../../core/input.ts';
 import { saved } from '../../core/storage.ts';
 import { leaving } from '../../core/ui.ts';
 
@@ -13,23 +12,21 @@ const GUEST: Record<string, [picture: string, sound: string]> = {
 };
 const OFTEN = 7;
 
-/** Stick down: a guest looks up from below. Whoever calls seven times sees them all fly or run by. */
-export function carousel(scene: Phaser.Scene) {
+/** Stick down in the lowest row: a guest looks up from below. Whoever calls seven times sees them all fly or run by. */
+export function stories(scene: Phaser.Scene) {
   const guest = scene.add.sprite(480, 540, 'core/sheep').setScale(2).setOrigin(0.5, 1).setDepth(300).setVisible(false);
   let friends: Phaser.GameObjects.Sprite[] = [];
   let time = 9;
   let calls = 0;
   let mission = '';
-  let before = 0;
 
   return (seconds: number) => {
-    const { y } = input.now;
     if (saved.lastMission !== mission) {
       mission = saved.lastMission;
       calls = 0;
       time = 9;
     }
-    if (y === 1 && before !== 1 && !leaving(scene) && GUEST[mission]) {
+    if (scene.data.get('edge') === 'down' && !leaving(scene) && GUEST[mission]) {
       const [picture, sound] = GUEST[mission];
       audio.play(sound);
       guest.setTexture(`core/${picture}`, 0);
@@ -39,7 +36,6 @@ export function carousel(scene: Phaser.Scene) {
       calls++;
       if (calls % OFTEN === 0 && !friends.length) friends = Array.from({ length: 12 }, (_, i) => scene.add.sprite(-60 - i * 74 - (i % 3) * 20, 470 + (i % 3) * 22, `core/${picture}`, 0).setScale(2).setOrigin(0.5, 1).setDepth(300 + (i % 3)));
     }
-    before = y;
 
     time += seconds;
     const up = Math.max(0, Math.min(1, time * 6, (1.6 - time) * 6));

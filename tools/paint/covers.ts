@@ -3,7 +3,7 @@ import { C, Canvas, randomFrom, saveCard } from './canvas.ts';
 import { looks, person, personFrames, type Look } from './people.ts';
 
 /**
- * The covers of the carousel, like the picture on the box of a game: one strong picture for each story,
+ * The covers in the menu, like the picture on the box of a game: one strong picture for each story,
  * with colours of its own and one or two small movements.
  * The people of the games are the standard: flat shapes, few colours, two dots for the eyes, no fine shading.
  * They are painted on a grid of half the size, so that everything in them is twice as large as in the games.

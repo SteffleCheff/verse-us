@@ -9,5 +9,10 @@
   "together": false,
   "attract": true,
   "surprises": true,
-  "who-am-i": false
+  "who-am-i": false,
+  "oil": false,
+  "paulus": false,
+  "wells": false,
+  "manna": false,
+  "joseph": false
 }

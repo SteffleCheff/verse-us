@@ -35,4 +35,4 @@ function light(scene: Phaser.Scene) {
   };
 }
 
-export const extra: Extra = { title: light, carousel: light };
+export const extra: Extra = { title: light, groups: light, stories: light };

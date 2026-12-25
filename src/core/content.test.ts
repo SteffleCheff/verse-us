@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import switches from '../extras/config.json';
 import { trackNames } from './audio.ts';
 import { languages, scripture, textsOf } from './i18n.ts';
 import { allMissions } from './missions.ts';
@@ -6,6 +7,7 @@ import { allMissions } from './missions.ts';
 const code = import.meta.glob<string>(['../missions/*/*.ts', './**/*.ts', '../extras/**/*.ts', '!**/*.test.ts'], { eager: true, query: '?raw', import: 'default' });
 const sourceOf = (id: string) => Object.entries(code).filter(([path]) => path.includes(`/missions/${id}/`)).map(([, source]) => source).join('\n');
 const extras = Object.keys(import.meta.glob('../extras/*/text.de.json')).map((path) => path.split('/')[2]);
+const isOn = (id: string) => (switches as Record<string, boolean>)[id] !== false;
 const everyPlayable = ['title', 'subtitle', 'description', 'how', 'demo.stick', 'demo.a', 'demo.b'];
 
 test('no two missions share a number', () => {
@@ -13,9 +15,13 @@ test('no two missions share a number', () => {
   expect(new Set(numbers).size).toBe(numbers.length);
 });
 
+test('every group of the menu has five stories', () => {
+  expect(['leicht', 'mittel', 'schwer'].map((group) => allMissions.filter(({ id, difficulty }) => isOn(id) && difficulty === group).length)).toEqual([5, 5, 5]);
+});
+
 test.each(allMissions)('$id has complete German texts, facts and music', (mission) => {
   const texts = textsOf(mission.id, 'de');
-  const wanted = mission.status === 'playable' ? [...everyPlayable, ...(mission.difficulty === 'leicht' ? [] : ['tip']), ...mission.facts.map((fact) => fact.textKey)] : ['title', 'subtitle', 'description'];
+  const wanted = mission.status === 'playable' ? [...everyPlayable, ...(mission.difficulty === 'leicht' ? [] : ['tip']), ...(mission.difficulty === 'schwer' && isOn(mission.id) ? ['lost', 'lost.title'] : []), ...mission.facts.map((fact) => fact.textKey)] : ['title', 'subtitle', 'description'];
   const source = sourceOf(mission.id);
   for (const [, key] of source.matchAll(/(?:\bt\(|\btell\(state, |\bkey: )'([\w.-]+)'/g)) wanted.push(key);
   expect(wanted.filter((key) => !texts[key])).toEqual([]);

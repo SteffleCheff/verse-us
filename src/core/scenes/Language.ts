@@ -9,7 +9,7 @@ import { arrive, drawPanel, go, label, landscape, leaving, roundButton } from '.
 
 const ownNames = { de: 'Deutsch', en: 'English', it: 'Italiano', es: 'Español', ru: 'Русский' };
 
-/** Five large signs, each in its own language, turned like the carousel. */
+/** Five large signs, each in its own language, turned in a ring. */
 export class Language extends Phaser.Scene {
   private ring!: Ring;
   private signs: Phaser.GameObjects.Container[] = [];

@@ -27,7 +27,7 @@ Schritt 2 und 3 kommen in den Autostart des Computers.
 
 ## Prüfen
 
-- Dreht sich das Karussell in beide Richtungen, auch bei vielen schnellen Bewegungen?
+- Kommt man in der Übersicht mit dem Stick zu jeder Karte, auch bei vielen schnellen Bewegungen?
 - Machen A und B das, was auf dem Bildschirm steht?
 - Hört man Musik und Geräusche? Die Lautstärke stellt man am Computer ein.
 - Sind alle vier Ränder des Bildes zu sehen?

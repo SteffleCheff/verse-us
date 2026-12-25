@@ -4,7 +4,8 @@ import { input } from './core/input.ts';
 import { HEIGHT, WIDTH } from './core/palette.ts';
 import { go } from './core/ui.ts';
 import { Boot } from './core/scenes/Boot.ts';
-import { Carousel } from './core/scenes/Carousel.ts';
+import { Groups } from './core/scenes/Groups.ts';
+import { Stories } from './core/scenes/Stories.ts';
 import { Language } from './core/scenes/Language.ts';
 import { Play } from './core/scenes/Play.ts';
 import { Result } from './core/scenes/Result.ts';
@@ -22,7 +23,7 @@ const game = new Phaser.Game({
   input: { keyboard: false, mouse: false, touch: false, gamepad: false },
   audio: { noAudio: true },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [Boot, Title, Language, Carousel, Play, Result, ...extraScenes],
+  scene: [Boot, Title, Language, Groups, Stories, Play, Result, ...extraScenes],
 });
 
 /** After this many seconds without anybody, every screen goes back to the title, ready for the next child. */

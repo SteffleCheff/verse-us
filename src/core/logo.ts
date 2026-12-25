@@ -12,14 +12,3 @@ export function startLogo(scene: Phaser.Scene) {
     us.setX(Math.round(480 + away));
   };
 }
-
-/** One line for the banner above the carousel, with a clear gap between the words. */
-export function smallLogo(scene: Phaser.Scene, x: number, y: number) {
-  const verse = scene.add.image(0, 0, 'core/logo-verse').setScale(2);
-  const us = scene.add.image(0, 0, 'core/logo-us').setScale(2);
-  const gap = 26;
-  const total = verse.displayWidth + gap + us.displayWidth;
-  verse.setX(-total / 2 + verse.displayWidth / 2);
-  us.setX(total / 2 - us.displayWidth / 2);
-  return scene.add.container(x, y, [verse, us]);
-}
