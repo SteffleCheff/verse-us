@@ -318,7 +318,7 @@ export class Play extends Phaser.Scene {
       roundButton(this, width / 2 - 42, height / 2 - 34, 'a', 17),
     ]).setDepth(TOP);
     pin(this.storyBox);
-    if (saved.voice ?? this.mission.difficulty === 'leicht') audio.say(this.mission.id, key);
+    if (saved.voice ?? this.mission.difficulty === 'easy') audio.say(this.mission.id, key);
   }
 
   private showHint(friend: boolean) {
@@ -371,7 +371,7 @@ export class Play extends Phaser.Scene {
     if (this.closing < 0.5) return;
     const { score, state } = this.run!;
     const { stars } = state;
-    const result = { score, stars: clamp(this.mission.difficulty === 'leicht' ? Math.max(2, stars) : stars, 1, 3) };
+    const result = { score, stars: clamp(this.mission.difficulty === 'easy' ? Math.max(2, stars) : stars, 1, 3) };
     go(this, 'Result', { mission: this.mission.id, ...result, forTwo: this.forTwo });
   }
 }

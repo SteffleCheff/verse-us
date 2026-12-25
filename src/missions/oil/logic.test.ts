@@ -5,7 +5,7 @@ import { POUR, logic } from './logic.ts';
 
 const hold = { ...NO_INPUT, a: true };
 const start = () => {
-  const run = new Run(logic, 'leicht', 3);
+  const run = new Run(logic, 'easy', 3);
   run.state.story = null;
   Object.assign(run.state.child, POUR);
   Object.assign(run.state.jars[0], { ...POUR, at: 'mother' });

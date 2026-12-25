@@ -5,7 +5,7 @@ import { NO_INPUT } from '../../core/input.ts';
 import { COLS, ROWS, at, dropsAt, logic, wayTo } from './logic.ts';
 
 const start = (seed = 1) => {
-  const run = new Run(logic, 'schwer', seed);
+  const run = new Run(logic, 'hard', seed);
   run.state.story = null;
   return run;
 };

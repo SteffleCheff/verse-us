@@ -1,7 +1,7 @@
 {
   "id": "frogs",
   "number": 3,
-  "difficulty": "mittel",
+  "difficulty": "medium",
   "status": "playable",
   "forTwo": true,
   "origin": "plan",
@@ -21,9 +21,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Der Diener mit dem Besen",
-    "Das Tuch zum Abdecken",
-    "Dass sich Frösche hinausscheuchen lassen",
-    "Alles geschieht in einem Raum"
+    "The servant with the broom",
+    "The cloth for covering things",
+    "That frogs can be chased out",
+    "Everything happens in one room"
   ]
 }

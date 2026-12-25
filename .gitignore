@@ -5,6 +5,7 @@ playwright-report/
 .env*
 .DS_Store
 Thumbs.db
+/voice-lines.md
 
 # local notes, never part of the game
 /_handoff/

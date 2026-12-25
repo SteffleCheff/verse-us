@@ -1,13 +1,13 @@
 import './core.ts';
 import './ruth.ts';
 import './lost-sheep.ts';
-import './elia.ts';
+import './elijah.ts';
 import './gideon.ts';
 import './noah.ts';
 import './david.ts';
 import './creation.ts';
-import './paulus.ts';
-import './nehemia.ts';
+import './paul.ts';
+import './nehemiah.ts';
 import './jericho.ts';
 import './frogs.ts';
 import './moses.ts';

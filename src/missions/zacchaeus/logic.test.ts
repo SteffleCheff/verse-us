@@ -7,7 +7,7 @@ import settings from './settings.json';
 const branch = (change: Partial<Branch> = {}): Branch => ({ side: 1, length: 250, thin: false, leaves: null, ...change });
 const row = (twig: number, change: Partial<Branch> = {}): Row => ({ twig: TRUNK + twig, branches: [branch(change)] });
 const start = (...rows: Row[]) => {
-  const run = new Run(logic, 'mittel', 1);
+  const run = new Run(logic, 'medium', 1);
   run.state.story = null;
   run.state.tree = [{ twig: TRUNK, branches: [] }, ...rows];
   return run;
@@ -15,7 +15,7 @@ const start = (...rows: Row[]) => {
 
 test('every twig hangs over wood on which he can stand', () => {
   for (let seed = 0; seed < 50; seed++) {
-    const { tree } = new Run(logic, 'mittel', seed).state;
+    const { tree } = new Run(logic, 'medium', seed).state;
     for (let i = 1; i < settings.rows; i++) {
       expect(branchAt(tree, i, tree[i].twig)).toBeDefined();
       expect(branchAt(tree, i, tree[i + 1].twig)).toBeDefined();

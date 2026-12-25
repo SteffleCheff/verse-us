@@ -1,7 +1,7 @@
 import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
 import { cloud, ground, hills, palm, rock, sky, stones } from './scenery.ts';
 
-const ART = 'src/missions/nehemia/art';
+const ART = 'src/missions/nehemiah/art';
 const earth = ['#9A6E45', '#B98A58', '#D3A873', '#E6C592', '#F3DDB4'];
 
 {

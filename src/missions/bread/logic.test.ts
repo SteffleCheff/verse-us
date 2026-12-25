@@ -6,7 +6,7 @@ import settings from './settings.json';
 
 const a = { ...NO_INPUT, a: true, aHit: true };
 const start = () => {
-  const run = new Run(logic, 'leicht', 3);
+  const run = new Run(logic, 'easy', 3);
   run.state.story = null;
   run.step(NO_INPUT, 0.01);
   run.step(NO_INPUT, 0.01);

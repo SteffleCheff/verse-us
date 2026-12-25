@@ -1,7 +1,7 @@
 {
   "id": "oil",
   "number": 14,
-  "difficulty": "leicht",
+  "difficulty": "easy",
   "status": "playable",
   "origin": "idea",
   "scripture": "2 Kings 4",
@@ -14,10 +14,10 @@
     { "textKey": "fact.debt", "scripture": "2 Kings 4:7" }
   ],
   "inventedForGameplay": [
-    "Acht Gefäße in drei Größen",
-    "Der Sohn hält das Gefäß hin und sagt am Rand Stopp",
-    "Der Bruder kommt, wenn man ihn ruft",
-    "Wie das Zimmer aussieht",
-    "Die Punkte"
+    "Eight jars in three sizes",
+    "The son holds out the jar and says stop at the rim",
+    "The brother comes when he is called",
+    "What the room looks like",
+    "The points"
   ]
 }

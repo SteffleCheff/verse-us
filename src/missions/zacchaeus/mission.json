@@ -1,7 +1,7 @@
 {
   "id": "zacchaeus",
   "number": 19,
-  "difficulty": "mittel",
+  "difficulty": "medium",
   "status": "playable",
   "origin": "idea",
   "scripture": "Luke 19",
@@ -15,9 +15,9 @@
     { "textKey": "fact.lost", "scripture": "Luke 19:10" }
   ],
   "inventedForGameplay": [
-    "Wie hoch der Baum ist und wie die Äste wachsen",
-    "Dünne Äste und die Blätter im Weg",
-    "Die Feigen und die Vögel",
-    "Die Punkte"
+    "How tall the tree is and how the branches grow",
+    "Thin branches, and the leaves in the way",
+    "The figs and the birds",
+    "The points"
   ]
 }

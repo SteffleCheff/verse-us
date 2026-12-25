@@ -83,6 +83,6 @@ export class Result extends Phaser.Scene {
     label(this, 480, 432, scripture(fact.scripture), 'name', { color: UI.soft });
     if (!mission.storyChecked) label(this, 760, 458, t('draft'), 'text', { color: UI.gold });
     roundButton(this, 480, 506, 'a', 20);
-    if (saved.voice ?? mission.difficulty === 'leicht') audio.say(mission.id, fact.textKey);
+    if (saved.voice ?? mission.difficulty === 'easy') audio.say(mission.id, fact.textKey);
   }
 }
