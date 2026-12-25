@@ -19,6 +19,7 @@ import './bread.ts';
 import './wells.ts';
 import './zacchaeus.ts';
 import './joseph.ts';
+import './joseph-flees.ts';
 import './covers.ts';
 import './surprises.ts';
 import './map.ts';

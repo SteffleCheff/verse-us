@@ -371,3 +371,14 @@ cover('joseph', (c, f) => {
   c.draw(shape((b) => b.poly([[42, 52], [42, 22], [48, 12], [58, 8], [68, 12], [74, 22], [74, 52]], '#BE8A58').rect(66, 20, 8, 32, '#A06C42').rect(48, 24, 20, 28, '#4A2618').rect(49, 32, 18, 20, '#F2B42C').rect(49, 31, 18, 2, '#FCE08A')), 0, 0);
   c.draw(people({ robe: C.linen, hair: C.night, belt: C.gold, cloak: C.gold })[f < 5 ? 0 : 1], 46, 20);
 });
+
+// Joseph runs out into the light. Potiphar's wife keeps only his garment (Genesis 39:12).
+cover('joseph-flees', (c, f) => {
+  c.rect(0, 0, W, H, '#D9A05E').rect(0, 0, W, 5, '#68341B').rect(0, 11, W, 3, '#C43A2B').rect(0, 15, W, 2, '#255BA8').rect(0, 46, W, 10, '#9C6A40');
+  for (const x of [4, 34, 64]) c.rect(x, 5, 5, 41, '#B97F45');
+  c.poly([[88, 46], [W, 46], [W, 56], [50, 56]], '#F2C878').rect(88, 8, 29, 38, '#FFF3C4').rect(88, 38, 29, 8, '#6DB33F').rect(86, 6, 2, 40, '#7A4A2A').rect(86, 6, 31, 2, '#7A4A2A');
+  const y = wave[f] > 1 ? 1 : 0;
+  c.draw(shape((b) => b.poly([[21, 32], [38, 30 + y], [41, 36 + y], [35, 45 + y], [27, 41], [23, 38]], C.teal[2]).line(26, 34, 34, 42 + y, C.teal[1])), 0, 0);
+  c.draw(person({ robe: C.purple, hair: C.night, belt: C.gold }, { ...stand, hand: [6, 2] }), 6, 19);
+  c.draw(people(looks.servant)[2 + (f % 4)], 58, 18);
+});

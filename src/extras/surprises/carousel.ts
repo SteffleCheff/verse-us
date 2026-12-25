@@ -9,7 +9,7 @@ const GUEST: Record<string, [picture: string, sound: string]> = {
   noah: ['elephant', 'elephant'], moses: ['princess', 'splash'], frogs: ['frog-big', 'frog'], jericho: ['priest', 'horn'], gideon: ['soldier', 'drink'],
   ruth: ['rabbit', 'rustle'], david: ['lion', 'lion'], elia: ['horse', 'rumble'], nehemia: ['fox', 'stone'], paulus: ['paul', 'splash'],
   'lost-sheep': ['sheep', 'sheep'], creation: ['gazelle', 'bird'], oil: ['child', 'splash'], manna: ['sister', 'collect'], net: ['fish', 'splash'],
-  bread: ['bird', 'bird'], wells: ['cow', 'cow'], zacchaeus: ['bird', 'bird'], joseph: ['donkey', 'step'],
+  bread: ['bird', 'bird'], wells: ['cow', 'cow'], zacchaeus: ['bird', 'bird'], joseph: ['donkey', 'step'], 'joseph-flees': ['cow', 'cow'],
 };
 const OFTEN = 7;
 

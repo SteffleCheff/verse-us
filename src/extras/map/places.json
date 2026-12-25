@@ -27,6 +27,7 @@
     "bread": { "map": "near", "name": "bethsaida", "lat": 32.9, "lon": 35.64, "scripture": "Luke 9:10", "note": "area", "ring": 24, "person": "man" },
     "wells": { "map": "near", "name": "gerar", "lat": 31.38, "lon": 34.6, "scripture": "Genesis 26:17", "note": "area", "ring": 32, "person": "harvester2" },
     "zacchaeus": { "map": "near", "name": "jericho", "lat": 31.87, "lon": 35.44, "scripture": "Luke 19:1", "person": "man" },
+    "joseph-flees": { "map": "wide", "name": "egypt", "lat": 29.6, "lon": 31.0, "scripture": "Genesis 39:1", "note": "area", "ring": 60, "person": "servant" },
     "joseph": { "map": "wide", "name": "egypt", "lat": 29.6, "lon": 31.0, "scripture": "Genesis 41:46", "note": "country", "ring": 60, "person": "servant" }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "translationChecked": false,
+  "title": "José sale huyendo",
+  "subtitle": "¡Rápido, afuera!",
+  "description": "¡Corre fuera de la casa y esquiva todo lo que haya en el camino!",
+  "how": "¡Esquiva, salta, agáchate y gira en las esquinas!",
+  "tip": "Mira a lo lejos. La luz del sol te muestra el camino libre.",
+  "demo.stick": "Esquivar, girar",
+  "demo.a": "Saltar",
+  "demo.b": "Agacharse",
+  "hero": "José",
+  "intro": "La esposa de Potifar quiere que José haga algo malo. Él dice que no. Ella lo agarra de la ropa. ¡Suéltala y corre afuera!",
+  "hint.dodge": "Esquiva",
+  "hint.jump": "Salta",
+  "hint.duck": "Agáchate",
+  "hint.left": "¡A la izquierda!",
+  "hint.right": "¡A la derecha!",
+  "ending": "¡José está afuera! Huyó enseguida porque no quería hacer nada que a Dios no le gusta.",
+  "fact.why": "José dijo que no porque no quería pecar contra Dios.",
+  "fact.garment": "José dejó su ropa y huyó afuera.",
+  "fact.prison": "José acabó en la cárcel aunque no había hecho nada malo. Pero Jehová estaba con él."
+}
