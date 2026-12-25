@@ -44,6 +44,7 @@ Jedes Extra lässt sich in `src/extras/config.json` mit `false` ausschalten.
 
 | Anleitung | Für wen |
 |---|---|
+| [Regeln zum Mitmachen](CONTRIBUTING.md) | alle, die etwas ändern wollen |
 | [Ein neues Spiel bauen](docs/NEUE-MISSION.md) | wer ein Spiel machen, Texte ändern oder prüfen will |
 | [Bilder](docs/BILDER.md) | wer ein Bild malen oder ersetzen will |
 | [So sieht Verse Us aus](docs/STYLE.md) | Farben, Schrift und Stil |
