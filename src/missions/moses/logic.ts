@@ -27,7 +27,7 @@ export interface MosesState extends BaseState {
   next: number;
   /** Seconds with the basket in sight, seconds without. */
   seen: number;
-  lost: number;
+  unseen: number;
   /** Seconds since Pharaoh's daughter came. */
   arrival: number;
 }
@@ -93,7 +93,7 @@ function watch(state: MosesState, clap: boolean, seconds: number) {
     }
   }
   if (blocked(state)) {
-    state.lost += seconds;
+    state.unseen += seconds;
     const kind = state.blocker!.kind;
     state.hint = kind === 'reeds' ? { key: 'hint.reeds', button: 'a' } : kind === 'person' ? { key: 'hint.person' } : { key: 'hint.clap', button: 'b' };
     return;
@@ -118,7 +118,7 @@ function meet(state: MosesState, pressed: boolean) {
     state.hint = { key: 'hint.bring' };
     if (!near) return;
     state.score += settings.homePoints;
-    state.stars = state.lost <= settings.threeStarsUpTo ? 3 : 2;
+    state.stars = state.unseen <= settings.threeStarsUpTo ? 3 : 2;
     state.done = true;
     state.hint = null;
     emit(state, { sound: 'success', x: mother.x, y: mother.y - 60, effect: 'heart' });
@@ -157,7 +157,7 @@ export const logic: Logic<MosesState> = {
       came: 0,
       next: 2,
       seen: 0,
-      lost: 0,
+      unseen: 0,
       arrival: 0,
     };
     if (!demo) tell(state, 'intro', 12);

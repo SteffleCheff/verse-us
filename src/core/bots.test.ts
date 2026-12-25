@@ -29,6 +29,7 @@ test.each(playable.map((mission) => mission.id))('the bot plays %s from start to
   for (const seed of [1, 2, 3, 4, 5]) {
     const { state, finished } = play(id, seed, false, 300);
     expect(finished, `seed ${seed}: still playing after ${state.time.toFixed(0)} s, score ${state.score}`).toBe(true);
+    expect(state.done).toBe(true);
     expect(state.stars).toBeGreaterThanOrEqual(2);
     expect(state.time, 'too short').toBeGreaterThan(20);
     expect(state.time, 'too long').toBeLessThan(210);
@@ -71,7 +72,9 @@ test.each(playable.map((mission) => mission.id))('%s always ends, also for a pla
       if (process.env.SHOW) console.log(`END ${id} ${kind} ${run.state.time.toFixed(0)}`);
       expect(run.finished, `${kind}, seed ${seed}: not finished after ${run.state.time.toFixed(0)} s`).toBe(true);
       expect(run.state.time, `${kind}, seed ${seed}`).toBeLessThan(400);
-      expect(run.progress).toBe(1);
+      // Only hard games can be lost.
+      if (run.state.lost) expect(playable.find((one) => one.id === id)!.difficulty).toBe('schwer');
+      else expect(run.progress).toBe(1);
     }
   }
 });

@@ -1,6 +1,6 @@
 {
   "id": "zacchaeus",
-  "number": 19,
+  "number": 8,
   "difficulty": "mittel",
   "status": "playable",
   "origin": "idea",
@@ -10,9 +10,18 @@
   "artChecked": false,
   "music": "run",
   "facts": [
-    { "textKey": "fact.short", "scripture": "Luke 19:3, 4" },
-    { "textKey": "fact.gives", "scripture": "Luke 19:8" },
-    { "textKey": "fact.lost", "scripture": "Luke 19:10" }
+    {
+      "textKey": "fact.short",
+      "scripture": "Luke 19:3, 4"
+    },
+    {
+      "textKey": "fact.gives",
+      "scripture": "Luke 19:8"
+    },
+    {
+      "textKey": "fact.lost",
+      "scripture": "Luke 19:10"
+    }
   ],
   "inventedForGameplay": [
     "Wie hoch der Baum ist und wie die Äste wachsen",

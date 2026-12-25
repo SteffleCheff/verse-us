@@ -1,4 +1,4 @@
-import { clamp, emit, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, mistake, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export interface Man {
@@ -91,7 +91,10 @@ function decide(state: GideonState, saysLaps: boolean) {
   state.idle = 0;
   if (man.laps) state.staying++;
   else state.leaving++;
-  if (saysLaps !== man.laps) return emit(state, { sound: 'no', x: man.x, y: man.y - 110, type: man.laps ? 'was-lapping' : 'was-kneeling' });
+  if (saysLaps !== man.laps) {
+    mistake(state);
+    return emit(state, { sound: 'no', x: man.x, y: man.y - 110, type: man.laps ? 'was-lapping' : 'was-kneeling' });
+  }
   state.right++;
   state.score += settings.points;
   emit(state, { sound: 'collect', x: man.x, y: man.y - 90, effect: 'sparkle', text: `+${settings.points}` });
@@ -103,7 +106,7 @@ function followingMan(state: GideonState) {
     state.man = nextMan(state.pattern, state.number, state.random);
     return;
   }
-  state.stars = state.right >= settings.threeStarsFrom ? 3 : state.right >= settings.twoStarsFrom ? 2 : 1;
+  state.stars = state.mistakes === 0 ? 3 : state.mistakes === 1 ? 2 : 1;
   state.done = true;
   emit(state, { sound: 'success' });
   tell(state, 'ending', 10);

@@ -14,6 +14,7 @@ export class MissionScene extends MissionView<EliaState> {
   private runner!: Sprite;
   private under!: Phaser.GameObjects.Ellipse;
   private chariot!: Sprite;
+  private passing = 0;
   private obstacles = new Map<Obstacle, Sprite>();
   private rain: Phaser.GameObjects.Rectangle[] = [];
   private marker!: Sprite;
@@ -61,7 +62,9 @@ export class MissionScene extends MissionView<EliaState> {
     else if (state.ducking) this.runner.setFrame(PERSON.pick[1]);
     else this.animate(this.runner, running, 1, 9 + state.stage * 3);
 
-    this.chariot.setPosition(RUNNER_X - state.chariot - 30, ROAD + 6);
+    // Lost: the chariot drives past him.
+    if (state.lost) this.passing += seconds * 420;
+    this.chariot.setPosition(RUNNER_X - state.chariot - 30 + this.passing, ROAD + 6);
     if (running) this.chariot.setFrame(Math.floor(this.clock * 9) % 4);
 
     for (const [obstacle, sprite] of this.obstacles) {

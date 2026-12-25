@@ -1,6 +1,6 @@
 {
   "id": "elia",
-  "number": 8,
+  "number": 14,
   "difficulty": "schwer",
   "status": "playable",
   "origin": "plan",
@@ -23,6 +23,7 @@
     "Pfützen, Steine und Äste",
     "Das Stolpern",
     "Die drei Abschnitte und die Punkte",
-    "Wie nah der Wagen ist"
+    "Wie nah der Wagen ist",
+    "Dass man nach drei Fehlern verliert"
   ]
 }

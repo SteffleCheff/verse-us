@@ -14,20 +14,19 @@ function meet(kind: Kind, input = NO_INPUT) {
 
 test('jumping clears puddles and stones, ducking clears branches', () => {
   const jump = { ...NO_INPUT, a: true, aHit: true };
-  expect(meet('puddle', jump).stumbles).toBe(0);
-  expect(meet('rock', jump).stumbles).toBe(0);
-  expect(meet('branch', { ...NO_INPUT, b: true }).stumbles).toBe(0);
+  expect(meet('puddle', jump).mistakes).toBe(0);
+  expect(meet('rock', jump).mistakes).toBe(0);
+  expect(meet('branch', { ...NO_INPUT, b: true }).mistakes).toBe(0);
 });
 
-test('after a stumble the chariot comes close but never overtakes', () => {
+test('after a stumble the chariot comes close, after the third one the game is lost', () => {
   const run = new Run(logic, 'schwer', 1);
   run.state.story = null;
-  while (!run.state.done) {
+  while (!run.finished) {
     run.step(NO_INPUT, 1 / 60);
     expect(run.state.chariot).toBeGreaterThanOrEqual(90);
   }
-  expect(run.state.stumbles).toBeGreaterThan(20);
-  expect(run.state.stars).toBe(1);
+  expect(run.state).toMatchObject({ lost: true, done: false, mistakes: 3 });
 });
 
 test('a jump pressed just before landing still counts', () => {
@@ -45,5 +44,5 @@ test('one mistake does not lead to the next', () => {
   run.state.nextObstacle = 99;
   run.state.obstacles = [60, 160].map((away) => ({ x: RUNNER_X + away, kind: 'rock', passed: false }));
   for (let i = 0; i < 50; i++) run.step(NO_INPUT, 1 / 60);
-  expect(run.state.stumbles).toBe(1);
+  expect(run.state.mistakes).toBe(1);
 });

@@ -1,4 +1,4 @@
-import { clamp, emit, tell, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, mistake, tell, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export const LAPS = 13;
@@ -123,6 +123,7 @@ function march(state: JerichoState, input: Parameters<typeof logic.step>[1], pus
     emit(state, { sound: perfect ? 'collect' : 'step', type: perfect ? 'perfect' : 'good' });
   } else if (near?.kind === 'quiet' && input.aHit) {
     judge(state, near, false);
+    mistake(state);
     emit(state, { sound: 'no', type: 'stumble' });
   }
   for (const sign of signs) {
@@ -164,6 +165,7 @@ function endLap(state: JerichoState) {
 function tooEarly(state: JerichoState) {
   state.score = Math.max(0, state.score - settings.earlyCosts);
   state.count++;
+  mistake(state);
   emit(state, { sound: 'no', type: 'early', text: `-${settings.earlyCosts}`, x: 130, y: 280 });
 }
 

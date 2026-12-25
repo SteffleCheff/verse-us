@@ -1,6 +1,6 @@
 {
   "id": "oil",
-  "number": 14,
+  "number": 16,
   "difficulty": "leicht",
   "status": "playable",
   "origin": "idea",
@@ -10,8 +10,14 @@
   "artChecked": false,
   "music": "calm",
   "facts": [
-    { "textKey": "fact.jars", "scripture": "2 Kings 4:6" },
-    { "textKey": "fact.debt", "scripture": "2 Kings 4:7" }
+    {
+      "textKey": "fact.jars",
+      "scripture": "2 Kings 4:6"
+    },
+    {
+      "textKey": "fact.debt",
+      "scripture": "2 Kings 4:7"
+    }
   ],
   "inventedForGameplay": [
     "Acht Gefäße in drei Größen",

@@ -1,7 +1,7 @@
 {
   "id": "nehemia",
-  "number": 9,
-  "difficulty": "mittel",
+  "number": 13,
+  "difficulty": "schwer",
   "status": "playable",
   "forTwo": true,
   "origin": "plan",
@@ -28,6 +28,7 @@
     "Dass Nehemia selbst Steine trägt",
     "Wo genau und wie oft die Feinde an die Mauer kommen",
     "Dass sechs Mauerstücke mit je vier Reihen fehlen",
-    "Die Punkte"
+    "Die Punkte",
+    "Dass man nach drei Fehlern verliert"
   ]
 }

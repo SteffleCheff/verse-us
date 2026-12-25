@@ -20,5 +20,7 @@
   "hint.shout": "¡Ahora! ¡Mantén pulsado y grita!",
   "ending": "¡La muralla ha caído! No fue por la fuerza del grito: Jehová les dio la ciudad.",
   "fact.trust": "El pueblo hizo todo como Jehová había dicho. Entonces cayó la muralla de Jericó.",
-  "fact.gave": "Josué le dijo al pueblo que Jehová les había dado la ciudad."
+  "fact.gave": "Josué le dijo al pueblo que Jehová les había dado la ciudad.",
+  "lost.title": "¡La muralla sigue en pie!",
+  "lost": "No guardaste silencio. Josué había dicho que gritaran solo cuando él diera la señal. ¡Sigue las instrucciones de Jehová!"
 }

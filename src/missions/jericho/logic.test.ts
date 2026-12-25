@@ -23,14 +23,11 @@ test('a step counts only near its moment', () => {
   expect(run.state.hits).toBe(1);
 });
 
-test('the wall stands until the signal, also when someone shouts early', () => {
+test('whoever shouts too early three times loses, and the wall stands', () => {
   const run = start();
-  let phase = '';
-  for (let i = 0; i < 60 * 140 && phase !== 'shouting'; i++) {
-    run.step({ ...NO_INPUT, b: true, bHit: i % 60 === 0 }, 1 / 60);
-    phase = run.state.phase;
-    expect(phase).not.toBe('falling');
+  for (let i = 0; i < 3; i++) {
+    expect(run.state.lost).toBe(false);
+    run.step({ ...NO_INPUT, b: true, bHit: true }, 1 / 60);
   }
-  expect(phase).toBe('shouting');
-  expect(run.state.lap).toBe(LAPS);
+  expect(run.state).toMatchObject({ lost: true, done: false, phase: 'marching' });
 });

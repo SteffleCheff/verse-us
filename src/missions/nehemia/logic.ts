@@ -1,4 +1,4 @@
-import { clamp, emit, nearest, tell, waitPoints, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, mistake, nearest, tell, waitPoints, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export const CARTS = [70, 890];
@@ -47,7 +47,13 @@ export const logic: Logic<NehemiaState> = {
     nehemiah.moving = input.x !== 0;
     if (input.x) nehemiah.facing = input.x;
     nehemiah.x = clamp(nehemiah.x + input.x * settings.speed * seconds, 40, 920);
-    if (enemies) enemies.waited += seconds;
+    if (enemies && !state.guard?.helped) enemies.waited += seconds;
+    if (enemies && enemies.waited > settings.comeSeconds) {
+      // Nobody came in time. They stay, and the time starts again.
+      enemies.waited = 0;
+      mistake(state);
+      emit(state, { sound: 'no', type: 'enemies', x: partX(enemies.part), y: 330, effect: 'dust' });
+    }
     if (state.guard && (state.guard.left -= seconds) <= 0) endGuard(state);
     build(state, input.aHit);
     if (state.done) return;

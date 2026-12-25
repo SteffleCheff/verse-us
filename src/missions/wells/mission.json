@@ -10,9 +10,18 @@
   "artChecked": false,
   "music": "work",
   "facts": [
-    { "textKey": "fact.names", "scripture": "Genesis 26:18" },
-    { "textKey": "fact.room", "scripture": "Genesis 26:22" },
-    { "textKey": "fact.peace", "scripture": "Genesis 26:30, 31" }
+    {
+      "textKey": "fact.names",
+      "scripture": "Genesis 26:18"
+    },
+    {
+      "textKey": "fact.room",
+      "scripture": "Genesis 26:22"
+    },
+    {
+      "textKey": "fact.peace",
+      "scripture": "Genesis 26:30, 31"
+    }
   ],
   "inventedForGameplay": [
     "Das Lauschen nach Wasser und die Tropfen",

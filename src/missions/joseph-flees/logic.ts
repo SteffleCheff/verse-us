@@ -1,4 +1,4 @@
-import { clamp, emit, tell, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, mistake, tell, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 /** Jars stand on lanes, a bench lies across the whole way, a cloth hangs across it. */
@@ -28,7 +28,6 @@ export interface FleeState extends BaseState {
   /** Seconds that he still ducks. */
   ducking: number;
   stumbling: number;
-  stumbles: number;
   corridor: number;
   things: Thing[];
   speed: number;
@@ -65,7 +64,6 @@ export const logic: Logic<FleeState> = {
       wish: 0,
       ducking: 0,
       stumbling: 0,
-      stumbles: 0,
       corridor: 0,
       things: [],
       speed: settings.speeds[0],
@@ -128,7 +126,7 @@ function meet(state: FleeState, thing: Thing, seconds: number) {
     return turn(state, thing);
   }
   if (thing.kind === 'door') {
-    state.stars = state.stumbles <= settings.threeStarsUpTo ? 3 : state.stumbles <= settings.twoStarsUpTo ? 2 : 1;
+    state.stars = state.mistakes === 0 ? 3 : state.mistakes === 1 ? 2 : 1;
     state.done = true;
     emit(state, { sound: 'success' });
     return tell(state, 'ending');
@@ -152,7 +150,7 @@ function reward(state: FleeState) {
 
 function stumble(state: FleeState) {
   state.stumbling = settings.stumbleSeconds;
-  state.stumbles++;
+  mistake(state);
   state.score = Math.max(0, state.score - settings.stumbleCosts);
   emit(state, { sound: 'retry', x: 480 + state.lane * LANE, y: GROUND, effect: 'dust', type: 'stumble' });
 }

@@ -1,6 +1,6 @@
 {
   "id": "manna",
-  "number": 15,
+  "number": 19,
   "difficulty": "mittel",
   "status": "playable",
   "origin": "idea",
@@ -10,9 +10,18 @@
   "artChecked": false,
   "music": "work",
   "facts": [
-    { "textKey": "fact.taste", "scripture": "Exodus 16:31" },
-    { "textKey": "fact.enough", "scripture": "Exodus 16:18" },
-    { "textKey": "fact.rest", "scripture": "Exodus 16:22, 26" }
+    {
+      "textKey": "fact.taste",
+      "scripture": "Exodus 16:31"
+    },
+    {
+      "textKey": "fact.enough",
+      "scripture": "Exodus 16:18"
+    },
+    {
+      "textKey": "fact.rest",
+      "scripture": "Exodus 16:22, 26"
+    }
   ],
   "inventedForGameplay": [
     "Das Kind und seine Familie",

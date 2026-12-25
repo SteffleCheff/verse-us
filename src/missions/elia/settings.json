@@ -1,14 +1,20 @@
 {
   "stageSeconds": 24,
   "restSeconds": 3.5,
-  "speeds": [330, 400, 470],
-  "gaps": [1.9, 1.55, 1.3],
+  "speeds": [
+    330,
+    400,
+    470
+  ],
+  "gaps": [
+    1.9,
+    1.55,
+    1.3
+  ],
   "jumpSpeed": 640,
   "gravity": 1650,
   "stumbleSeconds": 0.9,
   "wishSeconds": 0.2,
   "points": 10,
-  "stumbleCosts": 5,
-  "threeStarsUpTo": 3,
-  "twoStarsUpTo": 14
+  "stumbleCosts": 5
 }

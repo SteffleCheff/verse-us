@@ -34,6 +34,16 @@ test('enemies go away only when the horn calls everybody to the right place', ()
   expect(run.state.enemies).toBeNull();
 });
 
+test('the game is lost when nobody comes three times', () => {
+  const run = start();
+  run.state.enemies = { part: 0, waited: 0 };
+  run.state.nehemiah.x = partX(5);
+  for (let i = 0; i < settings.comeSeconds * 25; i++) run.step(NO_INPUT, 0.1);
+  expect(run.state).toMatchObject({ mistakes: 2, lost: false });
+  for (let i = 0; i < settings.comeSeconds * 10; i++) run.step(NO_INPUT, 0.1);
+  expect(run.state).toMatchObject({ mistakes: 3, lost: true, done: false });
+});
+
 test('the wall is finished on day 52', () => {
   const run = start();
   run.state.wall = [3, 4, 4, 4, 4, 4];

@@ -1,6 +1,6 @@
 {
   "id": "bread",
-  "number": 17,
+  "number": 5,
   "difficulty": "leicht",
   "status": "playable",
   "origin": "idea",
@@ -10,9 +10,18 @@
   "artChecked": false,
   "music": "calm",
   "facts": [
-    { "textKey": "fact.boy", "scripture": "John 6:9" },
-    { "textKey": "fact.baskets", "scripture": "Mark 6:42, 43" },
-    { "textKey": "fact.waste", "scripture": "John 6:12" }
+    {
+      "textKey": "fact.boy",
+      "scripture": "John 6:9"
+    },
+    {
+      "textKey": "fact.baskets",
+      "scripture": "Mark 6:42, 43"
+    },
+    {
+      "textKey": "fact.waste",
+      "scripture": "John 6:12"
+    }
   ],
   "inventedForGameplay": [
     "Acht Gruppen, die sich Brot oder Fisch wünschen",

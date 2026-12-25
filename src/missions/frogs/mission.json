@@ -1,6 +1,6 @@
 {
   "id": "frogs",
-  "number": 3,
+  "number": 10,
   "difficulty": "mittel",
   "status": "playable",
   "forTwo": true,

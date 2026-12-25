@@ -1,4 +1,4 @@
-import { clamp, emit, tell, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, emit, mistake, tell, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
 export type Kind = 'puddle' | 'rock' | 'branch';
@@ -17,7 +17,6 @@ export interface EliaState extends BaseState {
   wish: number;
   ducking: boolean;
   stumbling: number;
-  stumbles: number;
   obstacles: Obstacle[];
   nextObstacle: number;
   stage: number;
@@ -45,7 +44,6 @@ export const logic: Logic<EliaState> = {
       wish: 0,
       ducking: false,
       stumbling: 0,
-      stumbles: 0,
       obstacles: [],
       nextObstacle: 1.4,
       stage: 0,
@@ -106,7 +104,7 @@ function moveObstacles(state: EliaState, seconds: number) {
     else if (touching && !safe) {
       obstacle.passed = true;
       state.stumbling = settings.stumbleSeconds;
-      state.stumbles++;
+      mistake(state);
       state.score = Math.max(0, state.score - settings.stumbleCosts);
       emit(state, { sound: obstacle.kind === 'puddle' ? 'splash' : 'retry', x: RUNNER_X, y: 410, effect: obstacle.kind === 'puddle' ? 'splash' : 'dust', type: 'stumble' });
     } else if (obstacle.x < RUNNER_X - WIDTH[obstacle.kind]) {
@@ -134,7 +132,7 @@ function nextStage(state: EliaState, seconds: number) {
   if (state.stageTime < settings.stageSeconds) return;
   state.stageTime = 0;
   if (state.stage === settings.speeds.length - 1) {
-    state.stars = state.stumbles <= settings.threeStarsUpTo ? 3 : state.stumbles <= settings.twoStarsUpTo ? 2 : 1;
+    state.stars = state.mistakes === 0 ? 3 : state.mistakes === 1 ? 2 : 1;
     state.done = true;
     emit(state, { sound: 'success', type: 'arrived' });
     tell(state, 'ending', 9);

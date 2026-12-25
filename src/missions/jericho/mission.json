@@ -1,6 +1,6 @@
 {
   "id": "jericho",
-  "number": 4,
+  "number": 11,
   "difficulty": "schwer",
   "status": "playable",
   "forTwo": true,
@@ -24,6 +24,7 @@
     "Die Zeichen im Takt",
     "Kurze Runden statt eines ganzen Weges",
     "Der Mann, der im Zug mitgeht",
-    "Der lange Moment vor dem Zeichen"
+    "Der lange Moment vor dem Zeichen",
+    "Dass man nach drei Fehlern verliert"
   ]
 }

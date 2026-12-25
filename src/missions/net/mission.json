@@ -1,6 +1,6 @@
 {
   "id": "net",
-  "number": 16,
+  "number": 9,
   "difficulty": "mittel",
   "status": "playable",
   "forTwo": true,
@@ -11,9 +11,18 @@
   "artChecked": false,
   "music": "work",
   "facts": [
-    { "textKey": "fact.count", "scripture": "John 21:11" },
-    { "textKey": "fact.breakfast", "scripture": "John 21:9, 12" },
-    { "textKey": "fact.peter", "scripture": "John 21:7" }
+    {
+      "textKey": "fact.count",
+      "scripture": "John 21:11"
+    },
+    {
+      "textKey": "fact.breakfast",
+      "scripture": "John 21:9, 12"
+    },
+    {
+      "textKey": "fact.peter",
+      "scripture": "John 21:7"
+    }
   ],
   "inventedForGameplay": [
     "Der Fischschwarm, den man im Wasser sieht",

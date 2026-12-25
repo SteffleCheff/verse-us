@@ -21,6 +21,9 @@ export interface BaseState {
   score: number;
   stars: 1 | 2 | 3;
   done: boolean;
+  /** Mistakes in a hard game. After three of them it is lost, and "lost" in the texts says what really happened. */
+  mistakes: number;
+  lost: boolean;
   /** A text box that stops the game until A is pressed or the time is over. */
   story: { key: string; left: number } | null;
   /** A small line of help at the top of the screen. */
@@ -67,6 +70,13 @@ export function tell(state: BaseState, key: string, seconds = 12) {
   state.story = { key, left: seconds };
 }
 
+/** Three mistakes end a hard game. */
+export const MISTAKES = 3;
+export function mistake(state: BaseState) {
+  state.mistakes++;
+  state.lost = state.mistakes >= MISTAKES;
+}
+
 export function emit(state: BaseState, event: GameEvent) {
   state.events.push(event);
 }
@@ -88,14 +98,14 @@ export class Run<State extends BaseState> {
     readonly demo = false,
   ) {
     this.state = logic.create(
-      { time: 0, idle: 0, help: false, score: 0, stars: 1, done: false, story: null, hint: null, events: [], random: seededRandom(seed) },
+      { time: 0, idle: 0, help: false, score: 0, stars: 1, done: false, mistakes: 0, lost: false, story: null, hint: null, events: [], random: seededRandom(seed) },
       demo,
     );
     if (demo) this.state.story = null;
   }
 
   get finished() {
-    return this.state.done && !this.state.story;
+    return (this.state.done || this.state.lost) && !this.state.story;
   }
 
   /** The bar never goes back. */
@@ -123,7 +133,7 @@ export class Run<State extends BaseState> {
       }
       return;
     }
-    if (state.done) return;
+    if (state.done || state.lost) return;
     state.time += seconds;
     state.idle += seconds;
     state.help = state.idle > HELP_AFTER[this.difficulty];
