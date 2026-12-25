@@ -1,35 +1,35 @@
-# Mitmachen
+# Contributing
 
-Damit neue Spiele zu Verse Us passen und in der Bibel stimmen, gelten für jede Änderung diese Regeln.
+These rules apply to every change, so that new games fit Verse Us and agree with the Bible.
 
-## Anfangen
+## Getting started
 
-1. Das Spiel starten: siehe [README](README.md#starten).
-2. Einen eigenen Branch anlegen, zum Beispiel `git switch -c jona`.
-3. Ein neues Spiel anlegen: `npm run new-mission -- 22 jona`. Es liegt danach in `src/missions/jona`. Die Nummer muss frei sein. Wie es weitergeht, steht in [Ein neues Spiel bauen](docs/NEUE-MISSION.md).
+1. Start the game: see the [README](README.md#getting-started).
+2. Create your own branch, for example `git switch -c jona`.
+3. Create a new game: `npm run new-mission -- 22 jona`. You find it in `src/missions/jona`. The number must be free. The next steps are in [Building a new game](docs/NEUE-MISSION.md) (in German).
 
-## Fakten
+## Facts
 
-- Nur aus der Neuen-Welt-Übersetzung (Studienbibel), von jw.org oder wol.jw.org. Die Quelle steht im Pull Request.
-- Eigene, einfache Sätze schreiben. Keine Texte, Bilder oder Musik von dort kopieren.
-- Was für das Spiel erfunden ist, steht in `mission.json` unter `inventedForGameplay`.
+- Only from the New World Translation (Study Edition), jw.org or wol.jw.org. Name the source in the pull request.
+- Write your own simple sentences. Do not copy texts, pictures or music from there.
+- List everything that is invented for the game in `mission.json` under `inventedForGameplay`.
 
-## Spiele
+## Games
 
-- Ein Stick und zwei Knöpfe reichen.
-- Man erkennt die Geschichte sofort: am Titel, am Bild und am ersten Text.
-- Das Spielen selbst zeigt etwas aus der Geschichte. Die Kinder lernen dabei etwas.
-- Jedes Spiel geht zu Ende, auch wenn niemand mehr spielt.
+- One stick and two buttons are enough.
+- The story is easy to recognize: from the title, the picture and the first text.
+- Playing shows something from the story itself. The children learn something from it.
+- Every game comes to an end, even when nobody is playing any more.
 
-## Stil
+## Style
 
-- Alle Bilder sind so einfach und grob wie die kleinen Menschen im Spiel: wenige Farben, keine feinen Schatten. Mehr dazu in [Bilder](docs/BILDER.md) und [Stil](docs/STYLE.md).
-- Alle Texte gibt es in fünf Sprachen: Deutsch, Englisch, Italienisch, Spanisch und Russisch.
-- Fremde Bilder, Schriften und Töne nur mit passender Lizenz. Sie kommen in die [Credits](CREDITS.md).
+- All pictures are as simple and rough as the small people in the game: few colours, no fine shading. More about this in [Pictures](docs/BILDER.md) and [Style](docs/STYLE.md) (both in German).
+- All texts exist in five languages: German, English, Italian, Spanish and Russian.
+- Use pictures, fonts and sounds made by others only with a suitable licence. List them in the [credits](CREDITS.md).
 
-## Pull Requests
+## Pull requests
 
-1. Ein Spiel oder eine Korrektur je Pull Request.
-2. Vorher `npm run check` ausführen. Es muss ohne Fehler durchlaufen.
-3. In der Beschreibung steht, was sich ändert, und bei Geschichten die Quelle. Ein Bild vom Spiel hilft beim Ansehen.
-4. Niemand schiebt direkt nach `main`. Jeder Pull Request braucht eine Freigabe. Nach einer weiteren Änderung ist eine neue Freigabe nötig.
+1. One game or one fix per pull request.
+2. Run `npm run check` first. It must finish without errors.
+3. Describe what changes and, for stories, name the source. A picture of the game helps the reviewer.
+4. Nobody pushes directly to `main`. Every pull request needs an approval. After another change, it needs a new approval.
