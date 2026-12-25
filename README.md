@@ -35,7 +35,7 @@ Each extra can be switched off with `false` in `src/extras/config.json`.
 | Command | What it does |
 |---|---|
 | `npm run check` | checks everything; run it before every push. Before the first time: `npx playwright install chromium` |
-| `npm run new-mission -- 14 jona` | creates a new game with a number and a name |
+| `npm run new-mission -- 22 jonah` | creates a new game with a number and a name |
 | `npm run story` | shows all texts and scriptures on one page, to compare them with the Bible |
 | `npm run voice` | lists the sentences that somebody can still record |
 | `npm run art` | shows which pictures are finished or missing |
@@ -45,9 +45,9 @@ Each extra can be switched off with `false` in `src/extras/config.json`.
 | Guide | Who it is for |
 |---|---|
 | [Rules for contributing](CONTRIBUTING.md) | everyone who wants to change something |
-| [Building a new game](docs/NEUE-MISSION.md) (in German) | anyone who wants to make a game, or change or check texts |
-| [Pictures](docs/BILDER.md) (in German) | anyone who wants to paint or replace a picture |
-| [What Verse Us looks like](docs/STYLE.md) (in German) | colours, fonts and style |
-| [In an arcade cabinet](docs/CABINET.md) (in German) | anyone who builds a cabinet |
+| [Building a new game](docs/NEW-GAME.md) | anyone who wants to make a game, or change or check texts |
+| [Pictures](docs/PICTURES.md) | anyone who wants to paint or replace a picture |
+| [What Verse Us looks like](docs/STYLE.md) | colours, fonts and style |
+| [In an arcade cabinet](docs/CABINET.md) | anyone who builds a cabinet |
 
 Each game has its own folder in `src/missions`. Until somebody has compared the story with the Bible, the screen shows "Draft".
