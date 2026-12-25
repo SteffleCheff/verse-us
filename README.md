@@ -1,53 +1,53 @@
 # Verse Us
 
-Ein Pixel-Art-Spiel mit kleinen Bibel-Abenteuern für Kinder. Alles lässt sich mit einem Stick und zwei Knöpfen spielen.
+A pixel art game with small Bible adventures for children. Everything can be played with one stick and two buttons.
 
-## Starten
+## Getting started
 
-1. [Node.js](https://nodejs.org) installieren (Version 22.18 oder neuer).
-2. In diesem Ordner: `npm install`
-3. `npm run dev` und die angezeigte Adresse im Browser öffnen.
+1. Install [Node.js](https://nodejs.org) (version 22.18 or newer).
+2. In this folder: `npm install`
+3. Run `npm run dev` and open the address it shows in your browser.
 
-| Aktion | Tastatur | Gamepad |
+| Action | Keyboard | Gamepad |
 |---|---|---|
-| Stick | Pfeiltasten oder WASD | Steuerkreuz oder linker Stick |
-| A | Leertaste oder Enter | Knopf 0 |
-| B | X oder Rücktaste | Knopf 1 |
-| Pause | P, oder A und B 1,5 Sekunden halten | Start |
+| Stick | arrow keys or WASD | D-pad or left stick |
+| A | Space or Enter | button 0 |
+| B | X or Backspace | button 1 |
+| Pause | P, or hold A and B for 1.5 seconds | Start |
 
 ## Extras
 
-| Extra | Wie es geht |
+| Extra | How it works |
 |---|---|
-| Menü für Helfer | auf dem Titelbild A und B 5 Sekunden halten: Lautstärke, Sprache, welche Spiele zu sehen sind, größere Schrift, langsamer spielen, Bestenliste löschen |
-| Bestenliste | nach jedem Spiel. Das Kind wählt ein Tier statt eines Namens und sieht seinen Platz. In der Übersicht den Stick nach oben |
-| Zu zweit | in der Vorführung den Stick nach unten: Ein Kind hat den Stick, das andere die Knöpfe. Bei den Spielen, in denen beide immer etwas zu tun haben (`"forTwo": true` in `mission.json`) |
-| Vorführungen | wenn auf dem Titelbild 25 Sekunden niemand drückt, zeigt sich irgendein Spiel. Nach einer Minute ohne Eingabe geht jeder Bildschirm zurück zum Titel |
-| Karte | nach „Wusstest du?“ zeigt eine Karte, wo die Geschichte war. Ist die genaue Stelle nicht bekannt, steht das dabei. Geschichten ohne bekannten Ort haben keine Karte. Orte: `src/extras/map/places.json` |
-| Jubel | nach einem Spiel kommen seine Figuren zu den Sternen und freuen sich mit |
-| Parade | wenn auf dem Titelbild niemand drückt, laufen nach 6 Sekunden Figuren aus den Spielen vorbei |
-| Tageszeit | die Landschaft hinter Titel und Übersicht folgt der Uhr des Computers: Morgen, Tag, Abend und Nacht |
+| Menu for helpers | hold A and B for 5 seconds on the title screen: volume, language, which games are shown, larger text, slower play, clear the high scores |
+| High scores | after every game. The child picks an animal instead of a name and sees its place. In the overview, push the stick up |
+| For two | push the stick down in the demo: one child has the stick, the other the buttons. For the games in which both always have something to do (`"forTwo": true` in `mission.json`) |
+| Demos | when nobody presses anything on the title screen for 25 seconds, one of the games shows itself. After a minute without input, every screen goes back to the title |
+| Map | after "Did you know?", a map shows where the story happened. If the exact place is not known, the map says so. Stories without a known place have no map. Places: `src/extras/map/places.json` |
+| Cheer | after a game, its figures come to the stars and celebrate too |
+| Parade | when nobody presses anything on the title screen, figures from the games walk past after 6 seconds |
+| Time of day | the landscape behind the title and the overview follows the computer's clock: morning, day, evening and night |
 
-Jedes Extra lässt sich in `src/extras/config.json` mit `false` ausschalten.
+Each extra can be switched off with `false` in `src/extras/config.json`.
 
-## Mitmachen
+## Contributing
 
-| Befehl | Was er tut |
+| Command | What it does |
 |---|---|
-| `npm run check` | prüft alles; vor jedem Hochladen ausführen. Beim ersten Mal vorher: `npx playwright install chromium` |
-| `npm run new-mission -- 14 jona` | legt ein neues Spiel mit Nummer und Name an |
-| `npm run story` | zeigt alle Texte und Bibelstellen auf einer Seite, zum Vergleichen mit der Bibel |
-| `npm run voice` | listet die Sätze auf, die noch jemand einsprechen kann |
-| `npm run art` | zeigt, welche Bilder fertig sind oder fehlen |
-| `npm run paint` | malt die eigenen Bilder neu |
-| `npm run build` | macht die Version für Browser oder Automat, im Ordner `dist` |
+| `npm run check` | checks everything; run it before every push. Before the first time: `npx playwright install chromium` |
+| `npm run new-mission -- 14 jona` | creates a new game with a number and a name |
+| `npm run story` | shows all texts and scriptures on one page, to compare them with the Bible |
+| `npm run voice` | lists the sentences that somebody can still record |
+| `npm run art` | shows which pictures are finished or missing |
+| `npm run paint` | paints our own pictures again |
+| `npm run build` | makes the version for a browser or an arcade cabinet, in the folder `dist` |
 
-| Anleitung | Für wen |
+| Guide | Who it is for |
 |---|---|
-| [Regeln zum Mitmachen](CONTRIBUTING.md) | alle, die etwas ändern wollen |
-| [Ein neues Spiel bauen](docs/NEUE-MISSION.md) | wer ein Spiel machen, Texte ändern oder prüfen will |
-| [Bilder](docs/BILDER.md) | wer ein Bild malen oder ersetzen will |
-| [So sieht Verse Us aus](docs/STYLE.md) | Farben, Schrift und Stil |
-| [Im Spielautomaten](docs/CABINET.md) | wer einen Automaten baut |
+| [Rules for contributing](CONTRIBUTING.md) | everyone who wants to change something |
+| [Building a new game](docs/NEUE-MISSION.md) (in German) | anyone who wants to make a game, or change or check texts |
+| [Pictures](docs/BILDER.md) (in German) | anyone who wants to paint or replace a picture |
+| [What Verse Us looks like](docs/STYLE.md) (in German) | colours, fonts and style |
+| [In an arcade cabinet](docs/CABINET.md) (in German) | anyone who builds a cabinet |
 
-Jedes Spiel liegt in einem eigenen Ordner unter `src/missions`. Solange niemand die Geschichte mit der Bibel verglichen hat, steht „Entwurf“ auf dem Bildschirm.
+Each game has its own folder in `src/missions`. Until somebody has compared the story with the Bible, the screen shows "Draft".
