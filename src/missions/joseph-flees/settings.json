@@ -1,0 +1,20 @@
+{
+  "corridors": 8,
+  "thingsPerCorridor": 4,
+  "speeds": [430, 590],
+  "gapSeconds": [1.55, 1.15],
+  "firstSeconds": 1.5,
+  "jumpSpeed": 520,
+  "gravity": 1500,
+  "neededHeight": 16,
+  "duckSeconds": 0.5,
+  "wishSeconds": 0.2,
+  "laneSeconds": 0.14,
+  "cornerSeconds": 1.2,
+  "stumbleSeconds": 0.8,
+  "points": 10,
+  "lightPoints": 5,
+  "stumbleCosts": 5,
+  "threeStarsUpTo": 3,
+  "twoStarsUpTo": 14
+}

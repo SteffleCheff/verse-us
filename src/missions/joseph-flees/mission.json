@@ -1,0 +1,24 @@
+{
+  "id": "joseph-flees",
+  "number": 21,
+  "difficulty": "schwer",
+  "status": "playable",
+  "forTwo": true,
+  "origin": "idea",
+  "scripture": "Genesis 39",
+  "storyChecked": false,
+  "artStatus": "drawn",
+  "artChecked": false,
+  "music": "run",
+  "facts": [
+    { "textKey": "fact.why", "scripture": "Genesis 39:9" },
+    { "textKey": "fact.garment", "scripture": "Genesis 39:12" },
+    { "textKey": "fact.prison", "scripture": "Genesis 39:20, 21" }
+  ],
+  "inventedForGameplay": [
+    "Die Gänge und Ecken im Haus und wie es aussieht",
+    "Krüge, Bänke und Tücher im Weg",
+    "Das Sonnenlicht, das den Weg zeigt",
+    "Das Stolpern und die Punkte"
+  ]
+}
