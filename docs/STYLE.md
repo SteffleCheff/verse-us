@@ -1,46 +1,46 @@
-# So sieht Verse Us aus
+# What Verse Us looks like
 
-## Pixel
+## Pixels
 
-- Man sieht die Pixel. In einem Bild sind alle gleich groß.
-- Menschen und Tiere haben eine dunkle Linie außen herum. Die Landschaft hat weichere Ränder.
-- Licht und Schatten bestehen aus drei oder vier festen Stufen für jede Farbe. Sie liegen in kleinen Flecken entlang der Falten. Keine weichen Verläufe, kein glänzender 3D-Look, keine glatten Flächen wie im Comic.
-- Das Licht kommt von links oben.
-- Tiefe entsteht durch Schichten: vorne eine große Figur, dahinter die Landschaft, weit hinten blasse Hügel.
+- You can see the pixels. Within a picture they all have the same size.
+- People and animals have a dark outline. The landscape has softer edges.
+- Light and shadow use three or four fixed steps for each colour. They lie in small patches along the folds. No soft gradients, no shiny 3D look, no smooth areas as in a comic.
+- The light comes from the top left.
+- Layers create depth: a large figure in front, the landscape behind it, pale hills far away.
 
-## Menschen und Tiere
+## People and animals
 
-- Natürliche Größen, kleine ruhige Augen, freundliche Gesichter.
-- Schlichte, anständige Kleidung aus der Zeit der Bibel: einfache Gewänder, Gürtel, Kopftücher, Sandalen. Israelitische Männer haben einen Bart.
-- Tiere sehen lieb aus: runde dunkle Augen, sanfter Mund.
-- Keine Kreuze, keine Heiligenscheine, keine Flügel, kein Blut.
+- Natural sizes, small calm eyes, friendly faces.
+- Plain, modest clothes from Bible times: simple robes, belts, headscarves, sandals. Israelite men have a beard.
+- Animals look gentle: round dark eyes, a soft mouth.
+- No crosses, no halos, no wings, no blood.
 
-## Farben
+## Colours
 
-Von dunkel nach hell. Alle stehen in `tools/paint/canvas.ts`, die Farben der Tafeln und Knöpfe in `src/core/palette.ts`.
+From dark to light. All of them are in `tools/paint/canvas.ts`. The colours of the panels and buttons are in `src/core/palette.ts`.
 
-| Für | Farben |
+| For | Colours |
 |---|---|
-| Linie | `#160906` `#1C121C` |
-| Haut | `#58220E` `#825640` `#F39453` `#ECBF85` |
-| Blauer Stoff | `#06205A` `#093277` `#255BA8` `#4C86D0` |
-| Leinen | `#7E6C69` `#C4A89B` `#E9E6DC` `#FBF9F2` |
-| Holz, Leder | `#33150A` `#68341B` `#975129` `#BB6D35` `#DCAE7E` |
-| Gerste | `#693B20` `#D28216` `#FBBD28` `#FCDA4F` `#FAE881` |
-| Stein | `#3B3C58` `#655C75` `#B8896F` `#F6C38D` `#F8DDAE` |
-| Himmel, Wasser | `#0149A9` `#0C7DE5` `#57B9F2` `#ABD0F9` |
+| Outline | `#160906` `#1C121C` |
+| Skin | `#58220E` `#825640` `#F39453` `#ECBF85` |
+| Blue cloth | `#06205A` `#093277` `#255BA8` `#4C86D0` |
+| Linen | `#7E6C69` `#C4A89B` `#E9E6DC` `#FBF9F2` |
+| Wood, leather | `#33150A` `#68341B` `#975129` `#BB6D35` `#DCAE7E` |
+| Barley | `#693B20` `#D28216` `#FBBD28` `#FCDA4F` `#FAE881` |
+| Stone | `#3B3C58` `#655C75` `#B8896F` `#F6C38D` `#F8DDAE` |
+| Sky, water | `#0149A9` `#0C7DE5` `#57B9F2` `#ABD0F9` |
 
-## Schrift
+## Fonts
 
-| Wofür | Schrift | Größe |
+| For | Font | Size |
 |---|---|---|
-| Namen | Jersey 20 | 34 |
+| Names | Jersey 20 | 34 |
 | Text | Jersey 15 | 27 |
-| kleine Hinweise | Jersey 10 | 19 |
-| alles auf Russisch | Tiny5 | 34 und 27 |
+| small hints | Jersey 10 | 19 |
+| everything in Russian | Tiny5 | 34 and 27 |
 
-## Für alle gut zu sehen
+## Easy to see for everyone
 
-- Farbe ist nie das einzige Zeichen. Dazu kommt immer eine Form oder ein Bild.
-- Nichts blinkt schnell.
-- A ist immer rot und rund, B immer gelb und rund, wie am Automaten.
+- Colour is never the only sign. There is always a shape or a picture as well.
+- Nothing flashes quickly.
+- A is always red and round, B is always yellow and round, as on the cabinet.

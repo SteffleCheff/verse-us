@@ -1,7 +1,7 @@
 {
   "id": "bread",
   "number": 17,
-  "difficulty": "leicht",
+  "difficulty": "easy",
   "status": "playable",
   "origin": "idea",
   "scripture": "Mark 6",
@@ -15,10 +15,10 @@
     { "textKey": "fact.waste", "scripture": "John 6:12" }
   ],
   "inventedForGameplay": [
-    "Acht Gruppen, die sich Brot oder Fisch wünschen",
-    "Der Platz mit den Körben",
-    "Das Rufen",
-    "Wo die zwölf Körbe stehen",
-    "Die Punkte"
+    "Eight groups that ask for bread or fish",
+    "The place with the baskets",
+    "The calling",
+    "Where the twelve baskets stand",
+    "The points"
   ]
 }

@@ -1,7 +1,7 @@
 {
-  "id": "elia",
+  "id": "elijah",
   "number": 8,
-  "difficulty": "schwer",
+  "difficulty": "hard",
   "status": "playable",
   "origin": "plan",
   "scripture": "1 Kings 18",
@@ -20,9 +20,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Pfützen, Steine und Äste",
-    "Das Stolpern",
-    "Die drei Abschnitte und die Punkte",
-    "Wie nah der Wagen ist"
+    "Puddles, stones and branches",
+    "The stumbling",
+    "The three stages and the points",
+    "How close the chariot is"
   ]
 }

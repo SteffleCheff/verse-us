@@ -1,7 +1,7 @@
 {
   "id": "gideon",
   "number": 5,
-  "difficulty": "mittel",
+  "difficulty": "medium",
   "status": "playable",
   "origin": "plan",
   "scripture": "Judges 7",
@@ -20,9 +20,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Gideon geht zu jedem Mann hin und entscheidet",
-    "Es sind nur 10 Männer zu sehen",
-    "Das Zögern beim Trinken",
-    "Die Punkte"
+    "Gideon goes to each man and decides",
+    "Only 10 men are shown",
+    "The hesitation while drinking",
+    "The points"
   ]
 }

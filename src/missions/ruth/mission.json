@@ -1,7 +1,7 @@
 {
   "id": "ruth",
   "number": 6,
-  "difficulty": "leicht",
+  "difficulty": "easy",
   "status": "playable",
   "origin": "plan",
   "scripture": "Ruth 2",
@@ -20,9 +20,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Schnellere Schritte nach dem Trinken",
-    "Die Punkte und die Zahl der Ähren",
-    "Die Wege der Erntearbeiter",
-    "Der Korb"
+    "Faster steps after drinking",
+    "The points and the number of ears of grain",
+    "The paths of the harvesters",
+    "The basket"
   ]
 }

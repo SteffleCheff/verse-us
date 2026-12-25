@@ -1,9 +1,9 @@
 // Lists all sentences to record: npm run voice
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { missions, texts } from './missions.ts';
 
 const spoken = (key: string) => key === 'how' || key === 'intro' || key === 'ending' || key === 'extra' || /^(story|fact)\./.test(key);
-const lines = ['# Sprechtexte', '', 'Jeden Satz als MP3 unter dem angegebenen Namen speichern.', ''];
+const lines = ['# Sentences to record', '', 'Save each sentence as an MP3 file with the name shown.', ''];
 let missing = 0;
 for (const mission of missions.filter((one) => one.status === 'playable')) {
   const german = texts(mission.folder, 'de');
@@ -15,6 +15,5 @@ for (const mission of missions.filter((one) => one.status === 'playable')) {
   }
   lines.push('');
 }
-mkdirSync('_handoff', { recursive: true });
-writeFileSync('_handoff/SPRECHTEXTE.md', lines.join('\n'));
-console.log(`_handoff/SPRECHTEXTE.md ist geschrieben. Es fehlen ${missing} Aufnahmen.`);
+writeFileSync('voice-lines.md', lines.join('\n'));
+console.log(`voice-lines.md is written. ${missing} recordings are missing.`);

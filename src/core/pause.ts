@@ -59,7 +59,7 @@ export class Pause {
   }
 
   private voiceOn() {
-    return saved.voice ?? missionById(saved.lastMission)?.difficulty === 'leicht';
+    return saved.voice ?? missionById(saved.lastMission)?.difficulty === 'easy';
   }
 
   private show() {

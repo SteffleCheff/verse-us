@@ -4,7 +4,7 @@ import { NO_INPUT } from '../../core/input.ts';
 import { logic } from './logic.ts';
 
 function answer(rightly: boolean) {
-  const run = new Run(logic, 'mittel', 4);
+  const run = new Run(logic, 'medium', 4);
   run.state.story = null;
   while (!run.state.done) {
     const { man, gideon } = run.state;

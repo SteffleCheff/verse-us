@@ -5,8 +5,8 @@ These rules apply to every change, so that new games fit Verse Us and agree with
 ## Getting started
 
 1. Start the game: see the [README](README.md#getting-started).
-2. Create your own branch, for example `git switch -c jona`.
-3. Create a new game: `npm run new-mission -- 22 jona`. You find it in `src/missions/jona`. The number must be free. The next steps are in [Building a new game](docs/NEUE-MISSION.md) (in German).
+2. Create your own branch, for example `git switch -c jonah`.
+3. Create a new game: `npm run new-mission -- 22 jonah`. You find it in `src/missions/jonah`. The number must be free. The next steps are in [Building a new game](docs/NEW-GAME.md).
 
 ## Facts
 
@@ -23,7 +23,7 @@ These rules apply to every change, so that new games fit Verse Us and agree with
 
 ## Style
 
-- All pictures are as simple and rough as the small people in the game: few colours, no fine shading. More about this in [Pictures](docs/BILDER.md) and [Style](docs/STYLE.md) (both in German).
+- All pictures are as simple and rough as the small people in the game: few colours, no fine shading. More about this in [Pictures](docs/PICTURES.md) and [Style](docs/STYLE.md).
 - All texts exist in five languages: German, English, Italian, Spanish and Russian.
 - Use pictures, fonts and sounds made by others only with a suitable licence. List them in the [credits](CREDITS.md).
 

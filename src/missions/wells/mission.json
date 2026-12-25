@@ -1,7 +1,7 @@
 {
   "id": "wells",
   "number": 18,
-  "difficulty": "schwer",
+  "difficulty": "hard",
   "status": "playable",
   "origin": "idea",
   "scripture": "Genesis 26",
@@ -15,9 +15,9 @@
     { "textKey": "fact.peace", "scripture": "Genesis 26:30, 31" }
   ],
   "inventedForGameplay": [
-    "Das Lauschen nach Wasser und die Tropfen",
-    "Wo Wasser und Felsen liegen",
-    "Wie viele Hirten kommen",
-    "Die Punkte"
+    "Listening for water, and the drops",
+    "Where the water and the rocks are",
+    "How many shepherds come",
+    "The points"
   ]
 }

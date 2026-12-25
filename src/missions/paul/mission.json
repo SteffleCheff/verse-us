@@ -1,7 +1,7 @@
 {
-  "id": "paulus",
+  "id": "paul",
   "number": 10,
-  "difficulty": "schwer",
+  "difficulty": "hard",
   "status": "playable",
   "forTwo": true,
   "origin": "plan",
@@ -21,9 +21,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Fünf Fahrten mit gleich großen Gruppen",
-    "Auf welcher Planke Paulus war",
-    "Das Lenken und Paddeln der Planken",
-    "Fässer und Balken im Wasser"
+    "Five trips with groups of the same size",
+    "Which plank Paul was on",
+    "Steering and paddling the planks",
+    "Barrels and beams in the water"
   ]
 }

@@ -1,33 +1,33 @@
-# Verse Us im Spielautomaten
+# Verse Us in an arcade cabinet
 
-Das Spiel braucht einen Bildschirm im Format 16:9, einen Stick, zwei Knöpfe und einen Computer mit Browser. Es lädt nichts aus dem Internet.
+The game needs a 16:9 screen, one stick, two buttons and a computer with a browser. It loads nothing from the internet.
 
-An einem echten Automaten hat das noch niemand ausprobiert.
+Nobody has tried it in a real cabinet yet.
 
-## Stick und Knöpfe
+## Stick and buttons
 
-Die meisten Bausätze melden sich am Computer als Gamepad oder als Tastatur. Beides geht. Welche Taste was macht, steht in `src/core/controls.json`:
+Most kits appear on the computer as a gamepad or as a keyboard. Both work. `src/core/controls.json` says which key does what:
 
-- Bei `keyboard` stehen Namen von Tasten, zum Beispiel `Space` oder `ArrowLeft`.
-- Bei `gamepad` stehen Nummern von Knöpfen. Ist der falsche Knopf belegt, tausche die Nummern bei `a` und `b`.
+- `keyboard` holds the names of keys, for example `Space` or `ArrowLeft`.
+- `gamepad` holds the numbers of buttons. If the wrong button reacts, swap the numbers of `a` and `b`.
 
-Eine eigene Pause-Taste ist nicht nötig: A und B zusammen 1,5 Sekunden halten.
+A separate pause button is not needed: hold A and B together for 1.5 seconds.
 
-## Aufbauen
+## Setting it up
 
-1. Einmal mit Internet: `npm install` und `npm run build`. Das fertige Spiel liegt danach im Ordner `dist`.
-2. Das Spiel starten: `npm run preview`. Der Befehl zeigt eine Adresse, meistens `http://localhost:4173`. Ein Doppelklick auf `dist/index.html` reicht nicht, denn der Browser braucht diesen kleinen Server.
-3. Chrome oder Chromium im Vollbild starten:
+1. Once, with internet: `npm install` and `npm run build`. The finished game is then in the folder `dist`.
+2. Start the game: `npm run preview`. The command shows an address, usually `http://localhost:4173`. A double click on `dist/index.html` is not enough, because the browser needs this small server.
+3. Start Chrome or Chromium in full screen:
 
 ```bash
 chromium --kiosk --autoplay-policy=no-user-gesture-required http://localhost:4173
 ```
 
-Schritt 2 und 3 kommen in den Autostart des Computers.
+Steps 2 and 3 belong in the autostart of the computer.
 
-## Prüfen
+## Checking
 
-- Dreht sich das Karussell in beide Richtungen, auch bei vielen schnellen Bewegungen?
-- Machen A und B das, was auf dem Bildschirm steht?
-- Hört man Musik und Geräusche? Die Lautstärke stellt man am Computer ein.
-- Sind alle vier Ränder des Bildes zu sehen?
+- Does the overview turn in both directions, also with many quick movements?
+- Do A and B do what the screen says?
+- Can you hear music and sounds? Set the volume on the computer.
+- Are all four edges of the picture visible?

@@ -1,7 +1,7 @@
 {
   "id": "net",
   "number": 16,
-  "difficulty": "mittel",
+  "difficulty": "medium",
   "status": "playable",
   "forTwo": true,
   "origin": "idea",
@@ -16,10 +16,10 @@
     { "textKey": "fact.peter", "scripture": "John 21:7" }
   ],
   "inventedForGameplay": [
-    "Der Fischschwarm, den man im Wasser sieht",
-    "Rudern und Ziehen im Takt",
-    "Die Felsen im Wasser",
-    "Dass alle zusammen beim Einholen helfen",
-    "Die Punkte"
+    "The school of fish that can be seen in the water",
+    "Rowing and pulling in rhythm",
+    "The rocks in the water",
+    "That all of them help to haul in the net",
+    "The points"
   ]
 }

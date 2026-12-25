@@ -147,7 +147,7 @@ export function drawnStick(scene: Scene, x: number, y: number) {
   return Object.assign(whole, { show });
 }
 
-/** A button with its frame, such as "B Zurück". */
+/** A button with its frame, such as "B Back". */
 export function buttonBar(scene: Scene, x: number, y: number, button: 'a' | 'b', text: string, width = 200) {
   const frame = panel(scene, 0, 0, width, 44, { cut: 8 });
   const round = roundButton(scene, -width / 2 + 28, -1, button, 13);
@@ -155,7 +155,7 @@ export function buttonBar(scene: Scene, x: number, y: number, button: 'a' | 'b',
   return scene.add.container(x, y, [frame, round, words]);
 }
 
-const SHEEP: Record<Difficulty, number> = { leicht: 1, mittel: 2, schwer: 3 };
+const SHEEP: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 
 /** One sheep for easy, two for medium, three for hard. */
 export function difficultySheep(scene: Scene, x: number, y: number, difficulty: Difficulty) {

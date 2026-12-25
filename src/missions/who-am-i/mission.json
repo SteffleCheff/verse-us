@@ -1,7 +1,7 @@
 {
   "id": "who-am-i",
   "number": 13,
-  "difficulty": "schwer",
+  "difficulty": "hard",
   "status": "playable",
   "origin": "plan",
   "scripture": "Hebrews 11",
@@ -16,9 +16,9 @@
     }
   ],
   "inventedForGameplay": [
-    "Die Straße mit den fünf Häusern",
-    "Die Sätze mit „ich“ sind Spieltexte, keine Zitate",
-    "Was die Schatten in der Hand halten",
-    "Das Kind mit der Lampe"
+    "The street with the five houses",
+    "The sentences with \"I\" are texts of the game, not quotations",
+    "What the shadows hold in their hands",
+    "The child with the lamp"
   ]
 }

@@ -12,7 +12,7 @@ test('every person has a name and three clues', () => {
 
 test('in every round exactly one house is right, and nobody is asked for twice', () => {
   for (let seed = 1; seed < 40; seed++) {
-    const { state } = new Run(logic, 'schwer', seed);
+    const { state } = new Run(logic, 'hard', seed);
     expect(new Set(state.asked).size).toBe(5);
     expect(new Set(state.houses).size).toBe(5);
     expect(state.houses).toContain(state.answer);
@@ -20,7 +20,7 @@ test('in every round exactly one house is right, and nobody is asked for twice',
 });
 
 test('fewer clues and fewer wrong doors give more points', () => {
-  const run = new Run(logic, 'schwer', 2);
+  const run = new Run(logic, 'hard', 2);
   const { state } = run;
   state.story = null;
   const wrong = state.houses.findIndex((one) => one !== state.answer);

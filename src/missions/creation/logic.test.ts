@@ -14,7 +14,7 @@ function carry(run: Run<ReturnType<typeof logic.create>>, day: number) {
 }
 
 test('only the piece that comes next makes the picture grow', () => {
-  const run = new Run(logic, 'leicht', 3);
+  const run = new Run(logic, 'easy', 3);
   run.state.story = null;
   carry(run, run.state.pieces[1].day);
   expect(run.state.growing).toBeNull();
@@ -25,7 +25,7 @@ test('only the piece that comes next makes the picture grow', () => {
 });
 
 test('two pieces to choose from at first, three from the third day on', () => {
-  const run = new Run(logic, 'leicht', 3);
+  const run = new Run(logic, 'easy', 3);
   run.state.story = null;
   for (let day = 0; day < 6; day++) {
     expect(run.state.pieces).toHaveLength(day < 2 ? 2 : 3);

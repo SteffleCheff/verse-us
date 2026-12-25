@@ -8,7 +8,7 @@ import { difficultySheep, drawPanel, label } from './ui.ts';
 
 export const PICTURE = { width: 468, height: 222 };
 
-/** The card picture, or "Bild folgt" where there is none yet. */
+/** The card picture, or a note where there is none yet. */
 export function cardPicture(scene: Phaser.Scene, x: number, y: number, mission: string, width = PICTURE.width) {
   const height = (width * PICTURE.height) / PICTURE.width;
   if (cardFrames(scene, mission)) return scene.add.sprite(x, y, `${mission}/card`, 0).setDisplaySize(width, height);
