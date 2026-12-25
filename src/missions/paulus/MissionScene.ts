@@ -50,7 +50,7 @@ export class MissionScene extends MissionView<PaulusState> {
   }
 
   get hero() {
-    return this.riders[1];
+    return this.riders[0];
   }
 
   update(seconds: number) {

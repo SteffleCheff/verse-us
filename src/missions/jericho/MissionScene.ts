@@ -20,7 +20,7 @@ export class MissionScene extends MissionView<JerichoState> {
   private column: { sprite: Sprite; x: number }[] = [];
   private ark!: Phaser.GameObjects.Image;
   private joshua!: Sprite;
-  private child!: Sprite;
+  private marcher!: Sprite;
   private friend!: Sprite;
   private arrow!: Phaser.GameObjects.Triangle;
   private ring!: Phaser.GameObjects.Arc;
@@ -53,8 +53,8 @@ export class MissionScene extends MissionView<JerichoState> {
       ...row('armed', [288, 242]),
     ];
     this.ark = add.image(396, 0, this.key('ark')).setScale(2).setOrigin(0.5, 1);
-    this.friend = this.sprite('core/woman');
-    this.child = this.sprite('core/child');
+    this.friend = this.sprite('core/harvester2');
+    this.marcher = this.sprite('core/soldier');
     this.arrow = add.triangle(0, 0, 0, 0, 20, 0, 10, 14, 0xfcda4f).setStrokeStyle(3, 0x160906).setDepth(890);
     this.bubble = bigWord(this.scene, 0, 0, this.t('hush')).setDepth(892).setAlpha(0);
 
@@ -66,7 +66,7 @@ export class MissionScene extends MissionView<JerichoState> {
   }
 
   get hero() {
-    return this.child;
+    return this.marcher;
   }
 
   update(seconds: number) {
@@ -99,8 +99,8 @@ export class MissionScene extends MissionView<JerichoState> {
 
     this.stumble = Math.max(0, this.stumble - seconds * 2.5);
     this.place(this.friend, 70, FLOOR - 4 - hop, FLOOR - 2).setFrame(this.bubble.alpha > 0 ? 10 : phase === 'shouting' && shout > 0 ? 9 : marching ? 2 + (this.step % 4) : 0);
-    this.place(this.child, 130, FLOOR + 6 - hop, FLOOR + 6).setAngle(Math.sin(this.stumble * 12) * this.stumble * 12);
-    this.child.setFrame(phase === 'shouting' && shout > 0 ? 9 : marching ? 2 + (this.step % 4) : 0);
+    this.place(this.marcher, 130, FLOOR + 6 - hop, FLOOR + 6).setAngle(Math.sin(this.stumble * 12) * this.stumble * 12);
+    this.marcher.setFrame(phase === 'shouting' && shout > 0 ? 9 : marching ? 2 + (this.step % 4) : 0);
     this.arrow.setPosition(130, FLOOR - 82 - Math.sin(this.clock * 4) * 4);
     this.bubble.setPosition(96, FLOOR - 92);
 
