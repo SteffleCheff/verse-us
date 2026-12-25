@@ -1,0 +1,32 @@
+{
+  "maps": {
+    "near": { "west": 30.7, "north": 33.6, "perLon": 70, "perLat": 82, "labels": [
+      { "name": "mediterranean", "lat": 32.4, "lon": 32.6 },
+      { "name": "galilee", "lat": 32.8, "lon": 36.55 },
+      { "name": "deadsea", "lat": 31.18, "lon": 36.15 },
+      { "name": "jerusalem", "lat": 31.78, "lon": 35.23, "town": true }
+    ] },
+    "wide": { "west": 13, "north": 42.1, "perLon": 14.5, "perLat": 17.7, "labels": [
+      { "name": "mediterranean", "lat": 34.3, "lon": 21 },
+      { "name": "jerusalem", "lat": 31.78, "lon": 35.23, "town": true }
+    ] }
+  },
+  "places": {
+    "noah": { "map": "wide", "name": "ararat", "lat": 39.7, "lon": 44.3, "scripture": "Genesis 8:4", "note": "ark", "ring": 40, "person": "noah" },
+    "moses": { "map": "wide", "name": "nile", "lat": 30.0, "lon": 31.2, "scripture": "Exodus 2:5", "note": "area", "ring": 40, "person": "sister" },
+    "frogs": { "map": "wide", "name": "egypt", "lat": 29.6, "lon": 31.0, "scripture": "Exodus 8:6", "note": "country", "ring": 60, "person": "servant" },
+    "jericho": { "map": "near", "name": "jericho", "lat": 31.87, "lon": 35.44, "scripture": "Joshua 6:1", "person": "joshua" },
+    "gideon": { "map": "near", "name": "harod", "lat": 32.55, "lon": 35.36, "scripture": "Judges 7:1", "note": "area", "ring": 24, "person": "gideon" },
+    "ruth": { "map": "near", "name": "bethlehem", "lat": 31.7, "lon": 35.2, "scripture": "Ruth 2:4", "person": "ruth" },
+    "david": { "map": "near", "name": "bethlehem", "lat": 31.7, "lon": 35.2, "scripture": "1 Samuel 17:15", "person": "david" },
+    "elia": { "map": "near", "name": "jezreel", "lat": 32.56, "lon": 35.33, "scripture": "1 Kings 18:46", "person": "elijah" },
+    "nehemia": { "map": "near", "name": "jerusalem", "lat": 31.78, "lon": 35.23, "scripture": "Nehemiah 2:17", "person": "nehemiah" },
+    "paulus": { "map": "wide", "name": "malta", "lat": 35.9, "lon": 14.4, "scripture": "Acts 28:1", "person": "paul" },
+    "manna": { "map": "wide", "name": "sin", "lat": 29.0, "lon": 33.4, "scripture": "Exodus 16:1", "note": "area", "ring": 28, "person": "woman" },
+    "net": { "map": "near", "name": "tiberias", "hides": "galilee", "lat": 32.8, "lon": 35.59, "scripture": "John 21:1", "note": "area", "ring": 32, "person": "shepherd" },
+    "bread": { "map": "near", "name": "bethsaida", "lat": 32.9, "lon": 35.64, "scripture": "Luke 9:10", "note": "area", "ring": 24, "person": "man" },
+    "wells": { "map": "near", "name": "gerar", "lat": 31.38, "lon": 34.6, "scripture": "Genesis 26:17", "note": "area", "ring": 32, "person": "harvester2" },
+    "zacchaeus": { "map": "near", "name": "jericho", "lat": 31.87, "lon": 35.44, "scripture": "Luke 19:1", "person": "man" },
+    "joseph": { "map": "wide", "name": "egypt", "lat": 29.6, "lon": 31.0, "scripture": "Genesis 41:46", "note": "country", "ring": 60, "person": "servant" }
+  }
+}

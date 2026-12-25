@@ -4,6 +4,7 @@
   "day-time": true,
   "helper": true,
   "easier": true,
+  "map": true,
   "scores": true,
   "together": true,
   "attract": true,
