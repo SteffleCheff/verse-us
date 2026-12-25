@@ -119,7 +119,7 @@ export function roundButton(scene: Scene, x: number, y: number, button: 'a' | 'b
   top.fillStyle(UI.dark).fillCircle(0, 0, radius + 1);
   top.fillStyle(color).fillCircle(0, 0, radius - 1);
   top.fillStyle(0xffffff, 0.35).fillRect(-radius / 2, -radius * 0.7, radius * 0.7, 3);
-  const letter = label(scene, 1, 0, button.toUpperCase(), radius > 18 ? 'name' : 'text', {
+  const letter = label(scene, 0, 0, button.toUpperCase(), radius > 18 ? 'name' : 'text', {
     color: button === 'a' ? '#FFFFFF' : '#3A2503',
     russian: false,
   });
