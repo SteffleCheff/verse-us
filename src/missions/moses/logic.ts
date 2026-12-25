@@ -1,164 +1,190 @@
-import { clamp, emit, tell, waitPoints, type BaseState, type Logic } from '../../core/game.ts';
+import { clamp, distance, emit, tell, walk, type BaseState, type Logic } from '../../core/game.ts';
 import settings from './settings.json';
 
-/** The palm at the start and the five places among the reeds. */
-export const PLACES = [46, 190, 340, 487, 633, 780];
-export const PATH = 216;
-export const SHORE = 378;
-export const BASKET = { x: 890, y: 474 };
-const HIDDEN = 32;
-
-export interface Watcher {
-  look: string;
+export type Kind = 'reeds' | 'person' | 'cow' | 'birds';
+/** Something that comes between the sister and the basket. */
+export interface Blocker {
+  kind: Kind;
+  number: number;
   x: number;
+  y: number;
+  goal: number;
   facing: number;
-  /** "warn" is just before the head turns to the river. */
-  mode: 'walking' | 'warn' | 'watching';
+  mode: 'coming' | 'standing' | 'leaving';
+  left: number;
 }
 
 export interface MosesState extends BaseState {
-  sister: { x: number; facing: number; moving: boolean; running: boolean; breath: number };
-  /** The furthest place she has reached. */
-  place: number;
-  /** She has looked at the basket from the place she reached last. */
-  looked: boolean;
-  /** Seconds left of a look at the basket. */
-  looking: number;
-  watchers: Watcher[];
-  /** The place she runs back to after someone has seen her. */
-  back: number | null;
+  /** Exodus 2:4-9: she watches, the basket is found, she asks, she fetches her mother and brings her. */
+  phase: 'watch' | 'found' | 'ask' | 'fetch' | 'bring';
+  sister: { x: number; y: number; facing: number; moving: boolean };
+  /** She stands on the tips of her toes and looks over the reeds. */
+  tiptoe: boolean;
+  mother: { x: number; y: number; facing: number; moving: boolean };
+  blocker: Blocker | null;
+  /** How many came so far, and seconds until the next. */
+  came: number;
+  next: number;
+  /** Seconds with the basket in sight, seconds without. */
   seen: number;
-  seenHere: boolean;
-  /** Seconds since Pharaoh's daughter came into view, or null. */
-  arrival: number | null;
+  lost: number;
+  /** Seconds since Pharaoh's daughter came. */
+  arrival: number;
 }
 
-export const isHidden = (x: number) => PLACES.some((place) => Math.abs(place - x) < HIDDEN);
+export const BASKET = { x: 480, y: 470 };
+/** Here she stands "at a distance". */
+export const FAR = 300;
+export const PRINCESS = { x: 566, y: 392 };
+export const HOME = { x: 120, y: 316 };
+const LANES: Record<Kind, number> = { reeds: 428, person: 372, cow: 376, birds: 388 };
+const KINDS: Kind[] = ['reeds', 'cow', 'person', 'birds', 'person', 'reeds', 'birds', 'cow'];
+
+/** Where her look passes at a certain height of the picture. */
+export const sightAt = (state: MosesState, y: number) => state.sister.x + ((y - FAR) / (BASKET.y - FAR)) * (BASKET.x - state.sister.x);
+
+export function blocked(state: MosesState) {
+  const { blocker, tiptoe } = state;
+  if (!blocker || (blocker.kind === 'reeds' && tiptoe)) return false;
+  if (blocker.kind === 'birds' && blocker.mode !== 'standing') return false;
+  return Math.abs(blocker.x - sightAt(state, blocker.y)) < 38;
+}
+
+function come(state: MosesState, seconds: number) {
+  const { blocker } = state;
+  if (!blocker) {
+    if ((state.next -= seconds) > 0) return;
+    const kind = KINDS[state.came % KINDS.length];
+    const goal = clamp(sightAt(state, LANES[kind]), 80, 880);
+    const facing = goal < 480 ? 1 : -1;
+    // Reeds grow where they stand: the wind bends them into the way.
+    state.blocker = { kind, number: state.came++, x: kind === 'reeds' ? goal : facing > 0 ? -60 : 1020, y: LANES[kind], goal, facing, mode: kind === 'reeds' ? 'standing' : 'coming', left: settings.standsSeconds[kind] };
+    emit(state, { sound: 'rustle' });
+    return;
+  }
+  if (blocker.mode === 'standing') {
+    if ((blocker.left -= seconds) <= 0) leave(state);
+    return;
+  }
+  const speed = settings.moverSpeed * (blocker.kind === 'birds' ? 3 : blocker.mode === 'leaving' && blocker.kind === 'cow' ? 2 : 1.6);
+  blocker.x += blocker.facing * speed * seconds;
+  if (blocker.mode === 'coming' && (blocker.goal - blocker.x) * blocker.facing <= 0) blocker.mode = 'standing';
+  if (blocker.x < -80 || blocker.x > 1040) leave(state);
+}
+
+function leave(state: MosesState) {
+  const { blocker } = state;
+  if (blocker && blocker.kind !== 'reeds' && blocker.mode === 'standing') blocker.mode = 'leaving';
+  else {
+    state.blocker = null;
+    state.next = state.seen > settings.watchSeconds / 2 ? settings.pauseLate : settings.pause;
+  }
+}
+
+function watch(state: MosesState, clap: boolean, seconds: number) {
+  come(state, seconds);
+  const { sister, blocker } = state;
+  if (clap) {
+    emit(state, { sound: 'wood', type: 'clap', x: sister.x, y: sister.y - 60 });
+    if (blocker && (blocker.kind === 'cow' || blocker.kind === 'birds') && blocker.mode === 'standing') {
+      leave(state);
+      state.score += settings.clearPoints;
+      emit(state, { sound: blocker.kind === 'cow' ? 'cow' : 'bird', x: blocker.x, y: blocker.y - 40, effect: 'dust', text: `+${settings.clearPoints}` });
+    }
+  }
+  if (blocked(state)) {
+    state.lost += seconds;
+    const kind = state.blocker!.kind;
+    state.hint = kind === 'reeds' ? { key: 'hint.reeds', button: 'a' } : kind === 'person' ? { key: 'hint.person' } : { key: 'hint.clap', button: 'b' };
+    return;
+  }
+  state.hint = { key: 'hint.watch' };
+  const before = Math.floor(state.seen);
+  state.seen += seconds;
+  state.idle = 0;
+  if (Math.floor(state.seen) > before) state.score += settings.pointsPerSecond;
+  if (state.seen < settings.watchSeconds) return;
+  state.phase = 'found';
+  state.tiptoe = false;
+  state.blocker = null;
+  emit(state, { sound: 'success' });
+}
+
+function meet(state: MosesState, pressed: boolean) {
+  const { sister, mother, phase } = state;
+  const goal = phase === 'fetch' ? HOME : PRINCESS;
+  const near = distance(sister, goal) < settings.reach;
+  if (phase === 'bring') {
+    state.hint = { key: 'hint.bring' };
+    if (!near) return;
+    state.score += settings.homePoints;
+    state.stars = state.lost <= settings.threeStarsUpTo ? 3 : 2;
+    state.done = true;
+    state.hint = null;
+    emit(state, { sound: 'success', x: mother.x, y: mother.y - 60, effect: 'heart' });
+    return tell(state, 'ending', 12);
+  }
+  state.hint = near ? { key: phase === 'ask' ? 'hint.ask' : 'hint.call', button: 'a' } : { key: phase === 'ask' ? 'hint.princess' : 'hint.home' };
+  if (!near || !pressed) return;
+  const points = phase === 'ask' ? settings.askPoints : settings.motherPoints;
+  state.score += points;
+  state.idle = 0;
+  emit(state, { sound: 'collect', x: goal.x, y: goal.y - 70, effect: 'heart', text: `+${points}` });
+  state.phase = phase === 'ask' ? 'fetch' : 'bring';
+  if (phase === 'ask') tell(state, 'go', 10);
+}
+
+/** The mother walks behind her daughter. */
+function follow(state: MosesState, seconds: number) {
+  const { mother, sister } = state;
+  mother.moving = state.phase === 'bring' && distance(mother, sister) > 54;
+  if (!mother.moving) return;
+  mother.facing = Math.sign(sister.x - mother.x) || 1;
+  walk(mother, { x: sister.x - mother.x, y: sister.y - mother.y }, settings.speed * seconds);
+}
 
 export const logic: Logic<MosesState> = {
-  progress: (state) => state.arrival !== null ? 1 : state.place / PLACES.length,
+  progress: (state) => ({ watch: 0.65 * (state.seen / settings.watchSeconds), found: 0.65, ask: 0.7, fetch: 0.8, bring: 0.9 })[state.phase],
 
   create(base, demo) {
     const state: MosesState = {
       ...base,
-      sister: { x: PLACES[0], facing: 1, moving: false, running: false, breath: 1 },
-      place: 0,
-      looked: true,
-      looking: 0,
-      watchers: settings.watchers.map(({ look, from }) => ({ look, x: from, facing: 1, mode: 'walking' })),
-      back: null,
+      phase: 'watch',
+      sister: { x: 300, y: FAR, facing: 1, moving: false },
+      tiptoe: false,
+      mother: { ...HOME, x: HOME.x - 24, facing: 1, moving: false },
+      blocker: null,
+      came: 0,
+      next: 2,
       seen: 0,
-      seenHere: false,
-      arrival: null,
+      lost: 0,
+      arrival: 0,
     };
-    state.watchers.forEach((_, i) => patrol(state, i));
-    if (!demo) tell(state, 'intro', 9);
+    if (!demo) tell(state, 'intro', 12);
     return state;
   },
 
   step(state, input, seconds) {
-    const { sister } = state;
-    state.watchers.forEach((_, i) => patrol(state, i));
-    if (state.arrival !== null) return arrive(state, seconds);
-    if (state.back !== null) return runBack(state, seconds);
-    if (state.looking > 0) return look(state, seconds);
-
-    const hidden = isHidden(sister.x);
-    sister.moving = input.x !== 0;
-    if (input.x) sister.facing = input.x;
-    sister.running = sister.moving && input.a && sister.breath > 0;
-    sister.breath = clamp(sister.breath + (sister.running ? -seconds / settings.breathSeconds : hidden ? seconds * settings.breathBack * 3 : seconds * settings.breathBack), 0, 1);
-    sister.x = clamp(sister.x + input.x * (sister.running ? settings.run : settings.walk) * seconds, PLACES[0], PLACES[5]);
-    // First a look at the basket, then on to the next reeds.
-    if (!state.looked) sister.x = Math.min(sister.x, PLACES[state.place] + HIDDEN - 4);
-
-    reach(state);
-    if (input.bHit && hidden) {
-      state.looking = settings.lookSeconds;
+    const { sister, phase } = state;
+    if (phase === 'found') {
       sister.moving = false;
-      return;
+      sister.facing = Math.sign(BASKET.x - sister.x) || 1;
+      state.hint = { key: 'hint.found' };
+      state.idle = 0;
+      if ((state.arrival += seconds) < settings.arrivalSeconds) return;
+      state.phase = 'ask';
+      return tell(state, 'found', 12);
     }
-    giveHint(state, hidden);
-    if (!isHidden(sister.x) && state.watchers.some((watcher) => watcher.mode === 'watching' && Math.abs(watcher.x - sister.x) < settings.sightWidth)) spotted(state);
+    // While she watches she stays at a distance, only to the left and right.
+    const stick = { x: input.x, y: phase === 'watch' ? 0 : input.y };
+    state.tiptoe = phase === 'watch' && input.a && !stick.x;
+    sister.moving = stick.x !== 0 || stick.y !== 0;
+    if (stick.x) sister.facing = stick.x;
+    walk(sister, stick, settings.speed * seconds);
+    sister.x = clamp(sister.x, 60, 900);
+    sister.y = clamp(sister.y, FAR - 10, 396);
+    follow(state, seconds);
+    if (phase === 'watch') watch(state, input.bHit, seconds);
+    else meet(state, input.aHit);
   },
 };
-
-/** Everyone walks up and down in a rhythm that never changes, so that a child can learn it. */
-function patrol(state: MosesState, i: number) {
-  const { from, to, walkSeconds, watchSeconds } = settings.watchers[i];
-  const watcher = state.watchers[i];
-  const half = walkSeconds + settings.warnSeconds + watchSeconds;
-  const at = (state.time + i * 1.3) % (half * 2);
-  const there = at < half;
-  const part = at % half;
-  const [a, b] = there ? [from, to] : [to, from];
-  watcher.x = a + (b - a) * Math.min(1, part / walkSeconds);
-  watcher.facing = Math.sign(b - a);
-  watcher.mode = part < walkSeconds ? 'walking' : part < walkSeconds + settings.warnSeconds ? 'warn' : 'watching';
-}
-
-function reach(state: MosesState) {
-  const next = state.place + 1;
-  if (next >= PLACES.length || Math.abs(state.sister.x - PLACES[next]) > HIDDEN - 8) return;
-  const points = settings.placePoints + (state.seenHere ? 0 : settings.unseenPoints);
-  Object.assign(state, { place: next, looked: false, seenHere: false, idle: 0 });
-  state.score += points;
-  emit(state, { sound: 'rustle', type: 'place', x: PLACES[next], y: SHORE - 90, effect: 'sparkle', text: `+${points}` });
-}
-
-function look(state: MosesState, seconds: number) {
-  state.looking -= seconds;
-  state.hint = null;
-  if (state.looking > 0 || state.looked) return;
-  state.looked = true;
-  state.score += settings.lookPoints;
-  state.idle = 0;
-  emit(state, { sound: 'collect', x: BASKET.x, y: BASKET.y - 50, effect: 'heart', text: `+${settings.lookPoints}` });
-  if (state.place < PLACES.length - 1) return;
-  state.arrival = 0;
-  emit(state, { sound: 'success' });
-}
-
-function spotted(state: MosesState) {
-  const { sister } = state;
-  state.seen++;
-  state.seenHere = true;
-  // Back to the last reeds behind her. Nobody follows her.
-  state.back = PLACES.filter((place) => place <= sister.x).at(-1)!;
-  emit(state, { sound: 'retry', type: 'seen', x: sister.x, y: SHORE - 90 });
-}
-
-function runBack(state: MosesState, seconds: number) {
-  const { sister } = state;
-  state.hint = { key: 'hint.back' };
-  sister.moving = sister.running = true;
-  sister.facing = -1;
-  sister.x = Math.max(state.back!, sister.x - 330 * seconds);
-  if (sister.x > state.back!) return;
-  state.back = null;
-  sister.moving = sister.running = false;
-}
-
-function giveHint(state: MosesState, hidden: boolean) {
-  const { watchers, sister } = state;
-  if (!state.looked) state.hint = { key: 'hint.look', button: 'b' };
-  else if (!hidden) state.hint = { key: 'hint.run', button: 'a' };
-  else {
-    const danger = watchers.some((watcher) => watcher.mode !== 'walking' && watcher.x > sister.x - 30 && watcher.x < sister.x + 150);
-    state.hint = danger ? { key: 'hint.wait' } : { key: 'hint.go' };
-  }
-}
-
-function arrive(state: MosesState, seconds: number) {
-  state.arrival! += seconds;
-  state.idle = 0;
-  state.sister.moving = false;
-  state.sister.facing = 1;
-  state.hint = state.arrival! < 5 ? { key: 'hint.stay' } : null;
-  if (state.arrival! < settings.arrivalSeconds) return;
-  state.stars = state.seen <= settings.threeStarsUpTo ? 3 : state.seen <= settings.twoStarsUpTo ? 2 : 1;
-  // The baby should not be alone for long.
-  state.score += waitPoints(settings.timePoints, state.time, settings.seconds);
-  state.done = true;
-  tell(state, 'ending', 11);
-}

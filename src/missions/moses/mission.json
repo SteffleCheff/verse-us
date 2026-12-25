@@ -1,14 +1,14 @@
 {
   "id": "moses",
   "number": 2,
-  "difficulty": "mittel",
+  "difficulty": "leicht",
   "status": "playable",
   "origin": "plan",
   "scripture": "Exodus 2",
   "storyChecked": false,
   "artStatus": "drawn",
   "artChecked": false,
-  "music": "night",
+  "music": "calm",
   "facts": [
     {
       "textKey": "fact.basket",
@@ -17,12 +17,16 @@
     {
       "textKey": "fact.sister",
       "scripture": "Exodus 2:4"
+    },
+    {
+      "textKey": "fact.mother",
+      "scripture": "Exodus 2:10"
     }
   ],
   "inventedForGameplay": [
-    "Das Schleichen von Schilf zu Schilf",
-    "Die Leute auf dem Weg",
-    "Die fünf Verstecke",
-    "Dass die Schwester immer wieder zum Körbchen schaut"
+    "Schilf, Leute und Tiere, die im Weg sind",
+    "Dass die Schwester hin und her geht, klatscht und auf Zehenspitzen steht",
+    "Wo das Haus der Familie steht",
+    "Die Punkte"
   ]
 }
