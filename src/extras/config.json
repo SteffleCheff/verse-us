@@ -6,7 +6,7 @@
   "easier": true,
   "map": true,
   "scores": true,
-  "together": true,
+  "together": false,
   "attract": true,
   "surprises": true,
   "who-am-i": false

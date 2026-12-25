@@ -3,7 +3,7 @@ import { audio } from '../audio.ts';
 import { cardPicture } from '../card.ts';
 import { addExtras, goOn, type GameResult } from '../extras.ts';
 import { scripture, t, translate } from '../i18n.ts';
-import { input } from '../input.ts';
+import { Patient, input } from '../input.ts';
 import { missionById } from '../missions.ts';
 import { UI } from '../palette.ts';
 import { saved } from '../storage.ts';
@@ -13,7 +13,7 @@ import { arrive, drawPanel, label, landscape, leaving, roundButton } from '../ui
 export class Result extends Phaser.Scene {
   private result!: GameResult;
   private showingFact = false;
-  private age = 0;
+  private patient = new Patient();
   private moveExtras?: (seconds: number) => void;
   private static nextFact: Record<string, number> = {};
 
@@ -25,7 +25,7 @@ export class Result extends Phaser.Scene {
     arrive(this);
     this.result = data;
     this.showingFact = false;
-    this.age = 0;
+    this.patient = new Patient();
     audio.loop('menu');
     audio.setMusicLevel(0.7);
     if (data.factOnly) return this.showFact();
@@ -54,9 +54,8 @@ export class Result extends Phaser.Scene {
   }
 
   update(_time: number, delta: number) {
-    this.age += delta / 1000;
     this.moveExtras?.(delta / 1000);
-    if (leaving(this) || !input.now.aHit || this.age < 0.8) return;
+    if (leaving(this) || !this.patient.ready(input.now.aHit, delta / 1000)) return;
     audio.play('confirm');
     if (this.showingFact) goOn(this, this.result);
     else this.showFact();
@@ -64,7 +63,7 @@ export class Result extends Phaser.Scene {
 
   private showFact() {
     this.showingFact = true;
-    this.age = 0;
+    this.patient = new Patient();
     this.moveExtras = undefined;
     this.tweens.killAll();
     this.time.removeAllEvents();

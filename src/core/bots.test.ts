@@ -7,7 +7,7 @@ import { soundNames } from './audio.ts';
 const STEP = 1 / 60;
 const playable = allMissions.filter((mission) => mission.status === 'playable');
 
-function play(id: string, seed: number, demo: boolean, limit: number) {
+function play(id: string, seed: number, demo: boolean, limit: number, step = STEP) {
   const mission = playable.find((one) => one.id === id)!;
   const run = new Run(logicOf(id), mission.difficulty, seed, demo);
   const edges = new Edges();
@@ -18,7 +18,7 @@ function play(id: string, seed: number, demo: boolean, limit: number) {
     pressed.move ||= stick.x !== 0 || stick.y !== 0;
     pressed.a ||= stick.a;
     pressed.b ||= stick.b;
-    run.step(edges.next(stick), STEP);
+    run.step(edges.next(stick), step);
     longestIdle = Math.max(longestIdle, run.state.idle);
     for (const event of run.state.events) if (event.sound) expect(soundNames).toContain(event.sound);
   }
@@ -33,6 +33,12 @@ test.each(playable.map((mission) => mission.id))('the bot plays %s from start to
     expect(state.time, 'too short').toBeGreaterThan(20);
     expect(state.time, 'too long').toBeLessThan(210);
   }
+});
+
+test.each(playable.map((mission) => mission.id))('%s runs the same on a screen with 120 pictures a second', (id) => {
+  const { state, finished } = play(id, 1, false, 300, 1 / 120);
+  expect(finished, `still playing after ${state.time.toFixed(0)} s`).toBe(true);
+  expect(state.stars).toBeGreaterThanOrEqual(2);
 });
 
 test.each(playable.map((mission) => mission.id))('the demo of %s shows stick and both buttons, not the ending', (id) => {
@@ -58,13 +64,13 @@ test.each(playable.map((mission) => mission.id))('%s always ends, also for a pla
       let [stick, hold, before] = [player(random), 0, 0];
       while (!run.finished && run.state.time < 400) {
         if ((hold -= STEP) <= 0) [stick, hold] = [player(random), 0.15 + random() * 0.6];
-        run.step(edges.next(needsFriend(run.state) ? botOf(id)(run.state, false) : (stick as never)), STEP);
+        run.step(edges.next(needsFriend(run.state, kind === 'nothing' ? run.state.time : 0) ? botOf(id)(run.state, false) : (stick as never)), STEP);
         expect(run.progress).toBeGreaterThanOrEqual(before);
         before = run.progress;
       }
       if (process.env.SHOW) console.log(`END ${id} ${kind} ${run.state.time.toFixed(0)}`);
       expect(run.finished, `${kind}, seed ${seed}: not finished after ${run.state.time.toFixed(0)} s`).toBe(true);
-      expect(run.state.time, `${kind}, seed ${seed}`).toBeLessThan(280);
+      expect(run.state.time, `${kind}, seed ${seed}`).toBeLessThan(400);
       expect(run.progress).toBe(1);
     }
   }

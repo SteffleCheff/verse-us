@@ -13,7 +13,7 @@ A pixel art game with small Bible adventures for children. Everything can be pla
 | Stick | arrow keys or WASD | D-pad or left stick |
 | A | Space or Enter | button 0 |
 | B | X or Backspace | button 1 |
-| Pause | P, or hold A and B for 1.5 seconds | Start |
+| Pause | P or Escape, or hold A and B for 1.5 seconds | Start |
 
 ## Extras
 
@@ -21,7 +21,7 @@ A pixel art game with small Bible adventures for children. Everything can be pla
 |---|---|
 | Menu for helpers | hold A and B for 5 seconds on the title screen: volume, language, which games are shown, larger text, slower play, clear the high scores |
 | High scores | after every game. The child picks an animal instead of a name and sees its place. In the overview, push the stick up |
-| For two | push the stick down in the demo: one child has the stick, the other the buttons. For the games in which both always have something to do (`"forTwo": true` in `mission.json`) |
+| For two | switched off at the moment (`together`). Push the stick down in the demo: one child has the stick, the other the buttons. For the games in which both always have something to do (`"forTwo": true` in `mission.json`) |
 | Demos | when nobody presses anything on the title screen for 25 seconds, one of the games shows itself. After a minute without input, every screen goes back to the title |
 | Map | after "Did you know?", a map shows where the story happened. If the exact place is not known, the map says so. Stories without a known place have no map. Places: `src/extras/map/places.json` |
 | Cheer | after a game, its figures come to the stars and celebrate too |

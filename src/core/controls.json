@@ -4,9 +4,9 @@
     "right": ["ArrowRight", "KeyD"],
     "up": ["ArrowUp", "KeyW"],
     "down": ["ArrowDown", "KeyS"],
-    "a": ["Space", "Enter"],
+    "a": ["Space", "Enter", "NumpadEnter"],
     "b": ["KeyX", "Backspace"],
-    "pause": ["KeyP"]
+    "pause": ["KeyP", "Escape"]
   },
   "gamepad": {
     "left": [14],

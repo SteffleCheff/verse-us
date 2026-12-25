@@ -43,11 +43,15 @@ export type DemoBot<State> = (state: State, demo: boolean) => Stick;
 export type Difficulty = 'leicht' | 'mittel' | 'schwer';
 
 const HELP_AFTER: Record<Difficulty, number> = { leicht: 5, mittel: 15, schwer: 25 };
-const STORY_MIN = 0.7;
+const STORY_MIN = 0.4;
 
-/** Nobody gets stuck: after this many seconds a friend plays on, until there is progress or, late in the game, to the end. */
-const FRIEND = { idle: 40, time: 150 };
-export const needsFriend = (state: BaseState) => state.idle > FRIEND.idle || state.time > FRIEND.time;
+/**
+ * Nobody gets stuck: a friend plays on when there is no progress for a long time or the game takes long.
+ * But the child keeps the controls: the friend only helps while nobody touches them, or very late, so that every game ends.
+ */
+const FRIEND = { idle: 40, time: 150, quiet: 3, always: 240 };
+export const needsFriend = (state: BaseState, quiet: number) =>
+  state.time > FRIEND.always || (quiet > FRIEND.quiet && (state.idle > FRIEND.idle || state.time > FRIEND.time));
 
 export function seededRandom(seed: number) {
   return () => {
@@ -71,6 +75,8 @@ export function emit(state: BaseState, event: GameEvent) {
 export class Run<State extends BaseState> {
   readonly state: State;
   private storyAge = 0;
+  /** A was pressed while the text was still too new. */
+  private wantsOn = false;
   private furthest = 0;
   /** Points that the helping friend made: they do not count. */
   private friendly = 0;
@@ -109,9 +115,11 @@ export class Run<State extends BaseState> {
     if (state.story) {
       this.storyAge += seconds;
       state.story.left -= seconds;
-      if (this.demo || state.story.left <= 0 || (input.aHit && this.storyAge > STORY_MIN)) {
+      this.wantsOn ||= input.aHit;
+      if (this.demo || state.story.left <= 0 || (this.wantsOn && this.storyAge > STORY_MIN)) {
         state.story = null;
         this.storyAge = 0;
+        this.wantsOn = false;
       }
       return;
     }
