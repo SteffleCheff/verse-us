@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../../core/audio.ts';
 import { goOn, type GameResult } from '../../core/extras.ts';
 import { translate } from '../../core/i18n.ts';
-import { input } from '../../core/input.ts';
+import { Patient, input } from '../../core/input.ts';
 import { UI } from '../../core/palette.ts';
 import { Ring, pose } from '../../core/ring.ts';
 import { save, saved } from '../../core/storage.ts';
@@ -26,7 +26,7 @@ export class Scores extends Phaser.Scene {
   private animals: Phaser.GameObjects.Container[] = [];
   private table = false;
   private own?: Phaser.GameObjects.Sprite;
-  private age = 0;
+  private patient = new Patient();
 
   constructor() {
     super('Scores');
@@ -37,7 +37,7 @@ export class Scores extends Phaser.Scene {
     arrive(this);
     this.result = data as GameResult;
     this.mine = this.own = undefined;
-    this.age = 0;
+    this.patient = new Patient();
     this.table = data.score === undefined;
     audio.loop('menu');
     if (this.table) this.showTable();
@@ -59,11 +59,10 @@ export class Scores extends Phaser.Scene {
   }
 
   update(time: number, delta: number) {
-    this.age += delta / 1000;
     if (this.table) {
       // The own animal jumps for joy, and more when the stick moves.
       this.own?.setY(this.own.getData('y') - Math.round(Math.abs(Math.sin(time / 160)) * (input.now.x || input.now.y ? 9 : 4)) * 2);
-      if (leaving(this) || !(input.now.aHit || input.now.bHit) || this.age < 0.6) return;
+      if (leaving(this) || !this.patient.ready(input.now.aHit || input.now.bHit, delta / 1000)) return;
       audio.play('confirm');
       return goOn(this, this.result, 'scores');
     }
@@ -74,7 +73,7 @@ export class Scores extends Phaser.Scene {
       const sprite = box.list[1] as Phaser.GameObjects.Sprite;
       if (i === this.ring.selected && sprite.texture.frameTotal > 6) sprite.setFrame(2 + (Math.floor(time / 130) % 4));
     });
-    if (leaving(this) || !input.now.aHit || this.age < 0.6) return;
+    if (leaving(this) || !this.patient.ready(input.now.aHit, delta / 1000)) return;
     this.choose(ANIMALS[this.ring.selected]);
   }
 
@@ -86,7 +85,7 @@ export class Scores extends Phaser.Scene {
     const list = [...(saved.scores[mission] ?? []), mine].sort((a, b) => b.score - a.score).slice(0, KEPT);
     save({ scores: { ...saved.scores, [mission]: list } });
     audio.play('success');
-    this.age = 0;
+    this.patient = new Patient();
     this.table = true;
     this.showTable();
   }

@@ -35,6 +35,20 @@ export class Edges {
   }
 }
 
+/** For a screen that must be seen for a moment: a press that comes too early is remembered and counts a little later. */
+export class Patient {
+  private age = 0;
+  private pressed = false;
+
+  constructor(private wait = 0.6) {}
+
+  ready(hit: boolean, seconds: number) {
+    this.age += seconds;
+    this.pressed ||= hit;
+    return this.pressed && this.age >= this.wait;
+  }
+}
+
 class Input {
   private held = new Set<Action>();
   /** Presses since the last frame, so that a very quick tap is never lost. */
@@ -50,7 +64,8 @@ class Input {
   start() {
     addEventListener('keydown', (event) => {
       const action = this.actionFor(event.code);
-      if (!action) return;
+      // Shortcuts of the browser, such as Cmd and A, are not for the game.
+      if (!action || event.metaKey || event.ctrlKey || event.altKey) return;
       event.preventDefault();
       if (event.repeat) return;
       this.held.add(action);

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../../core/audio.ts';
 import { goOn, type GameResult } from '../../core/extras.ts';
 import { scripture, translate } from '../../core/i18n.ts';
-import { input } from '../../core/input.ts';
+import { Patient, input } from '../../core/input.ts';
 import { UI } from '../../core/palette.ts';
 import { arrive, label, leaving, panel, roundButton } from '../../core/ui.ts';
 import data from './places.json';
@@ -23,7 +23,7 @@ interface Place {
 
 export class PlaceMap extends Phaser.Scene {
   private result!: GameResult;
-  private age = 0;
+  private patient = new Patient();
   private person!: Phaser.GameObjects.Sprite;
 
   constructor() {
@@ -33,7 +33,7 @@ export class PlaceMap extends Phaser.Scene {
   create(result: GameResult) {
     arrive(this);
     this.result = result;
-    this.age = 0;
+    this.patient = new Patient();
     const place = (data.places as Record<string, Place>)[result.mission];
     const map = data.maps[place.map];
     const at = ({ lat, lon }: { lat: number; lon: number }) => [Math.round((lon - map.west) * map.perLon) * 2, Math.round((map.north - lat) * map.perLat) * 2];
@@ -69,9 +69,8 @@ export class PlaceMap extends Phaser.Scene {
   }
 
   update(time: number, delta: number) {
-    this.age += delta / 1000;
     this.person.y = this.person.getData('y') - Math.round(Math.abs(Math.sin(time / 300)) * 4) * 2;
-    if (leaving(this) || !input.now.aHit || this.age < 0.6) return;
+    if (leaving(this) || !this.patient.ready(input.now.aHit, delta / 1000)) return;
     audio.play('confirm');
     goOn(this, this.result, 'map');
   }

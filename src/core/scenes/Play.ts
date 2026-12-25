@@ -14,7 +14,8 @@ import { Pause } from '../pause.ts';
 import { pin } from '../pin.ts';
 import { children, forTwo, pair } from '../together.ts';
 
-const STEP = 1 / 60;
+/** No step of the rules is longer than this. */
+const LONGEST_STEP = 1 / 60;
 const DEMO_SECONDS = 22;
 const DEMO_SEED = 7;
 const TOP = 10_000;
@@ -35,7 +36,8 @@ export class Play extends Phaser.Scene {
   private lasting = new Set<Phaser.GameObjects.GameObject>();
   private edges = new Edges();
   private demo = true;
-  private rest = 0;
+  /** Seconds since the child last touched the stick or a button. */
+  private quiet = 0;
   private closing = 0;
   private showStick: (controls: Controls) => void = () => {};
   private overlay?: Phaser.GameObjects.Container;
@@ -91,8 +93,7 @@ export class Play extends Phaser.Scene {
     this.storyKey = this.hintKey = '';
     this.demo = demo;
     if (!demo) save({ lastMission: this.mission.id });
-    this.closing = 0;
-    this.rest = 0;
+    this.closing = this.quiet = 0;
     this.edges = new Edges();
     this.run = new Run(this.logic, this.mission.difficulty, demo ? DEMO_SEED : Math.floor(Math.random() * 1e9), demo);
     this.cameras.main.setScroll(0, 0);
@@ -180,14 +181,17 @@ export class Play extends Phaser.Scene {
 
     const bot = import.meta.env.DEV ? new URLSearchParams(location.search).get('bot') : null;
     const speed = (this.demo ? 1 : Number(bot ?? 1)) * (saved.slow ? 0.75 : 1);
-    this.rest += seconds * speed;
+    // Every picture has at least one step, also on a screen with 120 pictures a second. Otherwise presses would get lost.
+    const steps = Math.max(1, Math.ceil((seconds * speed) / LONGEST_STEP - 0.1));
+    const step = (seconds * speed) / steps;
+    const { x, y, a, b } = input.now;
+    this.quiet = x || y || a || b ? 0 : this.quiet + seconds;
+    const friend = !this.demo && !run.state.story && needsFriend(run.state, this.quiet);
     let real = input.now;
-    while (this.rest >= STEP) {
-      this.rest -= STEP;
-      const friend = !this.demo && !run.state.story && needsFriend(run.state);
+    for (let i = 0; i < steps; i++) {
       const controls = this.demo || bot || friend ? this.edges.next(this.bot(run.state, this.demo)) : real;
       if (this.demo) this.showStick(controls);
-      run.step(controls, STEP, friend);
+      run.step(controls, step, friend);
       run.state.events.forEach((event) => this.happen(event));
       if ((controls.aHit && run.state.hint?.button !== 'a') || (controls.bHit && run.state.hint?.button !== 'b')) this.jumpHint();
       // A press counts for one step only, also when the computer is slow.
@@ -197,7 +201,7 @@ export class Play extends Phaser.Scene {
     this.moveExtras?.(seconds);
     this.showTag();
     this.showStory();
-    this.showHint();
+    this.showHint(friend);
     this.bar?.setSize(960 * run.progress, 8);
 
     if (this.demo && (run.state.time > DEMO_SECONDS || run.finished)) this.restartDemo();
@@ -317,9 +321,8 @@ export class Play extends Phaser.Scene {
     if (saved.voice ?? this.mission.difficulty === 'leicht') audio.say(this.mission.id, key);
   }
 
-  private showHint() {
+  private showHint(friend: boolean) {
     const { hint, story } = this.run!.state;
-    const friend = needsFriend(this.run!.state);
     if (this.roles && this.run!.state.time > ROLES_SECONDS) {
       this.roles.destroy();
       this.roles = undefined;
