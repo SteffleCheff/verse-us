@@ -1,6 +1,5 @@
-import { animals, beast } from './animals.ts';
+import { DAVID, blockCarryingFrames, blockHunterFrames, blockPersonFrames, blockSheepFrames } from './blocks.ts';
 import { C, Canvas, randomFrom, saveSheet } from './canvas.ts';
-import { looks, personFrames } from './people.ts';
 import { bush, cloud, ground, hills, house, rock, sky, tree } from './scenery.ts';
 
 const ART = 'src/missions/david/art';
@@ -60,19 +59,10 @@ const grass = ['#3F7A2E', '#5C9A38', '#7DB848', '#9ACB5E', '#BFE08A'];
   c.draw(things.outline(), 0, 0);
   c.save(`${ART}/pasture.png`);
 }
-// David with his staff in every frame.
-saveSheet(ART, 'david', personFrames({ ...looks.david, item: (c, x, y) => c.line(x + 1, y - 11, x + 1, Math.min(32, y + 9), C.wood[3]).line(x + 1, y - 11, x + 3, y - 12, C.wood[3]) }));
-
-/** A lion or bear that gently holds a sheep by the wool. */
+// The figures are made of blocks, as in the title.
+saveSheet(ART, 'david', blockPersonFrames(DAVID));
+saveSheet(ART, 'sheep', blockSheepFrames());
 for (const name of ['lion', 'bear'] as const) {
-  saveSheet(
-    ART,
-    `${name}-carrying`,
-    [2, 3, 4, 5].map((frame) => {
-      const c = new Canvas(56, 32);
-      c.draw(beast(animals[name], frame), 0, 32 - animals[name].h);
-      c.draw(beast(animals.sheep, 0), 30, 9);
-      return c;
-    }),
-  );
+  saveSheet(ART, name, blockHunterFrames(name));
+  saveSheet(ART, `${name}-carrying`, blockCarryingFrames(name));
 }

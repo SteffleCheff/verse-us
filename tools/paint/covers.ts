@@ -1,4 +1,5 @@
 import { animals, beast, fish } from './animals.ts';
+import { DAVID, blockHunterFrames, blockPerson, blockSheep } from './blocks.ts';
 import { C, Canvas, randomFrom, saveCard } from './canvas.ts';
 import { looks, person, personFrames, type Look } from './people.ts';
 
@@ -106,11 +107,7 @@ cover('david', (c, f) => {
   c.ellipse(86, 28, 18, 18, '#FFF0B0');
   const dark = '#2A1030';
   c.poly([[0, 48], [30, 46], [66, 47], [96, 42], [W, 42], [W, H], [0, H]], '#4A2548').rect(0, 53, W, 3, dark);
-  // The lion of the game, dark in front of the sun.
-  c.draw(beast(animals.lion, [0, 0, 0, 0, 1, 1, 1, 1][f]).tint(dark, 0.3), 69, 44 - animals.lion.h + 2, true);
-  c.draw(beast(animals.sheep, f === 3 ? 1 : 0), 6, 33);
-  c.draw(shape((b) => b.rect(53, 14, 1, 36, '#A8651F').rect(54, 13, 3, 1, '#A8651F').rect(57, 14, 1, 4, '#A8651F')), 0, 0);
-  c.draw(personFrames(looks.david)[8], 30, 17);
+  c.draw(blockHunterFrames('lion')[f >> 2], 70, 15, true).draw(blockSheep(f === 3 ? 1 : 0), 2, 28).draw(blockPerson(DAVID, { down: f >> 2 }), 32, 11);
 });
 
 // The ark is ready, the rain begins, and the last animals walk in.

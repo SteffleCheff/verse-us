@@ -10,7 +10,7 @@ const GUESTS: Record<string, string[]> = {
   jericho: ['joshua', 'priest', 'priest', 'soldier'],
   gideon: ['gideon', 'soldier', 'man', 'shepherd'],
   ruth: ['ruth', 'naomi', 'harvester', 'boaz'],
-  david: ['david', 'sheep', 'sheep', 'sheep'],
+  david: ['david/david', 'david/sheep', 'david/sheep', 'david/sheep'],
   elia: ['elijah', 'child', 'man', 'woman'],
   nehemia: ['nehemiah', 'man', 'woman', 'child'],
   paulus: ['paul', 'man', 'soldier', 'woman'],
@@ -33,7 +33,7 @@ const COLORS = [0xf6cf55, 0xe8504a, 0x49a5f2, 0x7dc84a, 0xffffff];
 export const extra: Extra = {
   result: (scene: Phaser.Scene) => {
     const { mission, stars } = scene.scene.settings.data as GameResult;
-    const guests = (GUESTS[mission] ?? ANYBODY).map((name) => scene.add.sprite(-90, GROUND, `core/${name}`).setScale(2).setOrigin(0.5, 1).setDepth(5));
+    const guests = (GUESTS[mission] ?? ANYBODY).map((name) => scene.add.sprite(-90, GROUND, name.includes('/') ? name : `core/${name}`).setScale(2).setOrigin(0.5, 1).setDepth(5));
     const confetti = Array.from({ length: stars === 3 ? 130 : 0 }, (_, i) => ({
       piece: scene.add.rectangle(0, -20, 8, 8, COLORS[i % COLORS.length]).setDepth(4),
       x: (i * 197) % 960,
@@ -45,7 +45,7 @@ export const extra: Extra = {
       time += seconds;
       guests.forEach((guest, i) => {
         const left = i < 2;
-        const person = guest.frame.width === 24 && guest.frame.height === 34;
+        const person = guest.texture.frameTotal > 12;
         const missing = Math.max(0, 210 - (time - i * 0.12) * 190);
         guest.x = Math.round((PLACES[i] + (left ? -missing : missing)) / 2) * 2;
         // They look at the stars in the middle.

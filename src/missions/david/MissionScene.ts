@@ -21,8 +21,8 @@ export class MissionScene extends MissionView<DavidState> {
     this.sun = this.scene.add.container(0, 0, [this.scene.add.rectangle(0, 0, 40, 40, 0xfae8a0), this.scene.add.rectangle(-2, -2, 28, 28, 0xffffff)]).setDepth(-999);
     this.under = this.shadow(40);
     this.david = this.sprite('david');
-    this.sheep = this.state.sheep.map(() => ({ sprite: this.sprite('core/sheep'), mark: this.exclamation() }));
-    this.raider = this.sprite('core/lion').setVisible(false);
+    this.sheep = this.state.sheep.map(() => ({ sprite: this.sprite('sheep'), mark: this.exclamation() }));
+    this.raider = this.sprite('lion').setVisible(false);
     this.warning = this.scene.add.container(0, 0, [this.scene.add.circle(0, 0, 26, 0xe0412f).setStrokeStyle(4, 0x160906), this.exclamation()]).setDepth(900).setVisible(false);
     this.evening = this.scene.add.rectangle(480, 270, 960, 540, 0xe8702a, 0).setDepth(800);
     this.butterflies = [0xffffff, 0xf6cf55, 0x9fd0ff].map((color) => [0, 1].map(() => this.scene.add.rectangle(0, 0, 6, 8, color).setDepth(790)));
@@ -54,7 +54,7 @@ export class MissionScene extends MissionView<DavidState> {
     this.warning.setVisible(false);
     if (raider) {
       const carrying = raider.phase === 'carrying';
-      this.raider.setTexture(carrying ? this.key(`${raider.kind}-carrying`) : `core/${raider.kind}`);
+      this.raider.setTexture(this.key(carrying ? `${raider.kind}-carrying` : raider.kind));
       const step = Math.floor(this.clock * (raider.phase === 'fleeing' ? 14 : 7)) % 4;
       this.place(this.raider, raider.x, raider.y).setFrame(carrying ? step : 2 + step).setFlipX(raider.facing < 0);
       this.warning.setVisible(raider.phase !== 'fleeing').setScale(1 + this.glow * 0.15);
